@@ -1,0 +1,7 @@
+{
+  "os": "Linux",
+  "machine": "x86_64",
+  "python": "3.12.3",
+  "rkllm_installed": true,
+  "rkllm_error": null
+}
