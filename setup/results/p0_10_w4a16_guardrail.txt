@@ -1,0 +1,9 @@
+F:\SLM_OrangePi5\.venv\Scripts\python.exe : [BLOCKER] quantized_dtype='w4a16' is NOT supported on 
+target_platform='rk3588' in RKLLM SDK v1.3.1! Supported dtypes for rk3588: ['w8a8', 'w8a8_g128', 'w8a8_g256', 
+'w8a8_g512']
+At line:1 char:516
++ ... .json 2>&1; F:\SLM_OrangePi5\.venv\Scripts\python.exe F:\SLM_OrangePi ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([BLOCKER] quant...', 'w8a8_g512']:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

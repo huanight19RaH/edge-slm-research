@@ -1,0 +1,81 @@
+{
+  "manifest_version": "1.1.0",
+  "phase": "P0-09",
+  "domain": "General-Purpose Offline Question-Answering SLM",
+  "owner": "Hung",
+  "generated_at_utc": "2026-12-02T11:30:07Z",
+  "dataset_file": "datasets/evaluation_dataset.jsonl",
+  "dataset_sha256": "ff0328f5fa38f37a3dc806e53dc7dacdfabf1cecdd87306fd5bb08685525be2c",
+  "total_items": 60,
+  "category_counts": {
+    "logic_reasoning": 15,
+    "knowledge_qa": 15,
+    "summarization": 15,
+    "instruction_following": 15
+  },
+  "sources": [
+    {
+      "category": "logic_reasoning",
+      "hf_dataset": "openai/gsm8k",
+      "config": "main",
+      "split": "test",
+      "citation": "Cobbe et al. (2021) - Training Verifiers to Solve Math Word Problems",
+      "license": "MIT",
+      "count": 10
+    },
+    {
+      "category": "logic_reasoning",
+      "hf_dataset": "allenai/ai2_arc",
+      "config": "ARC-Challenge",
+      "split": "test",
+      "citation": "Clark et al. (2018) - Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge",
+      "license": "CC-BY-SA-4.0",
+      "count": 5
+    },
+    {
+      "category": "knowledge_qa",
+      "hf_dataset": "CohereLabs/Global-MMLU",
+      "config": "vi",
+      "split": "test",
+      "citation": "Singh et al. (2024) - Global MMLU",
+      "license": "Apache-2.0",
+      "count": 5
+    },
+    {
+      "category": "knowledge_qa",
+      "hf_dataset": "google/xquad",
+      "config": "xquad.vi",
+      "split": "validation",
+      "citation": "Artetxe et al. (ACL 2020) - Cross-lingual Transferability (XQuAD)",
+      "license": "CC-BY-SA-4.0",
+      "count": 5
+    },
+    {
+      "category": "knowledge_qa",
+      "hf_dataset": "truthfulqa/truthful_qa",
+      "config": "generation",
+      "split": "validation",
+      "citation": "Lin et al. (ACL 2022) - TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+      "license": "Apache-2.0",
+      "count": 5
+    },
+    {
+      "category": "summarization",
+      "hf_dataset": "EdinburghNLP/xsum",
+      "config": "default",
+      "split": "test",
+      "citation": "Narayan et al. (EMNLP 2018) - Don't Give Me the Details, Just the Summary! (XSum)",
+      "license": "MIT",
+      "count": 15
+    },
+    {
+      "category": "instruction_following",
+      "hf_dataset": "google/IFEval",
+      "config": "default",
+      "split": "train",
+      "citation": "Zhou et al. (2023) - Instruction-Following Evaluation for Large Language Models",
+      "license": "Apache-2.0",
+      "count": 15
+    }
+  ]
+}
