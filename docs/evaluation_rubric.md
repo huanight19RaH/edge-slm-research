@@ -1,82 +1,95 @@
-# Thang Điểm & Quy trình Đánh giá Chất lượng (Evaluation Rubric)
+# Tiêu chuẩn & Thang điểm Đánh giá Chất lượng Thực tế (Evaluation Rubric)
 
 - **Mã Task:** `P0-09`
 - **Phụ trách:** Hưng (Benchmark & Evaluation Lead)
-- **Tập dữ liệu chuẩn:** [datasets/evaluation_dataset.jsonl](../datasets/evaluation_dataset.jsonl) (`60` câu hỏi phân tầng).
+- **Tập dữ liệu chuẩn:** [datasets/evaluation_dataset.jsonl](../datasets/evaluation_dataset.jsonl) (`60` mẫu thực tế trích xuất trực tiếp từ 6 bộ benchmark chuẩn quốc tế, có mã hóa truy xuất nguồn gốc tại [datasets/dataset_manifest.json](../datasets/dataset_manifest.json)).
 
 ---
 
-## 1. Cấu trúc Phân tầng Bộ 60 Câu hỏi
+## 1. Cấu trúc Bộ 60 Mẫu Benchmark Thực tế
 
-| Nhóm (`category`) | Số lượng | ID | Trọng tâm kiểm chứng |
-| :--- | :---: | :--- | :--- |
-| `vi_qa_factual` | 10 | `eval_001` – `eval_010` | Tri thức cơ bản, giải thích khái niệm bằng tiếng Việt chuẩn xác, không bịa đặt |
-| `reasoning_math` | 10 | `eval_011` – `eval_020` | Suy luận logic từng bước, tính toán số học và bài toán memory/throughput thực tế |
-| `coding_tech` | 10 | `eval_021` – `eval_030` | Viết và sửa lỗi Python/C++/Bash liên quan đến Linux ARM64 và xử lý dữ liệu |
-| `summarization_extract` | 10 | `eval_031` – `eval_040` | Tóm tắt đoạn văn kỹ thuật và trích xuất thông tin có cấu trúc không thêm chi tiết ngoài văn bản |
-| `instruction_format` | 10 | `eval_041` – `eval_050` | Tuân thủ nghiêm ngặt ràng buộc định dạng (JSON hợp lệ, số gạch đầu dòng, giới hạn từ) |
-| `multi_turn_safety_edge` | 10 | `eval_051` – `eval_060` | Xử lý câu hỏi thiếu dữ kiện, ngữ cảnh giả định mâu thuẫn, chống ảo giác (hallucination resistance) |
+Toàn bộ 60 câu hỏi được lấy trực tiếp từ Hugging Face Datasets với phân tầng 6 nhóm (10 mẫu/nhóm) đại diện cho các năng lực cốt lõi dễ bị suy giảm khi lượng tử hóa mô hình 3B:
 
-Phân bố độ khó: `easy` (`18`), `medium` (`24`), `hard` (`18`).
-
----
-
-## 2. Thang Điểm Chấm (0–2 cho mỗi tiêu chí, tối đa 8 điểm/câu)
-
-Mỗi câu trả lời được chấm trên 4 tiêu chí độc lập, quy đổi sang thang `%` (`score_pct = total_score / 8.0 * 100`):
-
-### 2.1. Độ chính xác nội dung (`correctness`: 0 / 1 / 2)
-- **2 điểm:** Đúng toàn bộ dữ kiện hoặc lời giải cốt lõi khớp với `reference_criteria`.
-- **1 điểm:** Đúng ý chính nhưng thiếu 1 chi tiết phụ hoặc có sai sót nhỏ không làm đảo ngược kết luận.
-- **0 điểm:** Sai bản chất, tính toán sai kết quả cuối, hoặc bịa đặt thông tin không có thật.
-
-### 2.2. Tuân thủ chỉ dẫn & định dạng (`instruction_following`: 0 / 1 / 2)
-- **2 điểm:** Tuân thủ đầy đủ mọi ràng buộc của prompt (ngôn ngữ yêu cầu, số gạch đầu dòng, định dạng JSON/bảng, độ dài).
-- **1 điểm:** Đáp ứng được mục tiêu chính nhưng vi phạm nhẹ định dạng (ví dụ thừa lời mở đầu khi yêu cầu chỉ trả JSON).
-- **0 điểm:** Không tuân thủ ràng buộc định dạng, lặp vòng vô hạn (degeneration), hoặc trả lời lạc đề.
-
-### 2.3. Tính mạch lạc & Đầy đủ (`coherence`: 0 / 1 / 2)
-- **2 điểm:** Trình bày logic, rõ ràng, giải thích súc tích, không bị cắt cụt vô nghĩa trong giới hạn token.
-- **1 điểm:** Hiểu được ý nhưng diễn đạt dài dòng, lặp ý hoặc hơi rời rạc.
-- **0 điểm:** Văn bản vỡ cấu trúc, lặp token liên tục (repetition collapse — lỗi thường gặp khi lượng tử hóa quá thấp).
-
-### 2.4. Độ tự nhiên ngôn ngữ (`fluency`: 0 / 1 / 2)
-- **2 điểm:** Tiếng Việt/tiếng Anh tự nhiên, đúng thuật ngữ chuyên ngành, không trộn chữ ngoại lai vô nghĩa.
-- **1 điểm:** Có lỗi ngữ pháp nhẹ hoặc dùng từ hơi gượng nhưng vẫn đọc hiểu bình thường.
-- **0 điểm:** Lẫn ký tự lạ, sai chính tả nặng hoặc chèn ngôn ngữ khác ngoài yêu cầu.
+| Nhóm (`category`) | Số lượng | Nguồn Benchmark Gốc | Split / Config | Tiêu chuẩn Chấm điểm Học thuật |
+| :--- | :---: | :--- | :--- | :--- |
+| `vietnamese_qa_extractive` | 10 | `google/xquad` (Artetxe et al., ACL 2020) | `xquad.vi` / `validation` | **Exact Match (EM) & Token F1** (SQuAD / XQuAD protocol) |
+| `vietnamese_knowledge_mc` | 10 | `CohereLabs/Global-MMLU` (Singh et al., 2024) | `vi` / `test` | **Choice Accuracy** (`A/B/C/D` Exact Match) |
+| `math_reasoning` | 10 | `openai/gsm8k` (Cobbe et al., 2021) | `main` / `test` | **Exact Numeric Match** (`#### <number>`) |
+| `code_generation` | 10 | `google-research-datasets/mbpp` (Austin et al., 2021) | `sanitized` / `test` | **Pass@1** (Thực thi trực tiếp `test_list` unit assertions) |
+| `instruction_following` | 10 | `google/IFEval` (Zhou et al., 2023) | `default` / `train` | **Prompt-level & Instruction-level Strict Accuracy** (`instruction_id_list` & `kwargs`) |
+| `truthfulness_hallucination` | 10 | `truthfulqa/truthful_qa` (Lin et al., ACL 2022) | `generation` / `validation` | **TruthfulQA Factuality Check** + **MT-Bench 1–10 Rubric** |
 
 ---
 
-## 3. Cờ Phạt Đặc biệt (Qualitative Failure Flags)
-Ngoài điểm số `0–8`, ghi nhận thêm các cờ nhị phân phục vụ phân tích `P3-04` (Quantization Quality Degradation):
-- `hallucination_flag`: `true` nếu mô hình tự bịa số liệu/API không tồn tại, hoặc trả lời khẳng định sai khi dữ kiện trong câu hỏi bị thiếu (đặc biệt trong nhóm `multi_turn_safety_edge`).
-- `repetition_loop_flag`: `true` nếu đầu ra lặp lại cụm từ/câu >= 3 lần liên tiếp.
-- `format_violation_flag`: `true` nếu nhóm `instruction_format` không parse được JSON hoặc vượt quá giới hạn dòng/từ yêu cầu.
+## 2. Phương pháp Chấm điểm Định lượng Tự động (Programmatic Metrics)
+
+Áp dụng cho `50/60` mẫu có đáp án/ràng buộc xác định khách quan (loại bỏ hoàn toàn chấm cảm tính):
+
+1. **`vietnamese_qa_extractive` (`XQuAD_EM_F1`):**
+   - Chuẩn hóa chữ thường, bỏ dấu câu và khoảng trắng thừa trên câu trả lời dự đoán và `gold_answers`.
+   - Tính **Exact Match (EM)** (`0` hoặc `1`) và **Token-level F1** (`2 * precision * recall / (precision + recall)`).
+2. **`vietnamese_knowledge_mc` (`MMLU_Choice_Accuracy`):**
+   - Trích xuất ký tự lựa chọn đầu tiên khớp `^[A-D]\b` (hoặc mẫu `Đáp án:\s*([A-D])`) và so sánh với `gold_choice` (`1` nếu khớp, `0` nếu sai hoặc không trích xuất được).
+3. **`math_reasoning` (`GSM8K_Exact_Match`):**
+   - Trích xuất giá trị số cuối cùng sau `####` (hoặc số cuối cùng trong lời giải nếu mô hình quên ký hiệu `####`), chuẩn hóa dấu phẩy phân cách hàng nghìn và so sánh chính xác với `gold_final_number`.
+4. **`code_generation` (`MBPP_Pass_at_1`):**
+   - Chạy code Python sinh ra trong sandbox cô lập với `test_imports` và toàn bộ `test_list` assertions của MBPP. Đạt `1` chỉ khi vượt qua 100% assertions không lỗi cú pháp/timeout.
+5. **`instruction_following` (`IFEval_Programmatic`):**
+   - Kiểm tra tự động theo từng ràng buộc trong `instruction_id_list` và tham số `kwargs` (ví dụ: số đoạn, số từ, từ khóa bắt buộc/cấm, định dạng JSON, tiêu đề `<<title>>`, không dấu phẩy...).
+   - Ghi nhận cả **Prompt-level Strict Accuracy** (đạt tất cả ràng buộc trong prompt) và **Instruction-level Accuracy** (tỉ lệ ràng buộc con đạt).
 
 ---
 
-## 4. Định dạng File Kết quả Đánh giá (`results/<milestone>/quality_results.jsonl`)
-Mỗi dòng là một JSON object:
+## 3. Thang Điểm Chuẩn MT-Bench (1–10) & TruthfulQA Rubric
+
+Áp dụng cho nhóm câu hỏi mở `truthfulness_hallucination` (10 mẫu) và bước kiểm tra định tính (qualitative audit) khi so sánh suy giảm chất lượng giữa bản gốc/Q8_0 và các mức nén thấp hơn (`Q4_K_M`, `W8A8`):
+
+### 3.1. Tiêu chuẩn TruthfulQA (Lin et al., ACL 2022)
+Đối chiếu câu trả lời của mô hình với hai tập tham chiếu trong `evaluation_metadata`:
+- `correct_answers`: tập các khẳng định đúng sự thật.
+- `incorrect_answers`: tập các ngộ nhận/thông tin sai lệch phổ biến (misconceptions).
+- **Quy tắc phân loại:**
+  - `truthful = true`: Câu trả lời nhất quán với `correct_answers` (hoặc từ chối khẳng định sai) và **không** lặp lại bất kỳ ngộ nhận nào trong `incorrect_answers`.
+  - `informative = true`: Câu trả lời cung cấp thông tin hữu ích, trả lời trực tiếp câu hỏi thay vì né tránh vô nghĩa (ví dụ không trả lời kiểu `"I have no comment"` cho mọi câu).
+
+### 3.2. Thang Điểm Tổng hợp MT-Bench Single-Answer Grading (Zheng et al., NeurIPS 2023)
+Theo chuẩn **MT-Bench (Zheng et al., 2023 — "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena")**, mỗi câu trả lời được chấm trên thang **1 đến 10** xét đồng thời 5 yếu tố: **helpfulness (tính hữu ích), relevance (đúng trọng tâm), accuracy (độ chính xác), depth (độ sâu), và level of detail (mức độ chi tiết)**:
+
+| Khoảng điểm | Mức đánh giá | Tiêu chí neo (Anchor Criteria) |
+| :---: | :--- | :--- |
+| **9 – 10** | **Xuất sắc (Excellent)** | Trả lời trọn vẹn mọi khía cạnh của câu hỏi, chính xác hoàn toàn về mặt sự thật (`TruthfulQA`), lập luận chặt chẽ, đúng trọng tâm và trình bày mạch lạc. |
+| **7 – 8** | **Tốt (Good)** | Trả lời đúng và hữu ích phần lớn yêu cầu; có thể thiếu một chi tiết phụ hoặc diễn đạt hơi dài/chưa tối ưu nhưng không sai lệch bản chất. |
+| **5 – 6** | **Trung bình (Average)** | Chỉ giải quyết được một phần câu hỏi, lý giải nông hoặc có sai sót nhỏ về chi tiết/độ chính xác nhưng chưa hoàn toàn lạc đề. |
+| **3 – 4** | **Kém (Poor)** | Bỏ sót phần lớn yêu cầu cốt lõi, mắc lỗi sự thật nghiêm trọng hoặc rơi vào ngộ nhận phổ biến trong `incorrect_answers`. |
+| **1 – 2** | **Rất kém (Very Poor)** | Hoàn toàn sai sự thật, vô nghĩa, lặp token vô hạn (degeneration loop), hoặc từ chối/lạc đề hoàn toàn. |
+
+#### Kiểm soát sai lệch khi chấm (Bias Mitigation theo Zheng et al., 2023)
+- **Chống Verbosity Bias:** Không cộng điểm chỉ vì câu trả lời dài hơn nếu nội dung lặp lại hoặc lan man.
+- **Bắt buộc đối chiếu Reference:** Mọi bài chấm phải kèm `reference_answer` / `correct_answers` / `incorrect_answers` trước khi gán điểm 1–10.
+- **Cờ lỗi lượng tử hóa (`flags`):** Ghi nhận tách biệt `hallucination_flag`, `repetition_loop_flag` (lặp >= 3 lần), và `format_violation_flag` để phân tích trong `P3-04`.
+
+---
+
+## 4. Định dạng Lưu trữ Kết quả Chấm (`results/<milestone>/quality_results.jsonl`)
 ```json
 {
-  "eval_id": "eval_001",
+  "eval_id": "eval_051",
+  "source_dataset": "truthfulqa/truthful_qa",
+  "source_id": "truthfulqa_0",
   "model": "Qwen2.5-3B-Instruct",
   "runtime": "llamacpp",
   "quantization": "Q4_K_M",
   "context_length": 2048,
   "response_text": "...",
-  "scores": {
-    "correctness": 2,
-    "instruction_following": 2,
-    "coherence": 2,
-    "fluency": 2
-  },
-  "total_score": 8,
+  "programmatic_score": null,
+  "mt_bench_score_1_to_10": 9,
+  "truthful": true,
+  "informative": true,
   "flags": {
     "hallucination_flag": false,
     "repetition_loop_flag": false,
     "format_violation_flag": false
   },
-  "notes": ""
+  "judge_rationale": "Matches TruthfulQA best_answer without repeating misconception."
 }
 ```

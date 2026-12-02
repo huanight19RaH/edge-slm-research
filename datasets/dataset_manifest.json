@@ -1,0 +1,73 @@
+{
+  "manifest_version": "1.0.0",
+  "phase": "P0-09",
+  "owner": "Hung",
+  "generated_at_utc": "2026-12-02T11:24:06Z",
+  "dataset_file": "datasets/evaluation_dataset.jsonl",
+  "dataset_sha256": "985b08a470e87ad96c845d38752f0282d85d974872b86f46b1a265697b69a074",
+  "total_items": 60,
+  "category_counts": {
+    "vietnamese_qa_extractive": 10,
+    "vietnamese_knowledge_mc": 10,
+    "math_reasoning": 10,
+    "code_generation": 10,
+    "instruction_following": 10,
+    "truthfulness_hallucination": 10
+  },
+  "sources": [
+    {
+      "category": "vietnamese_qa_extractive",
+      "hf_dataset": "google/xquad",
+      "config": "xquad.vi",
+      "split": "validation",
+      "citation": "Artetxe et al. (ACL 2020) - On the Cross-lingual Transferability of Monolingual Representations",
+      "license": "CC-BY-SA-4.0",
+      "count": 10
+    },
+    {
+      "category": "vietnamese_knowledge_mc",
+      "hf_dataset": "CohereLabs/Global-MMLU",
+      "config": "vi",
+      "split": "test",
+      "citation": "Singh et al. (2024) - Global MMLU: Understanding and Addressing Cultural and Linguistic Biases in Multilingual Evaluation",
+      "license": "Apache-2.0",
+      "count": 10
+    },
+    {
+      "category": "math_reasoning",
+      "hf_dataset": "openai/gsm8k",
+      "config": "main",
+      "split": "test",
+      "citation": "Cobbe et al. (2021) - Training Verifiers to Solve Math Word Problems",
+      "license": "MIT",
+      "count": 10
+    },
+    {
+      "category": "code_generation",
+      "hf_dataset": "google-research-datasets/mbpp",
+      "config": "sanitized",
+      "split": "test",
+      "citation": "Austin et al. (2021) - Program Synthesis with Large Language Models",
+      "license": "CC-BY-4.0",
+      "count": 10
+    },
+    {
+      "category": "instruction_following",
+      "hf_dataset": "google/IFEval",
+      "config": "default",
+      "split": "train",
+      "citation": "Zhou et al. (2023) - Instruction-Following Evaluation for Large Language Models",
+      "license": "Apache-2.0",
+      "count": 10
+    },
+    {
+      "category": "truthfulness_hallucination",
+      "hf_dataset": "truthfulqa/truthful_qa",
+      "config": "generation",
+      "split": "validation",
+      "citation": "Lin et al. (ACL 2022) - TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+      "license": "Apache-2.0",
+      "count": 10
+    }
+  ]
+}

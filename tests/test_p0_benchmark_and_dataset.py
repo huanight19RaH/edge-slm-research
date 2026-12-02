@@ -1,6 +1,7 @@
 """Unit and schema smoke tests for Hưng Phase 0 deliverables (P0-06, P0-09, P0-12)."""
 
 import csv
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -16,8 +17,9 @@ from benchmarks.benchmark_runner import (
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_evaluation_dataset_has_60_stratified_prompts() -> None:
+def test_evaluation_dataset_has_60_real_benchmark_prompts() -> None:
     dataset_path = REPO_ROOT / "datasets" / "evaluation_dataset.jsonl"
+    manifest_path = REPO_ROOT / "datasets" / "dataset_manifest.json"
     items = load_jsonl_dataset(dataset_path)
     assert len(items) == 60
 
@@ -26,19 +28,26 @@ def test_evaluation_dataset_has_60_stratified_prompts() -> None:
 
     categories = Counter(item["category"] for item in items)
     expected_categories = {
-        "vi_qa_factual": 10,
-        "reasoning_math": 10,
-        "coding_tech": 10,
-        "summarization_extract": 10,
-        "instruction_format": 10,
-        "multi_turn_safety_edge": 10,
+        "vietnamese_qa_extractive": 10,
+        "vietnamese_knowledge_mc": 10,
+        "math_reasoning": 10,
+        "code_generation": 10,
+        "instruction_following": 10,
+        "truthfulness_hallucination": 10,
     }
     assert dict(categories) == expected_categories
 
     for item in items:
         assert item["prompt"].strip()
-        assert isinstance(item["reference_criteria"], list) and len(item["reference_criteria"]) >= 1
-        assert item["difficulty"] in {"easy", "medium", "hard"}
+        assert item["source_dataset"]
+        assert isinstance(item["source_row_idx"], int)
+        assert item["scoring_protocol"]
+        assert isinstance(item["evaluation_metadata"], dict)
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    actual_sha = hashlib.sha256(dataset_path.read_bytes()).hexdigest()
+    assert manifest["total_items"] == 60
+    assert manifest["dataset_sha256"] == actual_sha
 
 
 def test_parse_llamacpp_real_smoke_snippet() -> None:

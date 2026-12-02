@@ -1,8 +1,8 @@
 [
   {
     "schema_version": "1.0.0",
-    "run_id": "p0-dry-run-eval_001-d1be0aab",
-    "timestamp_utc": "2026-12-02T11:17:38Z",
+    "run_id": "p0-dry-run-eval_001-abac3032",
+    "timestamp_utc": "2026-12-02T11:24:07Z",
     "milestone": "P0",
     "is_dry_run": true,
     "is_warmup": true,
@@ -27,7 +27,7 @@
     },
     "experiment": {
       "prompt_id": "eval_001",
-      "category": "vi_qa_factual",
+      "category": "vietnamese_qa_extractive",
       "turn_index": null,
       "context_length": 2048,
       "max_new_tokens": 128,
@@ -35,17 +35,17 @@
     },
     "metrics": {
       "model_init_ms": null,
-      "prompt_tokens": 54,
+      "prompt_tokens": 266,
       "generated_tokens": 64,
       "ttft_ms": 120.0,
-      "prefill_tokens_per_sec": 450.0,
+      "prefill_tokens_per_sec": 2216.67,
       "decode_tokens_per_sec": 15.0,
       "total_elapsed_sec": 0.002
     },
     "system_telemetry": {
-      "peak_rss_mib": 36.45,
-      "sys_ram_used_peak_gib": 7.048,
-      "sys_ram_available_min_gib": 0.7,
+      "peak_rss_mib": 36.48,
+      "sys_ram_used_peak_gib": 6.92,
+      "sys_ram_available_min_gib": 0.829,
       "zram_used_delta_mib": 0.0,
       "temp_start_c": null,
       "temp_peak_c": null,
@@ -57,13 +57,13 @@
       "exit_code": 0,
       "ok": true,
       "error_message": null,
-      "output_preview": "[DRY-RUN] Validated prompt eval_001 (vi_qa_factual)"
+      "output_preview": "[DRY-RUN] Validated prompt eval_001 (vietnamese_qa_extractive)"
     }
   },
   {
     "schema_version": "1.0.0",
-    "run_id": "p0-dry-run-eval_002-125aed58",
-    "timestamp_utc": "2026-12-02T11:17:38Z",
+    "run_id": "p0-dry-run-eval_002-e5b68a72",
+    "timestamp_utc": "2026-12-02T11:24:07Z",
     "milestone": "P0",
     "is_dry_run": true,
     "is_warmup": false,
@@ -88,7 +88,7 @@
     },
     "experiment": {
       "prompt_id": "eval_002",
-      "category": "vi_qa_factual",
+      "category": "vietnamese_qa_extractive",
       "turn_index": null,
       "context_length": 2048,
       "max_new_tokens": 128,
@@ -96,17 +96,17 @@
     },
     "metrics": {
       "model_init_ms": null,
-      "prompt_tokens": 48,
+      "prompt_tokens": 240,
       "generated_tokens": 64,
       "ttft_ms": 120.0,
-      "prefill_tokens_per_sec": 400.0,
+      "prefill_tokens_per_sec": 2000.0,
       "decode_tokens_per_sec": 15.0,
       "total_elapsed_sec": 0.002
     },
     "system_telemetry": {
-      "peak_rss_mib": 36.46,
-      "sys_ram_used_peak_gib": 7.048,
-      "sys_ram_available_min_gib": 0.7,
+      "peak_rss_mib": 36.49,
+      "sys_ram_used_peak_gib": 6.92,
+      "sys_ram_available_min_gib": 0.829,
       "zram_used_delta_mib": 0.0,
       "temp_start_c": null,
       "temp_peak_c": null,
@@ -118,13 +118,13 @@
       "exit_code": 0,
       "ok": true,
       "error_message": null,
-      "output_preview": "[DRY-RUN] Validated prompt eval_002 (vi_qa_factual)"
+      "output_preview": "[DRY-RUN] Validated prompt eval_002 (vietnamese_qa_extractive)"
     }
   },
   {
     "schema_version": "1.0.0",
-    "run_id": "p0-dry-run-eval_003-0c2c2f17",
-    "timestamp_utc": "2026-12-02T11:17:38Z",
+    "run_id": "p0-dry-run-eval_003-3ace053d",
+    "timestamp_utc": "2026-12-02T11:24:07Z",
     "milestone": "P0",
     "is_dry_run": true,
     "is_warmup": false,
@@ -149,7 +149,7 @@
     },
     "experiment": {
       "prompt_id": "eval_003",
-      "category": "vi_qa_factual",
+      "category": "vietnamese_qa_extractive",
       "turn_index": null,
       "context_length": 2048,
       "max_new_tokens": 128,
@@ -157,17 +157,17 @@
     },
     "metrics": {
       "model_init_ms": null,
-      "prompt_tokens": 42,
+      "prompt_tokens": 160,
       "generated_tokens": 64,
       "ttft_ms": 120.0,
-      "prefill_tokens_per_sec": 350.0,
+      "prefill_tokens_per_sec": 1333.33,
       "decode_tokens_per_sec": 15.0,
       "total_elapsed_sec": 0.002
     },
     "system_telemetry": {
-      "peak_rss_mib": 36.46,
-      "sys_ram_used_peak_gib": 7.051,
-      "sys_ram_available_min_gib": 0.698,
+      "peak_rss_mib": 36.49,
+      "sys_ram_used_peak_gib": 6.92,
+      "sys_ram_available_min_gib": 0.829,
       "zram_used_delta_mib": 0.0,
       "temp_start_c": null,
       "temp_peak_c": null,
@@ -179,7 +179,7 @@
       "exit_code": 0,
       "ok": true,
       "error_message": null,
-      "output_preview": "[DRY-RUN] Validated prompt eval_003 (vi_qa_factual)"
+      "output_preview": "[DRY-RUN] Validated prompt eval_003 (vietnamese_qa_extractive)"
     }
   }
 ]
