@@ -3,7 +3,9 @@
 - **Mã Task:** `P0-09`
 - **Phụ trách:** Hưng (Benchmark & Evaluation Lead)
 - **Domain mục tiêu:** Mô hình Ngôn ngữ Nhỏ (SLM 3B) trả lời câu hỏi tổng quát ngoại tuyến (General-Purpose Offline QA Assistant).
-- **Tập dữ liệu chuẩn:** [datasets/evaluation_dataset.jsonl](../datasets/evaluation_dataset.jsonl) (`60` mẫu thực tế = `15` mẫu x `4` nhóm năng lực, trích xuất trực tiếp từ các bộ benchmark chuẩn quốc tế tại [datasets/dataset_manifest.json](../datasets/dataset_manifest.json)).
+- **Tập dữ liệu chuẩn:**
+  - Bản song ngữ mặc định (`10 VI + 50 EN`): [datasets/evaluation_dataset.jsonl](../datasets/evaluation_dataset.jsonl) (`60` mẫu = `15` mẫu x `4` nhóm, manifest [datasets/dataset_manifest.json](../datasets/dataset_manifest.json)).
+  - Bản thuần Tiếng Anh (`60 EN`): [datasets/evaluation_dataset_en.jsonl](../datasets/evaluation_dataset_en.jsonl) (`60` mẫu = `15` mẫu x `4` nhóm, thay 10 mẫu Việt bằng `Global-MMLU en` và `XQuAD en`, manifest [datasets/dataset_manifest_en.json](../datasets/dataset_manifest_en.json)).
 
 ---
 

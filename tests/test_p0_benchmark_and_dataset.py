@@ -48,6 +48,27 @@ def test_evaluation_dataset_has_60_general_domain_prompts() -> None:
     assert manifest["dataset_sha256"] == actual_sha
 
 
+def test_evaluation_dataset_en_has_60_english_only_prompts() -> None:
+    dataset_path = REPO_ROOT / "datasets" / "evaluation_dataset_en.jsonl"
+    manifest_path = REPO_ROOT / "datasets" / "dataset_manifest_en.json"
+    items = load_jsonl_dataset(dataset_path)
+    assert len(items) == 60
+    assert all(item["language"] == "en" for item in items)
+
+    categories = Counter(item["category"] for item in items)
+    assert dict(categories) == {
+        "logic_reasoning": 15,
+        "knowledge_qa": 15,
+        "summarization": 15,
+        "instruction_following": 15,
+    }
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    actual_sha = hashlib.sha256(dataset_path.read_bytes()).hexdigest()
+    assert manifest["total_items"] == 60
+    assert manifest["dataset_sha256"] == actual_sha
+
+
 def test_parse_llamacpp_real_smoke_snippet() -> None:
     sample_stdout = """
     [ Prompt: 90.9 t/s | Generation: 41.8 t/s ]

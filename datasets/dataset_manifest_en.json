@@ -1,0 +1,70 @@
+{
+  "manifest_version": "1.1.0",
+  "phase": "P0-09",
+  "domain": "General-Purpose Offline Question-Answering SLM (English-Only Edition)",
+  "owner": "Hung",
+  "generated_at_utc": "2026-12-02T11:36:17Z",
+  "dataset_file": "datasets/evaluation_dataset_en.jsonl",
+  "dataset_sha256": "e1601c5ca55164f78fd4a950349bb89a8dfd82824ff853567c36000bfd5041c0",
+  "total_items": 60,
+  "language_counts": {
+    "en": 60
+  },
+  "category_counts": {
+    "logic_reasoning": 15,
+    "knowledge_qa": 15,
+    "summarization": 15,
+    "instruction_following": 15
+  },
+  "sources": [
+    {
+      "category": "logic_reasoning",
+      "hf_dataset": "openai/gsm8k",
+      "config": "main",
+      "split": "test",
+      "count": 10
+    },
+    {
+      "category": "logic_reasoning",
+      "hf_dataset": "allenai/ai2_arc",
+      "config": "ARC-Challenge",
+      "split": "test",
+      "count": 5
+    },
+    {
+      "category": "knowledge_qa",
+      "hf_dataset": "CohereLabs/Global-MMLU",
+      "config": "en",
+      "split": "test",
+      "count": 5
+    },
+    {
+      "category": "knowledge_qa",
+      "hf_dataset": "google/xquad",
+      "config": "xquad.en",
+      "split": "validation",
+      "count": 5
+    },
+    {
+      "category": "knowledge_qa",
+      "hf_dataset": "truthfulqa/truthful_qa",
+      "config": "generation",
+      "split": "validation",
+      "count": 5
+    },
+    {
+      "category": "summarization",
+      "hf_dataset": "EdinburghNLP/xsum",
+      "config": "default",
+      "split": "test",
+      "count": 15
+    },
+    {
+      "category": "instruction_following",
+      "hf_dataset": "google/IFEval",
+      "config": "default",
+      "split": "train",
+      "count": 15
+    }
+  ]
+}
