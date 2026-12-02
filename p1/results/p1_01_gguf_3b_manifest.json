@@ -1,0 +1,96 @@
+{
+  "task_id": "P1-01",
+  "owner": "Phúc",
+  "source_model": {
+    "repo_id": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "license": "qwen-research",
+    "hf_files_verified": true,
+    "verified_file_count": 10
+  },
+  "config_parameters": {
+    "architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "model_type": "qwen2",
+    "num_hidden_layers": 36,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 2,
+    "hidden_size": 2048,
+    "head_dim": 128,
+    "intermediate_size": 11008,
+    "vocab_size": 151936,
+    "max_position_embeddings": 32768,
+    "tie_word_embeddings": true,
+    "torch_dtype": "bfloat16"
+  },
+  "tool_versions": {
+    "llama_cpp_tag": "b12776",
+    "llama_cpp_commit": "e38ea719bd29defbd8e5d11b5e1d799572cea45a",
+    "python": "3.12.12",
+    "gguf_python": "unknown",
+    "host_os": "Windows 11 (AMD64)"
+  },
+  "timestamp_utc": "2026-12-02T10:01:48.875827+00:00",
+  "checksums_file": "F:\\SLM_OrangePi5\\models\\gguf\\checksums.sha256",
+  "artifacts": {
+    "F16": {
+      "path": "F:\\SLM_OrangePi5\\models\\gguf\\qwen2.5-3b-instruct-f16.gguf",
+      "bytes": 6178317504,
+      "gib": 5.754,
+      "sha256": "23d4a0943db22892278e21859b6ea6c9d13af665a1471718af1b607e0835522f",
+      "command": "F:\\SLM_OrangePi5\\.venv\\Scripts\\python.exe F:\\SLM_OrangePi5\\tools\\llama_cpp_b12776\\repo\\convert_hf_to_gguf.py F:\\SLM_OrangePi5\\models\\Qwen2.5-3B-Instruct --outfile F:\\SLM_OrangePi5\\models\\gguf\\qwen2.5-3b-instruct-f16.gguf --outtype f16",
+      "gb_si": 6.1783,
+      "mib": 5892.1
+    },
+    "Q8_0": {
+      "path": "F:\\SLM_OrangePi5\\models\\gguf\\qwen2.5-3b-instruct-Q8_0.gguf",
+      "bytes": 3285476544,
+      "gib": 3.0598,
+      "sha256": "49306458ea69211b84113bb655dc5200060f53f377c2966910d93b45405859ed",
+      "command": "F:\\SLM_OrangePi5\\tools\\llama_cpp_b12776\\bin\\llama-quantize.exe F:\\SLM_OrangePi5\\models\\gguf\\qwen2.5-3b-instruct-f16.gguf F:\\SLM_OrangePi5\\models\\gguf\\qwen2.5-3b-instruct-Q8_0.gguf Q8_0",
+      "gb_si": 3.2855,
+      "mib": 3133.27
+    },
+    "Q4_K_M": {
+      "path": "F:\\SLM_OrangePi5\\models\\gguf\\qwen2.5-3b-instruct-Q4_K_M.gguf",
+      "bytes": 1929903296,
+      "gib": 1.7974,
+      "sha256": "a88e841c814c2e354b59c8d9a782bc7831fe66ba270826d4f5aaa7ebd74168eb",
+      "command": "F:\\SLM_OrangePi5\\tools\\llama_cpp_b12776\\bin\\llama-quantize.exe F:\\SLM_OrangePi5\\models\\gguf\\qwen2.5-3b-instruct-f16.gguf F:\\SLM_OrangePi5\\models\\gguf\\qwen2.5-3b-instruct-Q4_K_M.gguf Q4_K_M",
+      "gb_si": 1.9299,
+      "mib": 1840.5
+    }
+  },
+  "inference_smoke": {
+    "Q8_0": {
+      "returncode": 0,
+      "command": "F:\\SLM_OrangePi5\\tools\\llama_cpp_b12776\\bin\\llama-cli.exe -m F:\\SLM_OrangePi5\\models\\gguf\\qwen2.5-3b-instruct-Q8_0.gguf -p Explain KV cache in one sentence. -n 16 -c 512 --temp 0 --no-display-prompt -st",
+      "stdout_preview": "Loading model... \n\n▄▄ ▄▄\n██ ██\n██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄\n██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██\n██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀\n                                    ██    ██\n                                    ▀▀    ▀▀\n\nbuild      : b12776-e38ea719b\nmode",
+      "stderr_tail": []
+    },
+    "Q4_K_M": {
+      "returncode": 0,
+      "command": "F:\\SLM_OrangePi5\\tools\\llama_cpp_b12776\\bin\\llama-cli.exe -m F:\\SLM_OrangePi5\\models\\gguf\\qwen2.5-3b-instruct-Q4_K_M.gguf -p Explain KV cache in one sentence. -n 16 -c 512 --temp 0 --no-display-prompt -st",
+      "stdout_preview": "Loading model... \n\n▄▄ ▄▄\n██ ██\n██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄\n██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██\n██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀\n                                    ██    ██\n                                    ▀▀    ▀▀\n\nbuild      : b12776-e38ea719b\nmode",
+      "stderr_tail": []
+    }
+  },
+  "convert_log_tail": [
+    "Writing:  92%|█████████▏| 5.71G/6.17G [00:36<00:03, 138Mbyte/s]",
+    "Writing:  93%|█████████▎| 5.75G/6.17G [00:36<00:02, 144Mbyte/s]",
+    "Writing:  94%|█████████▍| 5.80G/6.17G [00:36<00:02, 147Mbyte/s]",
+    "Writing:  95%|█████████▍| 5.85G/6.17G [00:37<00:02, 139Mbyte/s]",
+    "Writing:  95%|█████████▍| 5.86G/6.17G [00:37<00:02, 141Mbyte/s]",
+    "Writing:  96%|█████████▌| 5.91G/6.17G [00:37<00:02, 131Mbyte/s]",
+    "Writing:  96%|█████████▋| 5.95G/6.17G [00:38<00:01, 138Mbyte/s]",
+    "Writing:  97%|█████████▋| 6.00G/6.17G [00:38<00:01, 142Mbyte/s]",
+    "Writing:  97%|█████████▋| 6.02G/6.17G [00:38<00:01, 133Mbyte/s]",
+    "Writing:  98%|█████████▊| 6.06G/6.17G [00:38<00:00, 143Mbyte/s]",
+    "Writing:  99%|█████████▉| 6.11G/6.17G [00:39<00:00, 145Mbyte/s]",
+    "Writing: 100%|█████████▉| 6.15G/6.17G [00:39<00:00, 140Mbyte/s]",
+    "Writing: 100%|█████████▉| 6.17G/6.17G [00:39<00:00, 140Mbyte/s]",
+    "Writing: 100%|██████████| 6.17G/6.17G [00:39<00:00, 156Mbyte/s]",
+    "INFO:hf-to-gguf:Model successfully exported to F:\\SLM_OrangePi5\\models\\gguf\\qwen2.5-3b-instruct-f16.gguf"
+  ]
+}
