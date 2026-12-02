@@ -1,8 +1,8 @@
 [
   {
     "schema_version": "1.0.0",
-    "run_id": "p0-dry-run-eval_001-abac3032",
-    "timestamp_utc": "2026-12-02T11:24:07Z",
+    "run_id": "p0-dry-run-eval_001-d7c20202",
+    "timestamp_utc": "2026-12-02T11:30:08Z",
     "milestone": "P0",
     "is_dry_run": true,
     "is_warmup": true,
@@ -27,7 +27,7 @@
     },
     "experiment": {
       "prompt_id": "eval_001",
-      "category": "vietnamese_qa_extractive",
+      "category": "logic_reasoning",
       "turn_index": null,
       "context_length": 2048,
       "max_new_tokens": 128,
@@ -35,17 +35,17 @@
     },
     "metrics": {
       "model_init_ms": null,
-      "prompt_tokens": 266,
+      "prompt_tokens": 134,
       "generated_tokens": 64,
       "ttft_ms": 120.0,
-      "prefill_tokens_per_sec": 2216.67,
+      "prefill_tokens_per_sec": 1116.67,
       "decode_tokens_per_sec": 15.0,
       "total_elapsed_sec": 0.002
     },
     "system_telemetry": {
-      "peak_rss_mib": 36.48,
-      "sys_ram_used_peak_gib": 6.92,
-      "sys_ram_available_min_gib": 0.829,
+      "peak_rss_mib": 36.46,
+      "sys_ram_used_peak_gib": 6.917,
+      "sys_ram_available_min_gib": 0.831,
       "zram_used_delta_mib": 0.0,
       "temp_start_c": null,
       "temp_peak_c": null,
@@ -57,13 +57,13 @@
       "exit_code": 0,
       "ok": true,
       "error_message": null,
-      "output_preview": "[DRY-RUN] Validated prompt eval_001 (vietnamese_qa_extractive)"
+      "output_preview": "[DRY-RUN] Validated prompt eval_001 (logic_reasoning)"
     }
   },
   {
     "schema_version": "1.0.0",
-    "run_id": "p0-dry-run-eval_002-e5b68a72",
-    "timestamp_utc": "2026-12-02T11:24:07Z",
+    "run_id": "p0-dry-run-eval_002-e599ad1e",
+    "timestamp_utc": "2026-12-02T11:30:08Z",
     "milestone": "P0",
     "is_dry_run": true,
     "is_warmup": false,
@@ -88,7 +88,7 @@
     },
     "experiment": {
       "prompt_id": "eval_002",
-      "category": "vietnamese_qa_extractive",
+      "category": "logic_reasoning",
       "turn_index": null,
       "context_length": 2048,
       "max_new_tokens": 128,
@@ -96,17 +96,17 @@
     },
     "metrics": {
       "model_init_ms": null,
-      "prompt_tokens": 240,
+      "prompt_tokens": 74,
       "generated_tokens": 64,
       "ttft_ms": 120.0,
-      "prefill_tokens_per_sec": 2000.0,
+      "prefill_tokens_per_sec": 616.67,
       "decode_tokens_per_sec": 15.0,
       "total_elapsed_sec": 0.002
     },
     "system_telemetry": {
-      "peak_rss_mib": 36.49,
-      "sys_ram_used_peak_gib": 6.92,
-      "sys_ram_available_min_gib": 0.829,
+      "peak_rss_mib": 36.46,
+      "sys_ram_used_peak_gib": 6.917,
+      "sys_ram_available_min_gib": 0.831,
       "zram_used_delta_mib": 0.0,
       "temp_start_c": null,
       "temp_peak_c": null,
@@ -118,13 +118,13 @@
       "exit_code": 0,
       "ok": true,
       "error_message": null,
-      "output_preview": "[DRY-RUN] Validated prompt eval_002 (vietnamese_qa_extractive)"
+      "output_preview": "[DRY-RUN] Validated prompt eval_002 (logic_reasoning)"
     }
   },
   {
     "schema_version": "1.0.0",
-    "run_id": "p0-dry-run-eval_003-3ace053d",
-    "timestamp_utc": "2026-12-02T11:24:07Z",
+    "run_id": "p0-dry-run-eval_003-6ffef11f",
+    "timestamp_utc": "2026-12-02T11:30:08Z",
     "milestone": "P0",
     "is_dry_run": true,
     "is_warmup": false,
@@ -149,7 +149,7 @@
     },
     "experiment": {
       "prompt_id": "eval_003",
-      "category": "vietnamese_qa_extractive",
+      "category": "logic_reasoning",
       "turn_index": null,
       "context_length": 2048,
       "max_new_tokens": 128,
@@ -157,17 +157,17 @@
     },
     "metrics": {
       "model_init_ms": null,
-      "prompt_tokens": 160,
+      "prompt_tokens": 100,
       "generated_tokens": 64,
       "ttft_ms": 120.0,
-      "prefill_tokens_per_sec": 1333.33,
+      "prefill_tokens_per_sec": 833.33,
       "decode_tokens_per_sec": 15.0,
       "total_elapsed_sec": 0.002
     },
     "system_telemetry": {
-      "peak_rss_mib": 36.49,
-      "sys_ram_used_peak_gib": 6.92,
-      "sys_ram_available_min_gib": 0.829,
+      "peak_rss_mib": 36.47,
+      "sys_ram_used_peak_gib": 6.917,
+      "sys_ram_available_min_gib": 0.831,
       "zram_used_delta_mib": 0.0,
       "temp_start_c": null,
       "temp_peak_c": null,
@@ -179,7 +179,68 @@
       "exit_code": 0,
       "ok": true,
       "error_message": null,
-      "output_preview": "[DRY-RUN] Validated prompt eval_003 (vietnamese_qa_extractive)"
+      "output_preview": "[DRY-RUN] Validated prompt eval_003 (logic_reasoning)"
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "run_id": "p0-dry-run-eval_004-efa3ed17",
+    "timestamp_utc": "2026-12-02T11:30:08Z",
+    "milestone": "P0",
+    "is_dry_run": true,
+    "is_warmup": false,
+    "hardware": {
+      "board": "Orange Pi 5",
+      "soc": "Rockchip RK3588S",
+      "architecture": "aarch64",
+      "safe_budget_gib": 6.5
+    },
+    "model": {
+      "name": "Qwen2.5-3B-Instruct",
+      "hf_repo": "Qwen/Qwen2.5-3B-Instruct",
+      "format": "gguf",
+      "quantization": "Q4_K_M",
+      "file_size_mib": null
+    },
+    "runtime": {
+      "backend": "dry-run",
+      "version": "schema-dry-run-1.0",
+      "threads": 4,
+      "npu_cores": null
+    },
+    "experiment": {
+      "prompt_id": "eval_004",
+      "category": "logic_reasoning",
+      "turn_index": null,
+      "context_length": 2048,
+      "max_new_tokens": 128,
+      "temperature": 0.0
+    },
+    "metrics": {
+      "model_init_ms": null,
+      "prompt_tokens": 80,
+      "generated_tokens": 64,
+      "ttft_ms": 120.0,
+      "prefill_tokens_per_sec": 666.67,
+      "decode_tokens_per_sec": 15.0,
+      "total_elapsed_sec": 0.002
+    },
+    "system_telemetry": {
+      "peak_rss_mib": 36.47,
+      "sys_ram_used_peak_gib": 6.917,
+      "sys_ram_available_min_gib": 0.831,
+      "zram_used_delta_mib": 0.0,
+      "temp_start_c": null,
+      "temp_peak_c": null,
+      "temp_end_c": null,
+      "within_budget_6_5_gib": false,
+      "oom_flag": false
+    },
+    "status": {
+      "exit_code": 0,
+      "ok": true,
+      "error_message": null,
+      "output_preview": "[DRY-RUN] Validated prompt eval_004 (logic_reasoning)"
     }
   }
 ]

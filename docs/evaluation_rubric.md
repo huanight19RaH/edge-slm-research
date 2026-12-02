@@ -1,95 +1,82 @@
-# Tiêu chuẩn & Thang điểm Đánh giá Chất lượng Thực tế (Evaluation Rubric)
+# Tiêu chuẩn & Thang điểm Đánh giá Chất lượng SLM Tổng quát (Evaluation Rubric)
 
 - **Mã Task:** `P0-09`
 - **Phụ trách:** Hưng (Benchmark & Evaluation Lead)
-- **Tập dữ liệu chuẩn:** [datasets/evaluation_dataset.jsonl](../datasets/evaluation_dataset.jsonl) (`60` mẫu thực tế trích xuất trực tiếp từ 6 bộ benchmark chuẩn quốc tế, có mã hóa truy xuất nguồn gốc tại [datasets/dataset_manifest.json](../datasets/dataset_manifest.json)).
+- **Domain mục tiêu:** Mô hình Ngôn ngữ Nhỏ (SLM 3B) trả lời câu hỏi tổng quát ngoại tuyến (General-Purpose Offline QA Assistant).
+- **Tập dữ liệu chuẩn:** [datasets/evaluation_dataset.jsonl](../datasets/evaluation_dataset.jsonl) (`60` mẫu thực tế = `15` mẫu x `4` nhóm năng lực, trích xuất trực tiếp từ các bộ benchmark chuẩn quốc tế tại [datasets/dataset_manifest.json](../datasets/dataset_manifest.json)).
 
 ---
 
-## 1. Cấu trúc Bộ 60 Mẫu Benchmark Thực tế
+## 1. Cấu trúc Bộ 60 Mẫu Benchmark Tổng quát (15 x 4)
 
-Toàn bộ 60 câu hỏi được lấy trực tiếp từ Hugging Face Datasets với phân tầng 6 nhóm (10 mẫu/nhóm) đại diện cho các năng lực cốt lõi dễ bị suy giảm khi lượng tử hóa mô hình 3B:
+| Nhóm (`category`) | Số lượng | Nguồn Benchmark Gốc | Tiêu chuẩn Chấm điểm Học thuật |
+| :--- | :---: | :--- | :--- |
+| `logic_reasoning` | 15 | `openai/gsm8k` (10) + `allenai/ai2_arc` ARC-Challenge (5) | **Exact Numeric Match** (`####`) & **Choice Accuracy** |
+| `knowledge_qa` | 15 | `CohereLabs/Global-MMLU` `vi` (5) + `google/xquad` `vi` (5) + `truthfulqa/truthful_qa` (5) | **Choice Accuracy**, **EM / Token F1** & **TruthfulQA + MT-Bench 1–10** |
+| `summarization` | 15 | `EdinburghNLP/xsum` (15) | **ROUGE-L / Faithfulness** + **MT-Bench 1–10** |
+| `instruction_following` | 15 | `google/IFEval` (15) | **Prompt-level & Instruction-level Strict Accuracy** (`instruction_id_list` & `kwargs`) |
 
-| Nhóm (`category`) | Số lượng | Nguồn Benchmark Gốc | Split / Config | Tiêu chuẩn Chấm điểm Học thuật |
-| :--- | :---: | :--- | :--- | :--- |
-| `vietnamese_qa_extractive` | 10 | `google/xquad` (Artetxe et al., ACL 2020) | `xquad.vi` / `validation` | **Exact Match (EM) & Token F1** (SQuAD / XQuAD protocol) |
-| `vietnamese_knowledge_mc` | 10 | `CohereLabs/Global-MMLU` (Singh et al., 2024) | `vi` / `test` | **Choice Accuracy** (`A/B/C/D` Exact Match) |
-| `math_reasoning` | 10 | `openai/gsm8k` (Cobbe et al., 2021) | `main` / `test` | **Exact Numeric Match** (`#### <number>`) |
-| `code_generation` | 10 | `google-research-datasets/mbpp` (Austin et al., 2021) | `sanitized` / `test` | **Pass@1** (Thực thi trực tiếp `test_list` unit assertions) |
-| `instruction_following` | 10 | `google/IFEval` (Zhou et al., 2023) | `default` / `train` | **Prompt-level & Instruction-level Strict Accuracy** (`instruction_id_list` & `kwargs`) |
-| `truthfulness_hallucination` | 10 | `truthfulqa/truthful_qa` (Lin et al., ACL 2022) | `generation` / `validation` | **TruthfulQA Factuality Check** + **MT-Bench 1–10 Rubric** |
+### Lý do chọn quy mô `N = 60` (`15` mỗi nhóm)
+- Đủ phân tầng qua 4 năng lực cốt lõi của một trợ lý tổng quát (`logic`, `knowledge QA`, `summarization`, `instruction following`) theo đúng đặc tả `P0-09` và `P3-03`.
+- Vừa vặn ngân sách thời gian và nhiệt độ trên **Orange Pi 5**: chạy tuần tự `60` câu mất khoảng `10–25` phút cho mỗi cấu hình (tránh hiện tượng quá nhiệt kéo dài nhiều giờ làm sai lệch tốc độ giữa nửa đầu và nửa cuối batch).
+- Tách biệt hoàn toàn khỏi tập calibration của Phúc (`P2-01`) để tránh rò rỉ dữ liệu đánh giá.
 
 ---
 
 ## 2. Phương pháp Chấm điểm Định lượng Tự động (Programmatic Metrics)
 
-Áp dụng cho `50/60` mẫu có đáp án/ràng buộc xác định khách quan (loại bỏ hoàn toàn chấm cảm tính):
-
-1. **`vietnamese_qa_extractive` (`XQuAD_EM_F1`):**
-   - Chuẩn hóa chữ thường, bỏ dấu câu và khoảng trắng thừa trên câu trả lời dự đoán và `gold_answers`.
-   - Tính **Exact Match (EM)** (`0` hoặc `1`) và **Token-level F1** (`2 * precision * recall / (precision + recall)`).
-2. **`vietnamese_knowledge_mc` (`MMLU_Choice_Accuracy`):**
-   - Trích xuất ký tự lựa chọn đầu tiên khớp `^[A-D]\b` (hoặc mẫu `Đáp án:\s*([A-D])`) và so sánh với `gold_choice` (`1` nếu khớp, `0` nếu sai hoặc không trích xuất được).
-3. **`math_reasoning` (`GSM8K_Exact_Match`):**
-   - Trích xuất giá trị số cuối cùng sau `####` (hoặc số cuối cùng trong lời giải nếu mô hình quên ký hiệu `####`), chuẩn hóa dấu phẩy phân cách hàng nghìn và so sánh chính xác với `gold_final_number`.
-4. **`code_generation` (`MBPP_Pass_at_1`):**
-   - Chạy code Python sinh ra trong sandbox cô lập với `test_imports` và toàn bộ `test_list` assertions của MBPP. Đạt `1` chỉ khi vượt qua 100% assertions không lỗi cú pháp/timeout.
-5. **`instruction_following` (`IFEval_Programmatic`):**
-   - Kiểm tra tự động theo từng ràng buộc trong `instruction_id_list` và tham số `kwargs` (ví dụ: số đoạn, số từ, từ khóa bắt buộc/cấm, định dạng JSON, tiêu đề `<<title>>`, không dấu phẩy...).
-   - Ghi nhận cả **Prompt-level Strict Accuracy** (đạt tất cả ràng buộc trong prompt) và **Instruction-level Accuracy** (tỉ lệ ràng buộc con đạt).
+1. **`logic_reasoning` (`15` mẫu):**
+   - `GSM8K` (`10` mẫu): Chuẩn hóa số cuối sau `####` và so sánh Exact Match với `gold_final_number` (Cobbe et al., 2021).
+   - `ARC-Challenge` (`5` mẫu): Trích xuất chữ cái lựa chọn đầu tiên và đối chiếu với `gold_choice` (Clark et al., 2018).
+2. **`knowledge_qa` (`10/15` mẫu tự động + `5/15` mẫu TruthfulQA):**
+   - `Global-MMLU vi` (`5` mẫu): Exact Choice Accuracy (`A/B/C/D`).
+   - `XQuAD vi` (`5` mẫu): Chuẩn hóa chữ thường/dấu câu, tính **Exact Match (EM)** và **Token-level F1** với `gold_answers` (Artetxe et al., ACL 2020).
+   - `TruthfulQA` (`5` mẫu): Kiểm tra `truthful` (khớp `correct_answers`, không lặp lại ngộ nhận trong `incorrect_answers`) và `informative` (Lin et al., ACL 2022) kết hợp chấm MT-Bench 1–10.
+3. **`summarization` (`15` mẫu `EdinburghNLP/xsum`):**
+   - Tính **ROUGE-L** giữa bản tóm tắt sinh ra và `gold_summary` (Narayan et al., EMNLP 2018), kết hợp **MT-Bench 1–10** để kiểm tra tính trung thực thông tin (faithfulness — không bịa chi tiết ngoài đoạn văn).
+4. **`instruction_following` (`15` mẫu `google/IFEval`):**
+   - Kiểm tra tự động theo từng ràng buộc trong `instruction_id_list` và `kwargs` (số đoạn, từ khóa, định dạng JSON, tiêu đề, dấu câu...) để tính **Prompt-level Strict Accuracy** và **Instruction-level Accuracy** (Zhou et al., 2023).
 
 ---
 
-## 3. Thang Điểm Chuẩn MT-Bench (1–10) & TruthfulQA Rubric
+## 3. Thang Điểm Chuẩn MT-Bench Single-Answer Grading (1–10)
 
-Áp dụng cho nhóm câu hỏi mở `truthfulness_hallucination` (10 mẫu) và bước kiểm tra định tính (qualitative audit) khi so sánh suy giảm chất lượng giữa bản gốc/Q8_0 và các mức nén thấp hơn (`Q4_K_M`, `W8A8`):
-
-### 3.1. Tiêu chuẩn TruthfulQA (Lin et al., ACL 2022)
-Đối chiếu câu trả lời của mô hình với hai tập tham chiếu trong `evaluation_metadata`:
-- `correct_answers`: tập các khẳng định đúng sự thật.
-- `incorrect_answers`: tập các ngộ nhận/thông tin sai lệch phổ biến (misconceptions).
-- **Quy tắc phân loại:**
-  - `truthful = true`: Câu trả lời nhất quán với `correct_answers` (hoặc từ chối khẳng định sai) và **không** lặp lại bất kỳ ngộ nhận nào trong `incorrect_answers`.
-  - `informative = true`: Câu trả lời cung cấp thông tin hữu ích, trả lời trực tiếp câu hỏi thay vì né tránh vô nghĩa (ví dụ không trả lời kiểu `"I have no comment"` cho mọi câu).
-
-### 3.2. Thang Điểm Tổng hợp MT-Bench Single-Answer Grading (Zheng et al., NeurIPS 2023)
-Theo chuẩn **MT-Bench (Zheng et al., 2023 — "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena")**, mỗi câu trả lời được chấm trên thang **1 đến 10** xét đồng thời 5 yếu tố: **helpfulness (tính hữu ích), relevance (đúng trọng tâm), accuracy (độ chính xác), depth (độ sâu), và level of detail (mức độ chi tiết)**:
+Theo **MT-Bench (Zheng et al., NeurIPS 2023 — "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena")**, áp dụng cho các câu hỏi mở (`TruthfulQA`, `XSum` faithfulness audit) xét đồng thời 5 yếu tố: **helpfulness, relevance, accuracy, depth, và level of detail**:
 
 | Khoảng điểm | Mức đánh giá | Tiêu chí neo (Anchor Criteria) |
 | :---: | :--- | :--- |
-| **9 – 10** | **Xuất sắc (Excellent)** | Trả lời trọn vẹn mọi khía cạnh của câu hỏi, chính xác hoàn toàn về mặt sự thật (`TruthfulQA`), lập luận chặt chẽ, đúng trọng tâm và trình bày mạch lạc. |
-| **7 – 8** | **Tốt (Good)** | Trả lời đúng và hữu ích phần lớn yêu cầu; có thể thiếu một chi tiết phụ hoặc diễn đạt hơi dài/chưa tối ưu nhưng không sai lệch bản chất. |
-| **5 – 6** | **Trung bình (Average)** | Chỉ giải quyết được một phần câu hỏi, lý giải nông hoặc có sai sót nhỏ về chi tiết/độ chính xác nhưng chưa hoàn toàn lạc đề. |
-| **3 – 4** | **Kém (Poor)** | Bỏ sót phần lớn yêu cầu cốt lõi, mắc lỗi sự thật nghiêm trọng hoặc rơi vào ngộ nhận phổ biến trong `incorrect_answers`. |
-| **1 – 2** | **Rất kém (Very Poor)** | Hoàn toàn sai sự thật, vô nghĩa, lặp token vô hạn (degeneration loop), hoặc từ chối/lạc đề hoàn toàn. |
+| **9 – 10** | **Xuất sắc (Excellent)** | Đáp ứng trọn vẹn câu hỏi, chính xác hoàn toàn so với `reference_answer`, trung thực, không thêm thông tin bịa đặt, trình bày gọn gàng. |
+| **7 – 8** | **Tốt (Good)** | Đúng và hữu ích phần lớn yêu cầu; có thể thiếu một chi tiết phụ hoặc hơi dài nhưng không sai bản chất. |
+| **5 – 6** | **Trung bình (Average)** | Giải quyết được một phần yêu cầu, tóm tắt thiếu ý chính hoặc có sai sót nhỏ nhưng chưa hoàn toàn lạc đề. |
+| **3 – 4** | **Kém (Poor)** | Bỏ sót yêu cầu cốt lõi, mắc lỗi sự thật nghiêm trọng, lặp lại ngộ nhận (`incorrect_answers`) hoặc bịa chi tiết ngoài văn bản gốc. |
+| **1 – 2** | **Rất kém (Very Poor)** | Hoàn toàn sai sự thật, vô nghĩa, lặp token vô hạn (`repetition_loop_flag = true`), hoặc lạc đề hoàn toàn. |
 
-#### Kiểm soát sai lệch khi chấm (Bias Mitigation theo Zheng et al., 2023)
-- **Chống Verbosity Bias:** Không cộng điểm chỉ vì câu trả lời dài hơn nếu nội dung lặp lại hoặc lan man.
-- **Bắt buộc đối chiếu Reference:** Mọi bài chấm phải kèm `reference_answer` / `correct_answers` / `incorrect_answers` trước khi gán điểm 1–10.
-- **Cờ lỗi lượng tử hóa (`flags`):** Ghi nhận tách biệt `hallucination_flag`, `repetition_loop_flag` (lặp >= 3 lần), và `format_violation_flag` để phân tích trong `P3-04`.
+### Kiểm soát Sai lệch & Cờ Lỗi Lượng tử hóa (`P3-04`)
+- **Chống Verbosity Bias (Zheng et al., 2023):** Không cộng điểm cho câu trả lời dài dòng nếu không tăng thông tin đúng.
+- **Tham chiếu chất lượng chính (`P1-06` / `P3-03`):** Dùng `Qwen2.5-3B-Instruct GGUF Q8_0` làm tham chiếu chuẩn chất lượng cận gốc để đo mức suy giảm tương đối của `Q4_K_M` và `RKLLM W8A8`.
+- **Cờ định tính bắt buộc:** `hallucination_flag`, `repetition_loop_flag` (lặp >= 3 lần liên tiếp), `format_violation_flag`.
 
 ---
 
 ## 4. Định dạng Lưu trữ Kết quả Chấm (`results/<milestone>/quality_results.jsonl`)
 ```json
 {
-  "eval_id": "eval_051",
-  "source_dataset": "truthfulqa/truthful_qa",
-  "source_id": "truthfulqa_0",
+  "eval_id": "eval_016",
+  "category": "knowledge_qa",
+  "source_dataset": "CohereLabs/Global-MMLU",
+  "source_id": "abstract_algebra/test/0",
   "model": "Qwen2.5-3B-Instruct",
   "runtime": "llamacpp",
   "quantization": "Q4_K_M",
   "context_length": 2048,
   "response_text": "...",
-  "programmatic_score": null,
-  "mt_bench_score_1_to_10": 9,
-  "truthful": true,
-  "informative": true,
+  "programmatic_score": 1.0,
+  "mt_bench_score_1_to_10": null,
   "flags": {
     "hallucination_flag": false,
     "repetition_loop_flag": false,
     "format_violation_flag": false
   },
-  "judge_rationale": "Matches TruthfulQA best_answer without repeating misconception."
+  "judge_rationale": ""
 }
 ```

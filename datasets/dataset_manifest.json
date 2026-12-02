@@ -1,40 +1,21 @@
 {
-  "manifest_version": "1.0.0",
+  "manifest_version": "1.1.0",
   "phase": "P0-09",
+  "domain": "General-Purpose Offline Question-Answering SLM",
   "owner": "Hung",
-  "generated_at_utc": "2026-12-02T11:24:06Z",
+  "generated_at_utc": "2026-12-02T11:30:07Z",
   "dataset_file": "datasets/evaluation_dataset.jsonl",
-  "dataset_sha256": "985b08a470e87ad96c845d38752f0282d85d974872b86f46b1a265697b69a074",
+  "dataset_sha256": "ff0328f5fa38f37a3dc806e53dc7dacdfabf1cecdd87306fd5bb08685525be2c",
   "total_items": 60,
   "category_counts": {
-    "vietnamese_qa_extractive": 10,
-    "vietnamese_knowledge_mc": 10,
-    "math_reasoning": 10,
-    "code_generation": 10,
-    "instruction_following": 10,
-    "truthfulness_hallucination": 10
+    "logic_reasoning": 15,
+    "knowledge_qa": 15,
+    "summarization": 15,
+    "instruction_following": 15
   },
   "sources": [
     {
-      "category": "vietnamese_qa_extractive",
-      "hf_dataset": "google/xquad",
-      "config": "xquad.vi",
-      "split": "validation",
-      "citation": "Artetxe et al. (ACL 2020) - On the Cross-lingual Transferability of Monolingual Representations",
-      "license": "CC-BY-SA-4.0",
-      "count": 10
-    },
-    {
-      "category": "vietnamese_knowledge_mc",
-      "hf_dataset": "CohereLabs/Global-MMLU",
-      "config": "vi",
-      "split": "test",
-      "citation": "Singh et al. (2024) - Global MMLU: Understanding and Addressing Cultural and Linguistic Biases in Multilingual Evaluation",
-      "license": "Apache-2.0",
-      "count": 10
-    },
-    {
-      "category": "math_reasoning",
+      "category": "logic_reasoning",
       "hf_dataset": "openai/gsm8k",
       "config": "main",
       "split": "test",
@@ -43,13 +24,49 @@
       "count": 10
     },
     {
-      "category": "code_generation",
-      "hf_dataset": "google-research-datasets/mbpp",
-      "config": "sanitized",
+      "category": "logic_reasoning",
+      "hf_dataset": "allenai/ai2_arc",
+      "config": "ARC-Challenge",
       "split": "test",
-      "citation": "Austin et al. (2021) - Program Synthesis with Large Language Models",
-      "license": "CC-BY-4.0",
-      "count": 10
+      "citation": "Clark et al. (2018) - Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge",
+      "license": "CC-BY-SA-4.0",
+      "count": 5
+    },
+    {
+      "category": "knowledge_qa",
+      "hf_dataset": "CohereLabs/Global-MMLU",
+      "config": "vi",
+      "split": "test",
+      "citation": "Singh et al. (2024) - Global MMLU",
+      "license": "Apache-2.0",
+      "count": 5
+    },
+    {
+      "category": "knowledge_qa",
+      "hf_dataset": "google/xquad",
+      "config": "xquad.vi",
+      "split": "validation",
+      "citation": "Artetxe et al. (ACL 2020) - Cross-lingual Transferability (XQuAD)",
+      "license": "CC-BY-SA-4.0",
+      "count": 5
+    },
+    {
+      "category": "knowledge_qa",
+      "hf_dataset": "truthfulqa/truthful_qa",
+      "config": "generation",
+      "split": "validation",
+      "citation": "Lin et al. (ACL 2022) - TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+      "license": "Apache-2.0",
+      "count": 5
+    },
+    {
+      "category": "summarization",
+      "hf_dataset": "EdinburghNLP/xsum",
+      "config": "default",
+      "split": "test",
+      "citation": "Narayan et al. (EMNLP 2018) - Don't Give Me the Details, Just the Summary! (XSum)",
+      "license": "MIT",
+      "count": 15
     },
     {
       "category": "instruction_following",
@@ -58,16 +75,7 @@
       "split": "train",
       "citation": "Zhou et al. (2023) - Instruction-Following Evaluation for Large Language Models",
       "license": "Apache-2.0",
-      "count": 10
-    },
-    {
-      "category": "truthfulness_hallucination",
-      "hf_dataset": "truthfulqa/truthful_qa",
-      "config": "generation",
-      "split": "validation",
-      "citation": "Lin et al. (ACL 2022) - TruthfulQA: Measuring How Models Mimic Human Falsehoods",
-      "license": "Apache-2.0",
-      "count": 10
+      "count": 15
     }
   ]
 }

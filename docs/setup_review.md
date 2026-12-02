@@ -33,7 +33,7 @@
 | :--- | :--- | :--- |
 | `P0-03` | Hoàn thành | Commit `114e61d` trên `main`: cấu trúc thư mục gốc, `README.md`, `.gitignore`, `requirements.txt`, `configs/`. |
 | `P0-06` | Hoàn thành | `docs/benchmark_protocol.md` và `configs/result_schema.json`. |
-| `P0-09` | Hoàn thành | `datasets/evaluation_dataset.jsonl` (60 câu hỏi phân tầng 6 nhóm) và `docs/evaluation_rubric.md`. |
+| `P0-09` | Hoàn thành | `datasets/evaluation_dataset.jsonl` (60 câu hỏi tổng quát phân tầng 4 nhóm x 15 câu từ HF benchmarks), `datasets/dataset_manifest.json` và `docs/evaluation_rubric.md`. |
 | `P0-12` | Hoàn thành | `benchmarks/benchmark_runner.py`, `results/p0_setup/sample_benchmark_results.json`, `tests/test_p0_benchmark_and_dataset.py`. |
 | `P0-15` | Hoàn thành | Tài liệu review này (`docs/setup_review.md`). |
 

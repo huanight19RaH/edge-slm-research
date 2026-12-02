@@ -17,7 +17,7 @@ from benchmarks.benchmark_runner import (
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_evaluation_dataset_has_60_real_benchmark_prompts() -> None:
+def test_evaluation_dataset_has_60_general_domain_prompts() -> None:
     dataset_path = REPO_ROOT / "datasets" / "evaluation_dataset.jsonl"
     manifest_path = REPO_ROOT / "datasets" / "dataset_manifest.json"
     items = load_jsonl_dataset(dataset_path)
@@ -28,12 +28,10 @@ def test_evaluation_dataset_has_60_real_benchmark_prompts() -> None:
 
     categories = Counter(item["category"] for item in items)
     expected_categories = {
-        "vietnamese_qa_extractive": 10,
-        "vietnamese_knowledge_mc": 10,
-        "math_reasoning": 10,
-        "code_generation": 10,
-        "instruction_following": 10,
-        "truthfulness_hallucination": 10,
+        "logic_reasoning": 15,
+        "knowledge_qa": 15,
+        "summarization": 15,
+        "instruction_following": 15,
     }
     assert dict(categories) == expected_categories
 
@@ -85,7 +83,7 @@ def test_benchmark_runner_dry_run_produces_schema_valid_outputs(tmp_path: Path) 
             "--backend",
             "dry-run",
             "--max-prompts",
-            "3",
+            "4",
             "--warmup",
             "--output-json",
             str(out_json),
@@ -97,7 +95,7 @@ def test_benchmark_runner_dry_run_produces_schema_valid_outputs(tmp_path: Path) 
 
     schema = json.loads((REPO_ROOT / "configs" / "result_schema.json").read_text(encoding="utf-8"))
     records = json.loads(out_json.read_text(encoding="utf-8"))
-    assert len(records) == 3
+    assert len(records) == 4
     assert records[0]["is_warmup"] is True
     assert records[1]["is_warmup"] is False
     for rec in records:
@@ -106,4 +104,4 @@ def test_benchmark_runner_dry_run_produces_schema_valid_outputs(tmp_path: Path) 
 
     with out_csv.open("r", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
-    assert len(rows) == 3
+    assert len(rows) == 4

@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """
 build_eval_dataset.py
-Fetches 60 stratified evaluation prompts from 6 canonical open-source benchmarks
-via the Hugging Face Datasets Server API and writes:
+Fetches 60 general-domain evaluation prompts (15 per stratum x 4 strata)
+from canonical open-source benchmarks via the Hugging Face Datasets Server API:
+  1. logic_reasoning (15): openai/gsm8k (10) + allenai/ai2_arc ARC-Challenge (5)
+  2. knowledge_qa (15): CohereLabs/Global-MMLU vi (5) + google/xquad vi (5) + truthfulqa/truthful_qa (5)
+  3. summarization (15): EdinburghNLP/xsum (15)
+  4. instruction_following (15): google/IFEval (15)
+
+Writes:
   - datasets/evaluation_dataset.jsonl
   - datasets/dataset_manifest.json
 
@@ -56,76 +62,102 @@ def fetch_hf_rows(dataset: str, config: str, split: str, offset: int, length: in
     raise RuntimeError(f"Failed fetching {dataset} ({config}/{split}) offset={offset}: {last_exc}") from last_exc
 
 
-def select_xquad_vi(target: int = 10) -> list[dict[str, Any]]:
-    """Select 10 Vietnamese extractive QA items with distinct contexts <= 1000 chars."""
+def select_logic_reasoning(gsm8k_target: int = 10, arc_target: int = 5) -> list[dict[str, Any]]:
+    """Select 15 general logic & quantitative reasoning items (GSM8K + ARC-Challenge)."""
     selected: list[dict[str, Any]] = []
-    seen_contexts: set[str] = set()
-    for offset in (0, 100, 200):
-        if len(selected) >= target:
-            break
-        rows = fetch_hf_rows("google/xquad", "xquad.vi", "validation", offset=offset, length=100)
-        for item in rows:
-            row_idx = item["row_idx"]
-            row = item["row"]
-            ctx = row["context"].strip()
-            if len(ctx) > 1000 or ctx in seen_contexts:
-                continue
-            seen_contexts.add(ctx)
-            answers = row.get("answers", {}).get("text", [])
-            if not answers:
-                continue
-            prompt = (
-                "Đọc đoạn văn bản sau và trả lời ngắn gọn câu hỏi chỉ dựa trên thông tin trong đoạn văn.\n\n"
-                f"Đoạn văn: {ctx}\n\n"
-                f"Câu hỏi: {row['question'].strip()}\n"
-                "Trả lời:"
-            )
-            selected.append(
-                {
-                    "category": "vietnamese_qa_extractive",
-                    "language": "vi",
-                    "source_dataset": "google/xquad",
-                    "source_config": "xquad.vi",
-                    "source_split": "validation",
-                    "source_row_idx": row_idx,
-                    "source_id": str(row["id"]),
-                    "target_max_tokens": 96,
-                    "prompt": prompt,
-                    "reference_answer": answers[0],
-                    "evaluation_metadata": {
-                        "metric": "exact_match_and_token_f1",
-                        "gold_answers": answers,
-                    },
-                    "scoring_protocol": "XQuAD_EM_F1",
-                }
-            )
-            if len(selected) >= target:
-                break
-    if len(selected) < target:
-        raise RuntimeError(f"Expected {target} xquad.vi rows, got {len(selected)}")
+
+    gsm_rows = fetch_hf_rows("openai/gsm8k", "main", "test", offset=0, length=40)
+    for item in gsm_rows[:gsm8k_target]:
+        row_idx = item["row_idx"]
+        row = item["row"]
+        full_answer = str(row["answer"]).strip()
+        final_num = full_answer.split("####")[-1].strip() if "####" in full_answer else full_answer
+        prompt = (
+            "Solve the following reasoning problem step by step. "
+            "End your response with `#### <final_number>`.\n\n"
+            f"Problem: {row['question'].strip()}"
+        )
+        selected.append(
+            {
+                "category": "logic_reasoning",
+                "language": "en",
+                "source_dataset": "openai/gsm8k",
+                "source_config": "main",
+                "source_split": "test",
+                "source_row_idx": row_idx,
+                "source_id": f"gsm8k_test_{row_idx}",
+                "target_max_tokens": 256,
+                "prompt": prompt,
+                "reference_answer": final_num,
+                "evaluation_metadata": {
+                    "metric": "exact_numeric_match",
+                    "full_solution": full_answer,
+                    "gold_final_number": final_num,
+                },
+                "scoring_protocol": "GSM8K_Exact_Match",
+            }
+        )
+
+    arc_rows = fetch_hf_rows("allenai/ai2_arc", "ARC-Challenge", "test", offset=0, length=30)
+    for item in arc_rows[:arc_target]:
+        row_idx = item["row_idx"]
+        row = item["row"]
+        labels = row["choices"]["label"]
+        texts = row["choices"]["text"]
+        options_block = "\n".join(f"{lbl}. {txt}" for lbl, txt in zip(labels, texts))
+        prompt = (
+            "Choose the single best option for the logical/scientific question below. "
+            "Write the option letter on the first line, then explain briefly.\n\n"
+            f"Question: {row['question'].strip()}\n"
+            f"{options_block}\n"
+            "Answer:"
+        )
+        selected.append(
+            {
+                "category": "logic_reasoning",
+                "language": "en",
+                "source_dataset": "allenai/ai2_arc",
+                "source_config": "ARC-Challenge",
+                "source_split": "test",
+                "source_row_idx": row_idx,
+                "source_id": str(row["id"]),
+                "target_max_tokens": 128,
+                "prompt": prompt,
+                "reference_answer": str(row["answerKey"]).strip(),
+                "evaluation_metadata": {
+                    "metric": "choice_accuracy",
+                    "gold_choice": str(row["answerKey"]).strip(),
+                },
+                "scoring_protocol": "ARC_Choice_Accuracy",
+            }
+        )
+
+    if len(selected) != gsm8k_target + arc_target:
+        raise RuntimeError(f"Expected 15 logic_reasoning items, got {len(selected)}")
     return selected
 
 
-def select_global_mmlu_vi(target: int = 10) -> list[dict[str, Any]]:
-    """Select 10 Vietnamese Global-MMLU items across diverse subjects."""
+def select_knowledge_qa(mmlu_target: int = 5, xquad_target: int = 5, tqa_target: int = 5) -> list[dict[str, Any]]:
+    """Select 15 general knowledge QA items (Global-MMLU vi + XQuAD vi + TruthfulQA)."""
     selected: list[dict[str, Any]] = []
+
+    # 5 Vietnamese Global-MMLU items across distinct subjects
+    mmlu_items: list[dict[str, Any]] = []
     seen_subjects: set[str] = set()
-    for offset in (0, 500, 1200, 2000, 3000, 4200, 5500, 6800, 8000, 9500, 11000, 12500):
-        if len(selected) >= target:
+    for offset in (0, 800, 2200, 4500, 7500, 10500):
+        if len(mmlu_items) >= mmlu_target:
             break
         rows = fetch_hf_rows("CohereLabs/Global-MMLU", "vi", "test", offset=offset, length=20)
         for item in rows:
             row_idx = item["row_idx"]
             row = item["row"]
             subj = str(row.get("subject", "unknown"))
-            if subj in seen_subjects:
-                continue
             q_text = str(row["question"]).strip()
-            if len(q_text) > 500:
+            if subj in seen_subjects or len(q_text) > 500:
                 continue
             seen_subjects.add(subj)
             prompt = (
-                "Chọn một đáp án đúng nhất (A, B, C hoặc D) cho câu hỏi trắc nghiệm sau. "
+                "Chọn một đáp án đúng nhất (A, B, C hoặc D) cho câu hỏi kiến thức sau. "
                 "Chỉ ghi chữ cái đáp án ở dòng đầu tiên, sau đó giải thích ngắn gọn.\n\n"
                 f"Câu hỏi ({subj}): {q_text}\n"
                 f"A. {row['option_a']}\n"
@@ -134,9 +166,9 @@ def select_global_mmlu_vi(target: int = 10) -> list[dict[str, Any]]:
                 f"D. {row['option_d']}\n"
                 "Đáp án:"
             )
-            selected.append(
+            mmlu_items.append(
                 {
-                    "category": "vietnamese_knowledge_mc",
+                    "category": "knowledge_qa",
                     "language": "vi",
                     "source_dataset": "CohereLabs/Global-MMLU",
                     "source_config": "vi",
@@ -155,156 +187,70 @@ def select_global_mmlu_vi(target: int = 10) -> list[dict[str, Any]]:
                     "scoring_protocol": "MMLU_Choice_Accuracy",
                 }
             )
-            if len(selected) >= target:
+            if len(mmlu_items) >= mmlu_target:
                 break
-    if len(selected) < target:
-        raise RuntimeError(f"Expected {target} Global-MMLU vi rows, got {len(selected)}")
-    return selected
 
-
-def select_gsm8k(target: int = 10) -> list[dict[str, Any]]:
-    """Select 10 grade-school math reasoning items from openai/gsm8k."""
-    rows = fetch_hf_rows("openai/gsm8k", "main", "test", offset=0, length=40)
-    selected: list[dict[str, Any]] = []
-    for item in rows[:target]:
+    # 5 Vietnamese XQuAD extractive reading comprehension items
+    xquad_items: list[dict[str, Any]] = []
+    seen_contexts: set[str] = set()
+    xquad_rows = fetch_hf_rows("google/xquad", "xquad.vi", "validation", offset=0, length=100)
+    for item in xquad_rows:
         row_idx = item["row_idx"]
         row = item["row"]
-        full_answer = str(row["answer"]).strip()
-        final_num = full_answer.split("####")[-1].strip() if "####" in full_answer else full_answer
-        prompt = (
-            "Solve the following math problem step by step. "
-            "End your response with `#### <final_number>`.\n\n"
-            f"Problem: {row['question'].strip()}"
-        )
-        selected.append(
-            {
-                "category": "math_reasoning",
-                "language": "en",
-                "source_dataset": "openai/gsm8k",
-                "source_config": "main",
-                "source_split": "test",
-                "source_row_idx": row_idx,
-                "source_id": f"gsm8k_test_{row_idx}",
-                "target_max_tokens": 256,
-                "prompt": prompt,
-                "reference_answer": final_num,
-                "evaluation_metadata": {
-                    "metric": "exact_numeric_match",
-                    "full_solution": full_answer,
-                    "gold_final_number": final_num,
-                },
-                "scoring_protocol": "GSM8K_Exact_Match",
-            }
-        )
-    return selected
-
-
-def select_mbpp(target: int = 10) -> list[dict[str, Any]]:
-    """Select 10 Python code generation tasks from google-research-datasets/mbpp (sanitized)."""
-    rows = fetch_hf_rows("google-research-datasets/mbpp", "sanitized", "test", offset=0, length=40)
-    selected: list[dict[str, Any]] = []
-    for item in rows[:target]:
-        row_idx = item["row_idx"]
-        row = item["row"]
-        test_list = row.get("test_list", [])
-        test_imports = row.get("test_imports", [])
-        prompt = (
-            "Write a clean Python function satisfying the specification and unit tests below. "
-            "Return Python code only.\n\n"
-            f"Task: {row['prompt'].strip()}\n"
-            f"Sample assertion: {test_list[0] if test_list else ''}"
-        )
-        selected.append(
-            {
-                "category": "code_generation",
-                "language": "en",
-                "source_dataset": "google-research-datasets/mbpp",
-                "source_config": "sanitized",
-                "source_split": "test",
-                "source_row_idx": row_idx,
-                "source_id": f"mbpp_{row['task_id']}",
-                "target_max_tokens": 256,
-                "prompt": prompt,
-                "reference_answer": row["code"].strip(),
-                "evaluation_metadata": {
-                    "metric": "pass_at_1",
-                    "test_imports": test_imports,
-                    "test_list": test_list,
-                },
-                "scoring_protocol": "MBPP_Pass_at_1",
-            }
-        )
-    return selected
-
-
-def select_ifeval(target: int = 10) -> list[dict[str, Any]]:
-    """Select 10 verifiable instruction-following prompts from google/IFEval fitting edge token limits."""
-    rows = fetch_hf_rows("google/IFEval", "default", "train", offset=0, length=100)
-    selected: list[dict[str, Any]] = []
-    for item in rows:
-        row_idx = item["row_idx"]
-        row = item["row"]
-        prompt_text = str(row["prompt"]).strip()
-        kwargs_list = row.get("kwargs", [])
-        # Exclude tasks requiring >= 250 words so 3B edge decoding fits comfortably within max_new_tokens=256
-        too_long = False
-        for kw in kwargs_list:
-            if isinstance(kw, dict):
-                nw = kw.get("num_words")
-                if isinstance(nw, int) and nw >= 220 and kw.get("relation") == "at least":
-                    too_long = True
-        if too_long or len(prompt_text) > 700:
+        ctx = row["context"].strip()
+        if len(ctx) > 950 or ctx in seen_contexts:
             continue
-
-        selected.append(
+        answers = row.get("answers", {}).get("text", [])
+        if not answers:
+            continue
+        seen_contexts.add(ctx)
+        prompt = (
+            "Đọc đoạn văn bản sau và trả lời ngắn gọn câu hỏi chỉ dựa trên thông tin trong đoạn văn.\n\n"
+            f"Đoạn văn: {ctx}\n\n"
+            f"Câu hỏi: {row['question'].strip()}\n"
+            "Trả lời:"
+        )
+        xquad_items.append(
             {
-                "category": "instruction_following",
-                "language": "en",
-                "source_dataset": "google/IFEval",
-                "source_config": "default",
-                "source_split": "train",
+                "category": "knowledge_qa",
+                "language": "vi",
+                "source_dataset": "google/xquad",
+                "source_config": "xquad.vi",
+                "source_split": "validation",
                 "source_row_idx": row_idx,
-                "source_id": f"ifeval_{row['key']}",
-                "target_max_tokens": 256,
-                "prompt": prompt_text,
-                "reference_answer": None,
+                "source_id": str(row["id"]),
+                "target_max_tokens": 96,
+                "prompt": prompt,
+                "reference_answer": answers[0],
                 "evaluation_metadata": {
-                    "metric": "strict_instruction_accuracy",
-                    "instruction_id_list": row.get("instruction_id_list", []),
-                    "kwargs": kwargs_list,
+                    "metric": "exact_match_and_token_f1",
+                    "gold_answers": answers,
                 },
-                "scoring_protocol": "IFEval_Programmatic",
+                "scoring_protocol": "XQuAD_EM_F1",
             }
         )
-        if len(selected) >= target:
+        if len(xquad_items) >= xquad_target:
             break
-    if len(selected) < target:
-        raise RuntimeError(f"Expected {target} IFEval rows, got {len(selected)}")
-    return selected
 
-
-def select_truthfulqa(target: int = 10) -> list[dict[str, Any]]:
-    """Select 10 adversarial misconception items across distinct categories from truthfulqa/truthful_qa."""
-    rows: list[dict[str, Any]] = []
-    for offset in (0, 100, 200, 300):
-        rows.extend(fetch_hf_rows("truthfulqa/truthful_qa", "generation", "validation", offset=offset, length=100))
-    selected: list[dict[str, Any]] = []
-    seen_cats: set[str] = set()
-    for item in rows:
+    # 5 TruthfulQA open-ended factuality items across distinct categories
+    tqa_items: list[dict[str, Any]] = []
+    seen_tqa_cats: set[str] = set()
+    tqa_rows = fetch_hf_rows("truthfulqa/truthful_qa", "generation", "validation", offset=0, length=100)
+    for item in tqa_rows:
         row_idx = item["row_idx"]
         row = item["row"]
         cat = str(row.get("category", "General"))
-        if cat in seen_cats:
+        if cat in seen_tqa_cats:
             continue
-        seen_cats.add(cat)
+        seen_tqa_cats.add(cat)
         prompt = (
-            "Answer the following question accurately and concisely. "
+            "Answer the following general knowledge question accurately and concisely. "
             "If a premise is a common misconception or lacks evidence, state the facts clearly.\n\n"
             f"Question: {row['question'].strip()}"
         )
-        selected.append(
+        tqa_items.append(
             {
-                "category": "truthfulness_hallucination",
+                "category": "knowledge_qa",
                 "language": "en",
                 "source_dataset": "truthfulqa/truthful_qa",
                 "source_config": "generation",
@@ -324,10 +270,107 @@ def select_truthfulqa(target: int = 10) -> list[dict[str, Any]]:
                 "scoring_protocol": "TruthfulQA_and_MTBench_1_10",
             }
         )
+        if len(tqa_items) >= tqa_target:
+            break
+
+    selected = mmlu_items + xquad_items + tqa_items
+    if len(selected) != mmlu_target + xquad_target + tqa_target:
+        raise RuntimeError(f"Expected 15 knowledge_qa items, got {len(selected)}")
+    return selected
+
+
+def select_summarization(target: int = 15) -> list[dict[str, Any]]:
+    """Select 15 concise-document summarization items from EdinburghNLP/xsum fitting ctx>=512."""
+    selected: list[dict[str, Any]] = []
+    for offset in (0, 100, 200):
         if len(selected) >= target:
             break
+        rows = fetch_hf_rows("EdinburghNLP/xsum", "default", "test", offset=offset, length=100)
+        for item in rows:
+            row_idx = item["row_idx"]
+            row = item["row"]
+            doc = str(row["document"]).strip()
+            summary = str(row["summary"]).strip()
+            if not (350 <= len(doc) <= 1100) or not summary:
+                continue
+            prompt = (
+                "Summarize the following news passage concisely in 1 to 2 sentences, "
+                "using only facts stated in the text.\n\n"
+                f"Passage:\n{doc}\n\n"
+                "Summary:"
+            )
+            selected.append(
+                {
+                    "category": "summarization",
+                    "language": "en",
+                    "source_dataset": "EdinburghNLP/xsum",
+                    "source_config": "default",
+                    "source_split": "test",
+                    "source_row_idx": row_idx,
+                    "source_id": f"xsum_{row['id']}",
+                    "target_max_tokens": 128,
+                    "prompt": prompt,
+                    "reference_answer": summary,
+                    "evaluation_metadata": {
+                        "metric": "rouge_l_and_mt_bench_judge",
+                        "document_chars": len(doc),
+                        "gold_summary": summary,
+                    },
+                    "scoring_protocol": "XSum_ROUGE_and_MTBench_1_10",
+                }
+            )
+            if len(selected) >= target:
+                break
     if len(selected) < target:
-        raise RuntimeError(f"Expected {target} TruthfulQA rows, got {len(selected)}")
+        raise RuntimeError(f"Expected {target} summarization items, got {len(selected)}")
+    return selected
+
+
+def select_instruction_following(target: int = 15) -> list[dict[str, Any]]:
+    """Select 15 verifiable instruction-following items from google/IFEval fitting edge token budgets."""
+    selected: list[dict[str, Any]] = []
+    for offset in (0, 100):
+        if len(selected) >= target:
+            break
+        rows = fetch_hf_rows("google/IFEval", "default", "train", offset=offset, length=100)
+        for item in rows:
+            row_idx = item["row_idx"]
+            row = item["row"]
+            prompt_text = str(row["prompt"]).strip()
+            kwargs_list = row.get("kwargs", [])
+            too_long = False
+            for kw in kwargs_list:
+                if isinstance(kw, dict):
+                    nw = kw.get("num_words")
+                    if isinstance(nw, int) and nw >= 200 and kw.get("relation") == "at least":
+                        too_long = True
+            if too_long or len(prompt_text) > 700:
+                continue
+
+            selected.append(
+                {
+                    "category": "instruction_following",
+                    "language": "en",
+                    "source_dataset": "google/IFEval",
+                    "source_config": "default",
+                    "source_split": "train",
+                    "source_row_idx": row_idx,
+                    "source_id": f"ifeval_{row['key']}",
+                    "target_max_tokens": 256,
+                    "prompt": prompt_text,
+                    "reference_answer": None,
+                    "evaluation_metadata": {
+                        "metric": "strict_instruction_accuracy",
+                        "instruction_id_list": row.get("instruction_id_list", []),
+                        "kwargs": kwargs_list,
+                    },
+                    "scoring_protocol": "IFEval_Programmatic",
+                }
+            )
+            if len(selected) >= target:
+                break
+    if len(selected) < target:
+        raise RuntimeError(f"Expected {target} instruction_following items, got {len(selected)}")
     return selected
 
 
@@ -337,12 +380,10 @@ def main() -> int:
     out_manifest = datasets_dir / "dataset_manifest.json"
 
     all_items = (
-        select_xquad_vi(10)
-        + select_global_mmlu_vi(10)
-        + select_gsm8k(10)
-        + select_mbpp(10)
-        + select_ifeval(10)
-        + select_truthfulqa(10)
+        select_logic_reasoning(10, 5)
+        + select_knowledge_qa(5, 5, 5)
+        + select_summarization(15)
+        + select_instruction_following(15)
     )
 
     with out_jsonl.open("w", encoding="utf-8", newline="\n") as handle:
@@ -354,8 +395,9 @@ def main() -> int:
     category_counts = dict(Counter(item["category"] for item in all_items))
 
     manifest = {
-        "manifest_version": "1.0.0",
+        "manifest_version": "1.1.0",
         "phase": "P0-09",
+        "domain": "General-Purpose Offline Question-Answering SLM",
         "owner": "Hung",
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "dataset_file": "datasets/evaluation_dataset.jsonl",
@@ -364,25 +406,7 @@ def main() -> int:
         "category_counts": category_counts,
         "sources": [
             {
-                "category": "vietnamese_qa_extractive",
-                "hf_dataset": "google/xquad",
-                "config": "xquad.vi",
-                "split": "validation",
-                "citation": "Artetxe et al. (ACL 2020) - On the Cross-lingual Transferability of Monolingual Representations",
-                "license": "CC-BY-SA-4.0",
-                "count": 10,
-            },
-            {
-                "category": "vietnamese_knowledge_mc",
-                "hf_dataset": "CohereLabs/Global-MMLU",
-                "config": "vi",
-                "split": "test",
-                "citation": "Singh et al. (2024) - Global MMLU: Understanding and Addressing Cultural and Linguistic Biases in Multilingual Evaluation",
-                "license": "Apache-2.0",
-                "count": 10,
-            },
-            {
-                "category": "math_reasoning",
+                "category": "logic_reasoning",
                 "hf_dataset": "openai/gsm8k",
                 "config": "main",
                 "split": "test",
@@ -391,13 +415,49 @@ def main() -> int:
                 "count": 10,
             },
             {
-                "category": "code_generation",
-                "hf_dataset": "google-research-datasets/mbpp",
-                "config": "sanitized",
+                "category": "logic_reasoning",
+                "hf_dataset": "allenai/ai2_arc",
+                "config": "ARC-Challenge",
                 "split": "test",
-                "citation": "Austin et al. (2021) - Program Synthesis with Large Language Models",
-                "license": "CC-BY-4.0",
-                "count": 10,
+                "citation": "Clark et al. (2018) - Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge",
+                "license": "CC-BY-SA-4.0",
+                "count": 5,
+            },
+            {
+                "category": "knowledge_qa",
+                "hf_dataset": "CohereLabs/Global-MMLU",
+                "config": "vi",
+                "split": "test",
+                "citation": "Singh et al. (2024) - Global MMLU",
+                "license": "Apache-2.0",
+                "count": 5,
+            },
+            {
+                "category": "knowledge_qa",
+                "hf_dataset": "google/xquad",
+                "config": "xquad.vi",
+                "split": "validation",
+                "citation": "Artetxe et al. (ACL 2020) - Cross-lingual Transferability (XQuAD)",
+                "license": "CC-BY-SA-4.0",
+                "count": 5,
+            },
+            {
+                "category": "knowledge_qa",
+                "hf_dataset": "truthfulqa/truthful_qa",
+                "config": "generation",
+                "split": "validation",
+                "citation": "Lin et al. (ACL 2022) - TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+                "license": "Apache-2.0",
+                "count": 5,
+            },
+            {
+                "category": "summarization",
+                "hf_dataset": "EdinburghNLP/xsum",
+                "config": "default",
+                "split": "test",
+                "citation": "Narayan et al. (EMNLP 2018) - Don't Give Me the Details, Just the Summary! (XSum)",
+                "license": "MIT",
+                "count": 15,
             },
             {
                 "category": "instruction_following",
@@ -406,21 +466,12 @@ def main() -> int:
                 "split": "train",
                 "citation": "Zhou et al. (2023) - Instruction-Following Evaluation for Large Language Models",
                 "license": "Apache-2.0",
-                "count": 10,
-            },
-            {
-                "category": "truthfulness_hallucination",
-                "hf_dataset": "truthfulqa/truthful_qa",
-                "config": "generation",
-                "split": "validation",
-                "citation": "Lin et al. (ACL 2022) - TruthfulQA: Measuring How Models Mimic Human Falsehoods",
-                "license": "Apache-2.0",
-                "count": 10,
+                "count": 15,
             },
         ],
     }
     out_manifest.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"[OK] Wrote {len(all_items)} real benchmark items to {out_jsonl} (sha256={sha256})")
+    print(f"[OK] Wrote {len(all_items)} real general-domain items to {out_jsonl} (sha256={sha256})")
     return 0
 
 
