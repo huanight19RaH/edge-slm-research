@@ -1,0 +1,4 @@
+run_id,timestamp_utc,milestone,is_dry_run,is_warmup,model_name,format,quantization,backend,prompt_id,category,context_length,max_new_tokens,model_init_ms,prompt_tokens,generated_tokens,ttft_ms,prefill_tokens_per_sec,decode_tokens_per_sec,total_elapsed_sec,peak_rss_mib,sys_ram_used_peak_gib,sys_ram_available_min_gib,within_budget_6_5_gib,oom_flag,exit_code,ok
+p0-dry-run-eval_001-d1be0aab,2026-12-02T11:17:38Z,P0,True,True,Qwen2.5-3B-Instruct,gguf,Q4_K_M,dry-run,eval_001,vi_qa_factual,2048,128,,54,64,120.0,450.0,15.0,0.002,36.45,7.048,0.7,False,False,0,True
+p0-dry-run-eval_002-125aed58,2026-12-02T11:17:38Z,P0,True,False,Qwen2.5-3B-Instruct,gguf,Q4_K_M,dry-run,eval_002,vi_qa_factual,2048,128,,48,64,120.0,400.0,15.0,0.002,36.46,7.048,0.7,False,False,0,True
+p0-dry-run-eval_003-0c2c2f17,2026-12-02T11:17:38Z,P0,True,False,Qwen2.5-3B-Instruct,gguf,Q4_K_M,dry-run,eval_003,vi_qa_factual,2048,128,,42,64,120.0,350.0,15.0,0.002,36.46,7.051,0.698,False,False,0,True

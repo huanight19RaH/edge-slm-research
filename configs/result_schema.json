@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/huanight19RaH/edge-slm-research/configs/result_schema.json",
+  "title": "Edge SLM Benchmark Result Record",
+  "description": "Schema chuan hoa cho moi ban ghi ket qua benchmark CPU/NPU tren Orange Pi 5 (P0-06).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "timestamp_utc",
+    "milestone",
+    "is_dry_run",
+    "is_warmup",
+    "hardware",
+    "model",
+    "runtime",
+    "experiment",
+    "metrics",
+    "system_telemetry",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "milestone": {
+      "type": "string",
+      "enum": ["P0", "M1", "M2", "M3", "M4"]
+    },
+    "is_dry_run": {
+      "type": "boolean"
+    },
+    "is_warmup": {
+      "type": "boolean"
+    },
+    "hardware": {
+      "type": "object",
+      "required": ["board", "soc", "architecture", "safe_budget_gib"],
+      "properties": {
+        "board": { "type": "string" },
+        "soc": { "type": "string" },
+        "architecture": { "type": "string" },
+        "safe_budget_gib": { "type": "number", "minimum": 0 }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": ["name", "format", "quantization"],
+      "properties": {
+        "name": { "type": "string" },
+        "hf_repo": { "type": ["string", "null"] },
+        "format": { "type": "string", "enum": ["gguf", "rkllm"] },
+        "quantization": { "type": "string" },
+        "file_size_mib": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["backend", "version"],
+      "properties": {
+        "backend": { "type": "string", "enum": ["llamacpp", "rkllm", "dry-run"] },
+        "version": { "type": "string" },
+        "threads": { "type": ["integer", "null"], "minimum": 1 },
+        "npu_cores": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "experiment": {
+      "type": "object",
+      "required": ["prompt_id", "context_length", "max_new_tokens"],
+      "properties": {
+        "prompt_id": { "type": "string" },
+        "category": { "type": ["string", "null"] },
+        "turn_index": { "type": ["integer", "null"], "minimum": 1 },
+        "context_length": { "type": "integer", "minimum": 128 },
+        "max_new_tokens": { "type": "integer", "minimum": 1 },
+        "temperature": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "prompt_tokens",
+        "generated_tokens",
+        "ttft_ms",
+        "prefill_tokens_per_sec",
+        "decode_tokens_per_sec",
+        "total_elapsed_sec"
+      ],
+      "properties": {
+        "model_init_ms": { "type": ["number", "null"], "minimum": 0 },
+        "prompt_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "generated_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "ttft_ms": { "type": ["number", "null"], "minimum": 0 },
+        "prefill_tokens_per_sec": { "type": ["number", "null"], "minimum": 0 },
+        "decode_tokens_per_sec": { "type": ["number", "null"], "minimum": 0 },
+        "total_elapsed_sec": { "type": "number", "minimum": 0 }
+      }
+    },
+    "system_telemetry": {
+      "type": "object",
+      "required": [
+        "peak_rss_mib",
+        "sys_ram_used_peak_gib",
+        "sys_ram_available_min_gib",
+        "within_budget_6_5_gib",
+        "oom_flag"
+      ],
+      "properties": {
+        "peak_rss_mib": { "type": ["number", "null"], "minimum": 0 },
+        "sys_ram_used_peak_gib": { "type": ["number", "null"], "minimum": 0 },
+        "sys_ram_available_min_gib": { "type": ["number", "null"], "minimum": 0 },
+        "zram_used_delta_mib": { "type": ["number", "null"] },
+        "temp_start_c": { "type": ["number", "null"] },
+        "temp_peak_c": { "type": ["number", "null"] },
+        "temp_end_c": { "type": ["number", "null"] },
+        "within_budget_6_5_gib": { "type": "boolean" },
+        "oom_flag": { "type": "boolean" }
+      }
+    },
+    "status": {
+      "type": "object",
+      "required": ["exit_code", "ok"],
+      "properties": {
+        "exit_code": { "type": "integer" },
+        "ok": { "type": "boolean" },
+        "error_message": { "type": ["string", "null"] },
+        "output_preview": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
