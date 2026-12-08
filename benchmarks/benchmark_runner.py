@@ -16,6 +16,7 @@ import re
 import subprocess
 import sys
 import time
+import tempfile
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -552,6 +553,34 @@ def write_csv_summary(records: list[dict[str, Any]], csv_path: Path) -> None:
             )
 
 
+def write_results_checkpoint(records: list[dict[str, Any]], output_json: Path, output_csv: Path) -> None:
+    """Persist each validated prefix; JSON is authoritative if CSV lags.
+
+    Replacements are atomic per file, not a two-file transaction. Use distinct
+    output paths per invocation; this is not an automatic resume mechanism.
+    """
+    output_json.parent.mkdir(parents=True, exist_ok=True)
+    output_csv.parent.mkdir(parents=True, exist_ok=True)
+    pending_json = pending_csv = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8',
+                                         dir=output_json.parent, suffix='.tmp', delete=False) as handle:
+            pending_json = Path(handle.name)
+            json.dump(records, handle, indent=2, ensure_ascii=False)
+            handle.write('\n')
+            handle.flush()
+            os.fsync(handle.fileno())
+        pending_json.replace(output_json)
+        with tempfile.NamedTemporaryFile(dir=output_csv.parent, suffix='.tmp', delete=False) as handle:
+            pending_csv = Path(handle.name)
+        write_csv_summary(records, pending_csv)
+        pending_csv.replace(output_csv)
+    finally:
+        for path in (pending_json, pending_csv):
+            if path is not None:
+                path.unlink(missing_ok=True)
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Edge SLM Research Benchmark Runner (P0-12)")
     parser.add_argument("--backend", choices=["llamacpp", "rkllm", "dry-run"], default="dry-run")
@@ -634,10 +663,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[ERROR] Schema validation failed for {record['run_id']}: {validation_errors}", file=sys.stderr)
             return 2
         results.append(record)
-
-    output_json.parent.mkdir(parents=True, exist_ok=True)
-    output_json.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    write_csv_summary(results, output_csv)
+        write_results_checkpoint(results, output_json, output_csv)
 
     print(f"[OK] Wrote {len(results)} schema-validated records to {output_json} and {output_csv}")
     return 0
