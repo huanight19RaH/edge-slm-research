@@ -1,0 +1,95 @@
+{
+  "claims": [
+    {
+      "slide": 4,
+      "claim": "file_size_reduction_q4_vs_q8_percent",
+      "value": 41.25956249712309,
+      "source": "p1/results/p1_01_gguf_3b_manifest.json",
+      "status": "computed_from_reported_file_sizes_not_rehashed"
+    },
+    {
+      "slide": 5,
+      "claim": "fp16_kv_mib_at_4096",
+      "value": 144,
+      "source": "pinned architecture, 2*36*2*128*2*4096/2**20",
+      "status": "theoretical"
+    },
+    {
+      "slide": 7,
+      "claim": "live_memavailable_gib",
+      "value": 2.8986129760742188,
+      "source": "results/m1_m2_20261209/board_snapshot.json",
+      "status": "live_busy_snapshot_not_idle"
+    },
+    {
+      "slide": 6,
+      "claim": "budget_gib_at_4096",
+      "value": {
+        "Q4_K_M": 2.937987506389618,
+        "Q8_0": 4.2004634737968445
+      },
+      "source": "p1/results/p1_03_memory_budget.json",
+      "status": "estimate_with_1_gib_os_runtime_assumption"
+    },
+    {
+      "slide": 6,
+      "claim": "6_5_decimal_gb_to_gib",
+      "value": 6.05359673500061,
+      "source": "IEC conversion 2**30 bytes/GiB",
+      "status": "unit_conversion_not_approved_policy_change"
+    },
+    {
+      "slide": 7,
+      "claim": "temperature_c_and_memtotal_gib",
+      "value": {
+        "temperature_c": 45.307,
+        "memtotal_gib": 7.743705749511719
+      },
+      "source": "results/m1_m2_20261209/board_snapshot.json",
+      "status": "live_snapshot"
+    },
+    {
+      "slide": 8,
+      "claim": "rk3588_supported_dtypes",
+      "value": [
+        "w8a8",
+        "w8a8_g128",
+        "w8a8_g256",
+        "w8a8_g512"
+      ],
+      "source": "Rockchip RKLLM SDK EN 1.3.1 pp.19–20",
+      "status": "direct_pdf_read_not_all_artifacts_tested"
+    },
+    {
+      "slide": 9,
+      "claim": "calibration_sample_and_token_counts",
+      "value": {
+        "samples": 24,
+        "vi": 12,
+        "en": 12,
+        "input_tokens_min": 90,
+        "input_tokens_max": 124
+      },
+      "source": "datasets/calibration_pilot_manifest.json",
+      "status": "generated_and_tokenized_with_pinned_revision"
+    },
+    {
+      "slide": 11,
+      "claim": "experiment_levels_and_repetitions",
+      "value": "24/48/96; 4/6/8; >=5",
+      "source": "docs/m1_m2_progress_20261209.md",
+      "status": "proposed_design_not_observed_result"
+    }
+  ],
+  "primary_sources": [
+    "p1/results/p1_01_gguf_3b_manifest.json",
+    "p1/results/p1_03_memory_budget.json",
+    "setup/quantization/model_manifest.json",
+    "results/m1_m2_20261209/board_snapshot.json",
+    "datasets/calibration_pilot_manifest.json",
+    "https://github.com/airockchip/rknn-llm/blob/release-v1.3.1/doc/Rockchip_RKLLM_SDK_EN_1.3.1.pdf"
+  ],
+  "external_media": [],
+  "design_reference": "workspace slides_v0/build_pptx.py: Clean Academic Light, Segoe UI, teal/crimson palette",
+  "evidence_rule": "All measured/manually reported values distinguished from theoretical assumptions and proposals"
+}

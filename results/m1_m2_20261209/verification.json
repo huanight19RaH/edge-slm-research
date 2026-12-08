@@ -1,0 +1,20 @@
+{
+  "timestamp_utc": "2026-12-08T19:02:27.996402+00:00",
+  "pytest": "7 passed",
+  "git_diff_check": "passed",
+  "calibration_sha256": "verified",
+  "memory_budget_fp16_rows": "independently checked against pinned architecture and artifact bytes",
+  "pptx_slides": 12,
+  "native_editable_charts": 5,
+  "pdf_pages": 12,
+  "renderer": "Microsoft PowerPoint 16.0",
+  "render_geometry_issues": 0,
+  "visual_inspection": "all-slide montage plus corrected full-resolution slide 4",
+  "not_performed": [
+    "3B weight rehash on board",
+    "3B CPU or NPU inference",
+    "warm TTFT callback measurement",
+    "RKLLM conversion using new calibration corpus",
+    "official milestone acceptance"
+  ]
+}

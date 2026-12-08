@@ -88,7 +88,8 @@ def test_parse_rkllm_real_smoke_snippet() -> None:
     """
     parsed, peak_mb = parse_rkllm_metrics(sample_stdout, "")
     assert parsed["model_init_ms"] == 755.45
-    assert parsed["ttft_ms"] == 92.75
+    assert parsed["ttft_ms"] is None
+    assert parsed["prefill_ms"] == 92.75
     assert parsed["prompt_tokens"] == 47
     assert parsed["prefill_tokens_per_sec"] == 506.71
     assert parsed["generated_tokens"] == 63

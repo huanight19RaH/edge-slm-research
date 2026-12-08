@@ -9,7 +9,9 @@ models:
         quantizations: ["Q8_0", "Q4_K_M"]
       npu_rkllm:
         format: "rkllm"
-        quantizations: ["W8A8", "W4A16"]
+        quantizations: ["W8A8"]
+        candidate_quantizations: ["W8A8_G128"]  # Experiment candidate, not approved W4A16 replacement
+        unsupported_on_rk3588_sdk_1_3_1: ["W4A16"]
 
   llama-3.2-3b-instruct:
     hf_repo: "meta-llama/Llama-3.2-3B-Instruct"
@@ -20,7 +22,9 @@ models:
         quantizations: ["Q8_0", "Q4_K_M"]
       npu_rkllm:
         format: "rkllm"
-        quantizations: ["W8A8", "W4A16"]
+        quantizations: ["W8A8"]
+        candidate_quantizations: ["W8A8_G128"]
+        unsupported_on_rk3588_sdk_1_3_1: ["W4A16"]
 
 evaluation:
   calibration_dir: "datasets/"

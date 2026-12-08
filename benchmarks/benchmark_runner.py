@@ -17,6 +17,7 @@ import subprocess
 import sys
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -90,6 +91,7 @@ def parse_llamacpp_metrics(stdout: str, stderr: str) -> dict[str, float | int | 
     prompt_tokens: int | None = None
     generated_tokens: int | None = None
     ttft_ms: float | None = None
+    prefill_ms: float | None = None
     prefill_tps: float | None = None
     decode_tps: float | None = None
 
@@ -100,7 +102,7 @@ def parse_llamacpp_metrics(stdout: str, stderr: str) -> dict[str, float | int | 
 
     prompt_match = LLAMACPP_PROMPT_EVAL_RE.search(combined)
     if prompt_match:
-        ttft_ms = round(float(prompt_match.group(1)), 2)
+        prefill_ms = round(float(prompt_match.group(1)), 2)
         prompt_tokens = int(prompt_match.group(2))
         prefill_tps = float(prompt_match.group(3))
 
@@ -114,6 +116,7 @@ def parse_llamacpp_metrics(stdout: str, stderr: str) -> dict[str, float | int | 
         "prompt_tokens": prompt_tokens,
         "generated_tokens": generated_tokens,
         "ttft_ms": ttft_ms,
+        "prefill_ms": prefill_ms,
         "prefill_tokens_per_sec": prefill_tps,
         "decode_tokens_per_sec": decode_tps,
     }
@@ -126,6 +129,7 @@ def parse_rkllm_metrics(stdout: str, stderr: str) -> tuple[dict[str, float | int
     prompt_tokens: int | None = None
     generated_tokens: int | None = None
     ttft_ms: float | None = None
+    prefill_ms: float | None = None
     prefill_tps: float | None = None
     decode_tps: float | None = None
     peak_mem_mib: float | None = None
@@ -136,7 +140,7 @@ def parse_rkllm_metrics(stdout: str, stderr: str) -> tuple[dict[str, float | int
 
     prefill_match = RKLLM_PREFILL_RE.search(combined)
     if prefill_match:
-        ttft_ms = float(prefill_match.group(1))
+        prefill_ms = float(prefill_match.group(1))
         prompt_tokens = int(prefill_match.group(2))
         prefill_tps = float(prefill_match.group(3))
 
@@ -156,6 +160,7 @@ def parse_rkllm_metrics(stdout: str, stderr: str) -> tuple[dict[str, float | int
             "prompt_tokens": prompt_tokens,
             "generated_tokens": generated_tokens,
             "ttft_ms": ttft_ms,
+            "prefill_ms": prefill_ms,
             "prefill_tokens_per_sec": prefill_tps,
             "decode_tokens_per_sec": decode_tps,
         },
@@ -358,13 +363,10 @@ def run_single_prompt(
         env=env,
     )
 
-    if stdin_payload is not None and proc.stdin is not None:
-        try:
-            proc.stdin.write(stdin_payload)
-            proc.stdin.flush()
-            proc.stdin.close()
-        except BrokenPipeError:
-            pass
+    # Drain both pipes while sampling; waiting to communicate until exit can
+    # deadlock on verbose runtimes. communicate also owns stdin's lifecycle.
+    collector = ThreadPoolExecutor(max_workers=1)
+    output_future = collector.submit(proc.communicate, input=stdin_payload)
 
     peak_rss_bytes = 0
     min_avail_bytes = vm_before.available
@@ -392,7 +394,8 @@ def run_single_prompt(
             temp_peak = temp_now if temp_peak is None else max(temp_peak, temp_now)
         time.sleep(0.05)
 
-    stdout, stderr = proc.communicate()
+    stdout, stderr = output_future.result()
+    collector.shutdown()
     elapsed = round(time.monotonic() - t_start, 3)
     temp_end = read_soc_thermal_c()
     swap_after = psutil.swap_memory()
@@ -404,7 +407,8 @@ def run_single_prompt(
     else:
         parsed_metrics, rkllm_peak_mib = parse_rkllm_metrics(stdout, stderr)
 
-    peak_rss_mib = round(peak_rss_bytes / (1024**2), 2) if peak_rss_bytes > 0 else rkllm_peak_mib
+    # Vendor "MB" has no verified conversion to MiB and is not process RSS.
+    peak_rss_mib = round(peak_rss_bytes / (1024**2), 2) if peak_rss_bytes > 0 else None
     sys_used_peak_gib = round(max_used_bytes / (1024**3), 3)
     sys_avail_min_gib = round(min_avail_bytes / (1024**3), 3)
     oom_flag = (proc.returncode in (-9, 137)) or (sys_used_peak_gib > SAFE_BUDGET_GIB)

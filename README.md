@@ -1,5 +1,7 @@
 # edge-slm-research
 
+> Cập nhật 09/12/2026: [Báo cáo tiến độ M1–M2](docs/m1_m2_progress_20261209.md) và [slides tiếp nối V0](reports/m1_m2_20261209/README.md). Đã tích hợp P1 của Phúc. RKLLM SDK 1.3.1 **không hỗ trợ W4A16 trên RK3588**; đây là nhánh nghiên cứu bị chặn trong kế hoạch gốc. W8A8_G128 là ứng viên đối chứng bổ sung, chưa phải thay đổi phạm vi đã duyệt. Chưa có benchmark CPU/NPU 3B đủ để nghiệm thu M1/M2.
+
 **Triển khai và Lượng tử hóa Mô hình Ngôn ngữ Nhỏ (SLM) Ngoại tuyến trên Thiết bị Biên Giới hạn Bộ nhớ**
 
 Repository nghiên cứu khoa học và kỹ thuật triển khai các mô hình ngôn ngữ nhỏ (Small Language Models - SLM) chạy hoàn toàn ngoại tuyến (offline) trên nền tảng phần cứng nhúng **Orange Pi 5 (RK3588S, 8GB RAM)**, so sánh định lượng giữa thực thi trên CPU (`llama.cpp` / GGUF) và tăng tốc NPU (`RKLLM` / W8A8, W4A16).

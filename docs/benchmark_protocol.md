@@ -8,6 +8,8 @@
 
 ## 1. Điều kiện Tiền đề trước khi Đo (Pre-run Conditions)
 
+**Hiệu chỉnh 09/12/2026:** Runner CLI hiện khởi tạo tiến trình/model cho từng prompt. Cờ warmup không biến những lần nạp model tiếp theo thành phép đo warm steady-state. Muốn đo warm cần giữ model resident bằng server/callback riêng. Trần 6.50 GiB trong protocol cũ khác 6.5 GB SI của đề cương; chưa thống nhất đơn vị cho phiên benchmark chính thức, xem `m1_m2_progress_20261209.md`. Trường `oom_flag` cũ là heuristic (SIGKILL hoặc vượt ngân sách), không chứng minh OOM killer đã chạy; cần kernel/cgroup evidence để kết luận OOM. Delta swap tổng không phải bộ nhớ nén vật lý ZRAM; cần lưu `zramctl` và `/sys/block/zram*/mm_stat` riêng.
+
 Để đảm bảo tính lặp lại và tránh nhiễu nhiệt/bộ nhớ trên thiết bị biên:
 
 1. **Thực thi tuần tự tuyệt đối:** Không bao giờ chạy đồng thời workload CPU (`llama.cpp`) và workload NPU (`rkllm`) trong cùng thời điểm đo.
@@ -29,15 +31,16 @@
 | Tên trường (`result_schema.json`) | Đơn vị | Định nghĩa & Công thức | Nguồn đo |
 | :--- | :---: | :--- | :--- |
 | `model_init_ms` | `ms` | Thời gian nạp trọng số mô hình và khởi tạo context | RKLLM (`Model init time (ms)`) hoặc wall-clock trước prompt eval |
-| `ttft_ms` | `ms` | **Time To First Token:** Thời gian pha Prefill từ lúc nạp prompt tới khi sinh token đầu tiên (`prefill_time_ms`) | RKLLM `Prefill Total Time (ms)` hoặc `prompt_tokens / prefill_tps * 1000` |
-| `prefill_tokens_per_sec` | `tok/s` | Tốc độ xử lý prompt đầu vào (`prompt_tokens / (ttft_ms / 1000)`) | `llama.cpp` `[ Prompt: X t/s ]` / RKLLM `Prefill Tokens per Second` |
+| `ttft_ms` | `ms` | Từ lúc gửi request đến callback token đầu tiên; cần quy định cold/warm | Chỉ callback/streaming instrumentation; parser CLI hiện để null |
+| `prefill_ms` | `ms` | Thời gian runtime xử lý prompt; không bao gồm toàn bộ đường request đến token đầu | llama.cpp prompt eval time / RKLLM Prefill Total Time |
+| `prefill_tokens_per_sec` | `tok/s` | Tốc độ xử lý prompt đầu vào (`prompt_tokens / (prefill_ms / 1000)`) | `llama.cpp` `[ Prompt: X t/s ]` / RKLLM `Prefill Tokens per Second` |
 | `decode_tokens_per_sec` | `tok/s` | Tốc độ sinh token ở pha Decode (`generated_tokens / (decode_time_ms / 1000)`) | `llama.cpp` `[ Generation: Y t/s ]` / RKLLM `Generate Tokens per Second` |
 | `total_elapsed_sec` | `s` | Tổng thời gian wall-clock của một lượt đo (bao gồm init nếu cold-start) | `time.monotonic()` trong `benchmark_runner.py` |
 
 ### 2.2. Nhóm Bộ nhớ & Tài nguyên Hệ thống
 | Tên trường (`result_schema.json`) | Đơn vị | Định nghĩa & Công thức | Ngưỡng đánh giá |
 | :--- | :---: | :--- | :--- |
-| `peak_rss_mib` | `MiB` | Đỉnh bộ nhớ RSS của tiến trình inference (`psutil.Process.memory_info().rss` hoặc RKLLM `Peak Memory Usage (MB)`) | Càng thấp càng tốt |
+| `peak_rss_mib` | `MiB` | Đỉnh RSS tiến trình do psutil lấy mẫu; không thay bằng vendor MB | Càng thấp càng tốt; polling có thể bỏ lỡ đỉnh ngắn |
 | `sys_ram_used_peak_gib` | `GiB` | Đỉnh RAM hệ thống đang dùng (`total - available`) trong quá trình chạy | Bắt buộc `<= 6.50 GiB` |
 | `sys_ram_available_min_gib` | `GiB` | Mức RAM khả dụng thấp nhất ghi nhận được trong quá trình chạy | Càng cao càng tốt (`>= 1.24 GiB`) |
 | `zram_used_delta_mib` | `MiB` | Chênh lệch dung lượng ZRAM bị đẩy vào swap (`swap_used_after - swap_used_before`) | Theo dõi mức độ áp lực bộ nhớ |

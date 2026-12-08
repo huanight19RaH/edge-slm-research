@@ -1,0 +1,122 @@
+[
+  {
+    "slide": 1,
+    "takeaway": "SLM ngoại tuyến trên Orange Pi 5",
+    "headline": "SLM ngoại tuyến trên Orange Pi 5",
+    "visual_artifact": "Typographic cover",
+    "annotations": "Báo cáo tiến độ milestone 1–2 | Tiếp nối V0 | 09/12/2026",
+    "speaker_notes": "Mở đầu với câu hỏi: đã có bằng chứng nào để đi từ setup sang benchmark 3B? Đây là báo cáo tiến độ, chưa phải nghiệm thu M1 hoặc M2.",
+    "source": "Nguồn: đề cương NCKH; worksheet; repo edge-slm-research",
+    "timing_seconds": 35
+  },
+  {
+    "slide": 2,
+    "takeaway": "M1 có artifact; số đo 3B còn thiếu",
+    "headline": "M1 có artifact; số đo 3B còn thiếu",
+    "visual_artifact": "Evidence status table",
+    "annotations": "Dung lượng GGUF và workbook đã có; chưa có benchmark CPU/NPU 3B hợp lệ",
+    "speaker_notes": "Chỉ vào cột bằng chứng trước, rồi cột còn thiếu. Không suy diễn từ smoke 0.5B/0.6B thành hiệu năng 3B.",
+    "source": "Nguồn: p1/results/; docs/setup_review.md; snapshot board ngày 09/12",
+    "timing_seconds": 60
+  },
+  {
+    "slide": 3,
+    "takeaway": "Cùng model gốc, hai đường thực thi",
+    "headline": "Cùng model gốc, hai đường thực thi",
+    "visual_artifact": "Editable experiment flow",
+    "annotations": "Khóa model revision, tokenizer và prompt trước khi đối chiếu CPU với NPU",
+    "speaker_notes": "Theo đường trái sang phải. Hai nhánh cùng nguồn model nhưng khác cả runtime và định dạng lượng tử hóa; so sánh không cô lập riêng lợi ích NPU.",
+    "source": "Nguồn: setup/quantization/model_manifest.json; configs/models.yaml",
+    "timing_seconds": 60
+  },
+  {
+    "slide": 4,
+    "takeaway": "Q4_K_M giảm 41,26% dung lượng tệp",
+    "headline": "Q4_K_M giảm 41,26% dung lượng tệp",
+    "visual_artifact": "Native editable bar chart",
+    "annotations": "Đối chiếu với Q8_0 cùng model 3B; đây chưa phải mức giảm Peak RAM",
+    "speaker_notes": "Chỉ vào hai cột Q8 và Q4. Kích thước này do manifest ghi nhận; chưa tự hash lại tệp trọng số tại board. F16 là trung gian tham chiếu.",
+    "source": "Nguồn: p1/results/p1_01_gguf_3b_manifest.json — máy Phúc, 02/12/2026",
+    "timing_seconds": 60
+  },
+  {
+    "slide": 5,
+    "takeaway": "GQA giữ KV FP16 ở 144 MiB tại 4096",
+    "headline": "GQA giữ KV FP16 ở 144 MiB tại 4096",
+    "visual_artifact": "Native editable line chart",
+    "annotations": "2 × 36 layers × 2 KV heads × 128 head_dim × 2 bytes = 36 KiB/token",
+    "speaker_notes": "Đọc trục token và MiB. Đây là mô hình lý thuyết cache FP16 một chuỗi; runtime có thể cấp phát toàn context, alignment hoặc cache dtype khác.",
+    "source": "Nguồn: setup/quantization/model_manifest.json; công thức KV FP16",
+    "timing_seconds": 60
+  },
+  {
+    "slide": 6,
+    "takeaway": "Ngân sách dự toán chưa bảo đảm tránh OOM",
+    "headline": "Ngân sách dự toán chưa bảo đảm tránh OOM",
+    "visual_artifact": "Editable stacked memory bars",
+    "annotations": "Context 4096, OS 0,55 GiB + runtime 0,45 GiB là giả định cần hiệu chỉnh",
+    "speaker_notes": "Chỉ phần trọng số, cache rồi overhead. Mô hình tính cho môi trường nhàn rỗi giả định; board đang bận không có cùng overhead. 6.5 GB SI khác 6.5 GiB.",
+    "source": "Nguồn: p1/results/p1_03_memory_budget.json; assumptions P1-03",
+    "timing_seconds": 60
+  },
+  {
+    "slide": 7,
+    "takeaway": "Board đang có workload cạnh tranh RAM",
+    "headline": "Board đang có workload cạnh tranh RAM",
+    "visual_artifact": "Annotated native memory bar and telemetry",
+    "annotations": "Snapshot SSH trực tiếp ngày 09/12; chưa phải trạng thái OS idle",
+    "speaker_notes": "Chỉ vùng đang dùng và khả dụng. Một Python khoảng 3.25 GiB RSS cùng desktop đang hoạt động. Không dừng workload của nhóm để lấy số đẹp; cần phiên đo được bố trí riêng.",
+    "source": "Nguồn: results/m1_m2_20261209/board_snapshot.json; thời điểm UTC lưu trong JSON",
+    "timing_seconds": 60
+  },
+  {
+    "slide": 8,
+    "takeaway": "W4A16 bị chặn trên RK3588 ở SDK 1.3.1",
+    "headline": "W4A16 bị chặn trên RK3588 ở SDK 1.3.1",
+    "visual_artifact": "Compatibility table with explicit blocker",
+    "annotations": "Đây là giới hạn của cấu hình đã khóa; cần giữ blocker trong nghiệm thu M2",
+    "speaker_notes": "SDK đã được đọc trực tiếp. W8A8_G128 là ứng viên cùng 8-bit grouped; không gọi nó là W4A16 hoặc tự xem là phương án thay thế đã được duyệt.",
+    "source": "Nguồn: Rockchip RKLLM SDK EN 1.3.1, tr.19–20; xem URL đầy đủ trong notes",
+    "timing_seconds": 60
+  },
+  {
+    "slide": 9,
+    "takeaway": "Calibration pilot đã tách khỏi evaluation",
+    "headline": "Calibration pilot đã tách khỏi evaluation",
+    "visual_artifact": "Language distribution and manifest artifact",
+    "annotations": "24 mẫu gốc | 12 chủ đề | 12 VI + 12 EN | tokenizer revision đã khóa",
+    "speaker_notes": "Giới thiệu đây là pilot ngắn, không phải tập tối ưu. Kiểm tra trùng 10 từ liên tiếp không chứng minh hết rò rỉ ngữ nghĩa. Chưa chạy chuyển đổi với tập này.",
+    "source": "Nguồn: datasets/calibration_pilot_manifest.json; build_calibration_pilot.py",
+    "timing_seconds": 60
+  },
+  {
+    "slide": 10,
+    "takeaway": "TTFT cần đo tới token đầu tiên",
+    "headline": "TTFT cần đo tới token đầu tiên",
+    "visual_artifact": "Editable request timing diagram",
+    "annotations": "Runner đã sửa: prefill_ms riêng, TTFT chưa đo được thì để null",
+    "speaker_notes": "Theo trục thời gian. Prefill là một phần đường đi; TTFT còn chứa phần xử lý request và token đầu. Chiều dài thanh chỉ mô tả thứ tự, không phải tỷ lệ số đo.",
+    "source": "Nguồn: benchmarks/benchmark_runner.py; tests/test_measurement_integrity.py",
+    "timing_seconds": 60
+  },
+  {
+    "slide": 11,
+    "takeaway": "Ba phép thử có thể làm rõ trade-off",
+    "headline": "Ba phép thử có thể làm rõ trade-off",
+    "visual_artifact": "Experiment comparison matrix",
+    "annotations": "Giả thuyết nghiên cứu; chưa có kết quả và chưa xác lập tính mới",
+    "speaker_notes": "Nêu biến thay đổi và biến giữ cố định. Chỉ bắt đầu sau khi baseline hợp lệ; ưu tiên phép thử có thể bác bỏ giả thuyết thay vì chỉ tìm một tốc độ cao.",
+    "source": "Nguồn: thiết kế đề xuất trong docs/m1_m2_progress_20261209.md",
+    "timing_seconds": 60
+  },
+  {
+    "slide": 12,
+    "takeaway": "Đóng M1 trước, rồi kiểm chứng NPU 3B",
+    "headline": "Đóng M1 trước, rồi kiểm chứng NPU 3B",
+    "visual_artifact": "Owner and evidence handoff table",
+    "annotations": "Ưu tiên bằng chứng trên board thay vì thêm cấu hình chưa đối chứng",
+    "speaker_notes": "Kết thúc bằng điều kiện rõ ràng để đóng milestone. Phúc bàn giao artifact, Nhật kiểm tra board, Hưng đo và tổng hợp; W4A16 vẫn là blocker đến khi phạm vi được duyệt.",
+    "source": "Nguồn: task P1-02…P2-06 trong worksheet; kế hoạch triển khai đề xuất",
+    "timing_seconds": 50
+  }
+]

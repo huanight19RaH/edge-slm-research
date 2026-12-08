@@ -1,0 +1,71 @@
+{
+  "timestamp_utc": "2026-12-08T18:55:57.423262+00:00",
+  "architecture": "aarch64",
+  "kind": "live_snapshot_not_idle_baseline",
+  "commands": {
+    "memory": {
+      "command": [
+        "free",
+        "-b"
+      ],
+      "exit_code": 0,
+      "stdout": "               total        used        free      shared  buff/cache   available\nMem:      8314740736  5202444288   150355968  3282370560  6342053888  3112296448\nSwap:     4157366272    19660800  4137705472",
+      "stderr": ""
+    },
+    "zram": {
+      "command": [
+        "zramctl",
+        "--bytes"
+      ],
+      "exit_code": 0,
+      "stdout": "NAME       ALGORITHM   DISKSIZE     DATA   COMPR   TOTAL STREAMS MOUNTPOINT\n/dev/zram1 zstd       209715200        0       0       0       8 \n/dev/zram0 lzo-rle   4157370368 18866176 6464454 7233536       8 [SWAP]",
+      "stderr": ""
+    },
+    "swap": {
+      "command": [
+        "swapon",
+        "--show",
+        "--bytes"
+      ],
+      "exit_code": 0,
+      "stdout": "NAME       TYPE            SIZE     USED PRIO\n/dev/zram0 partition 4157366272 19660800    5",
+      "stderr": ""
+    },
+    "top_rss": {
+      "command": [
+        "ps",
+        "-eo",
+        "pid,comm,rss",
+        "--sort=-rss"
+      ],
+      "exit_code": 0,
+      "stdout": "    PID COMMAND           RSS\n   1868 python3         3412252\n   2457 gnome-shell     369004\n   3528 gnome-software  111088\n 327638 python          103864\n   2465 Xtigervnc       96680\n 311215 dockerd         86812\n   2532 xfdesktop       84696\n   4473 mutter-x11-fram 80756\n   2529 xfwm4           77452\n   2528 xfce4-terminal  68108\n   2531 xfce4-panel     66288\n   3363 evolution-alarm 59352\n   2530 xfsettingsd     53636\n   4497 ibus-x11        44300\n 673627 rustdesk        43040\n   3921 Xwayland        42016\n   1884 containerd      42000\n   1878 tailscaled      39448\n   3166 evolution-sourc 39096",
+      "stderr": ""
+    },
+    "kernel": {
+      "command": [
+        "uname",
+        "-a"
+      ],
+      "exit_code": 0,
+      "stdout": "Linux orangepi5 6.1.115-vendor-rk35xx #1 SMP Wed Jul 15 20:32:36 UTC 2026 aarch64 GNU/Linux",
+      "stderr": ""
+    },
+    "driver": {
+      "command": [
+        "modinfo",
+        "rknpu"
+      ],
+      "exit_code": 0,
+      "stdout": "name:           rknpu\nfilename:       (builtin)\nimport_ns:      DMA_BUF\nversion:        0.9.8\nlicense:        GPL v2\nfile:           drivers/rknpu/rknpu\nalias:          rockchip-rknpu\nauthor:         Felix Zeng <felix.zeng@rock-chips.com>\ndescription:    RKNPU driver\nparm:           bypass_irq_handler:bypass RKNPU irq handler if set it to 1, disabled by default (int)\nparm:           bypass_soft_reset:bypass RKNPU soft reset if set it to 1, disabled by default (int)",
+      "stderr": ""
+    }
+  },
+  "memtotal_bytes": 8314740736,
+  "memavailable_bytes": 3112361984,
+  "system_used_bytes": 5202378752,
+  "conservative_budget_bytes": 6500000000,
+  "npu_device_present": true,
+  "thermal_millicelsius": "45307",
+  "benchmark_permission": "NOT_GRANTED_BY_SNAPSHOT: check competing workload and artifact hash first"
+}

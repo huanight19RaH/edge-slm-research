@@ -1,0 +1,98 @@
+[
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nGiải thích ý chính của ghi chú sau bằng một câu:\nMột thư viện lưu bản sao tài liệu ở hai ổ đĩa riêng. Mỗi tối, người quản lý so sánh danh sách tệp và mã kiểm tra để phát hiện bản sao bị hỏng. Bản sao lưu cần được thử khôi phục định kỳ; việc chỉ nhìn thấy tên tệp chưa chứng minh dữ liệu còn đọc được.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Ghi chú nhấn mạnh việc ghi điều kiện và kiểm chứng trước khi kết luận."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nExplain the central point of this note in one sentence:\nA workshop records sensor readings in append-only files. Each file includes the instrument identifier, sampling interval, and measurement unit. A checksum can detect accidental changes during transfer, but it cannot prove that a sensor was calibrated correctly. The team therefore stores calibration records separately.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "The note emphasizes recording conditions and verifying evidence before drawing conclusions."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nGiải thích ý chính của ghi chú sau bằng một câu:\nMột vườn rau chia thành hai khu có loại đất khác nhau. Người chăm sóc ghi độ ẩm trước khi tưới và kiểm tra lại sau một giờ. Lượng nước nên điều chỉnh theo đất và thời tiết, thay vì dùng cùng một lịch cho mọi khu. Các thay đổi phải được ghi lại để so sánh.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Ghi chú nhấn mạnh việc ghi điều kiện và kiểm chứng trước khi kết luận."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nExplain the central point of this note in one sentence:\nA community garden compares two watering schedules on similar plots. Volunteers record rainfall and soil moisture before watering. The same crop and planting date reduce avoidable differences. A single healthy plant is not sufficient evidence that a schedule works better across the entire garden.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "The note emphasizes recording conditions and verifying evidence before drawing conclusions."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nGiải thích ý chính của ghi chú sau bằng một câu:\nTrong một phòng học, đèn và quạt được tắt khi không có người sử dụng. Nhóm khảo sát ghi công suất từng thiết bị và số giờ hoạt động. Điện năng bằng công suất nhân thời gian, nhưng số đo trên nhãn chỉ là tham khảo. Muốn đánh giá tiết kiệm cần đo trong các ngày có điều kiện tương đương.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Ghi chú nhấn mạnh việc ghi điều kiện và kiểm chứng trước khi kết luận."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nExplain the central point of this note in one sentence:\nA small office measures electricity use before replacing its lighting. Staff record occupied hours because a holiday week is not comparable to a normal week. Energy is reported in kilowatt-hours, while instantaneous power is reported in watts. Keeping the units distinct prevents misleading savings estimates.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "The note emphasizes recording conditions and verifying evidence before drawing conclusions."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nGiải thích ý chính của ghi chú sau bằng một câu:\nMột tuyến xe buýt có thời gian đi thay đổi theo giờ cao điểm. Để lập lịch đáng tin cậy, người điều phối ghi thời gian xuất phát, thời gian đến và số điểm dừng. Giá trị trung vị mô tả chuyến đi điển hình, còn các chuyến chậm bất thường cần được giữ trong dữ liệu để đánh giá độ tin cậy.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Ghi chú nhấn mạnh việc ghi điều kiện và kiểm chứng trước khi kết luận."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nExplain the central point of this note in one sentence:\nA bicycle delivery service compares two routes over several working days. Riders log departure time, arrival time, and weather. A shorter route can still take longer if junction delays dominate. Route selection should consider the distribution of travel times rather than only the fastest recorded trip.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "The note emphasizes recording conditions and verifying evidence before drawing conclusions."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nGiải thích ý chính của ghi chú sau bằng một câu:\nMột nhóm tình nguyện theo dõi mực nước ở con kênh gần trường. Thước đo được đặt tại vị trí cố định và ảnh chụp luôn có dấu thời gian. Khi đổi thiết bị, nhóm ghi thời điểm thay đổi để tránh nhầm sai lệch dụng cụ với thay đổi thật của mực nước.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Ghi chú nhấn mạnh việc ghi điều kiện và kiểm chứng trước khi kết luận."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nExplain the central point of this note in one sentence:\nA reservoir team records the water level at the same reference point each morning. They note maintenance events and heavy rain. Missing readings remain explicitly marked as missing. Replacing them with zero would suggest an empty reservoir and would distort both charts and daily change calculations.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "The note emphasizes recording conditions and verifying evidence before drawing conclusions."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nGiải thích ý chính của ghi chú sau bằng một câu:\nSinh viên ôn tập bằng cách tự giải thích khái niệm rồi kiểm tra lại với giáo trình. Những câu trả lời sai được ghi thành câu hỏi ngắn cho buổi học tiếp theo. Thời gian học được chia thành nhiều buổi để quan sát mức nhớ lâu, thay vì chỉ kiểm tra ngay sau khi đọc.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Ghi chú nhấn mạnh việc ghi điều kiện và kiểm chứng trước khi kết luận."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nExplain the central point of this note in one sentence:\nA teacher pilots a short retrieval exercise at the beginning of class. Students answer without consulting notes, then discuss the reasoning. The exercise is intended to identify misunderstandings rather than rank students. Later assessments are needed before claiming that the intervention improved long-term retention.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "The note emphasizes recording conditions and verifying evidence before drawing conclusions."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nGiải thích ý chính của ghi chú sau bằng một câu:\nMột ứng dụng ghi nhật ký lỗi với mã phiên chạy và phiên bản phần mềm. Nhờ đó, người phát triển có thể đối chiếu lỗi với thay đổi cụ thể. Nhật ký không nên chứa mật khẩu hay nội dung riêng tư. Khi sửa lỗi, cần kiểm tra tình huống từng gây lỗi và các chức năng liên quan.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Ghi chú nhấn mạnh việc ghi điều kiện và kiểm chứng trước khi kết luận."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nExplain the central point of this note in one sentence:\nA release process builds software from a recorded source revision. The resulting package is tested in a clean environment before deployment. Version labels help communication, while content hashes identify exact bytes. Neither a successful build nor a familiar filename alone demonstrates correct application behavior.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "The note emphasizes recording conditions and verifying evidence before drawing conclusions."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nGiải thích ý chính của ghi chú sau bằng một câu:\nMột cân điện tử hiển thị đến một phần mười gam nhưng độ chính xác thực tế còn phụ thuộc hiệu chuẩn. Nhóm thử cân cùng một vật nhiều lần và ghi điều kiện môi trường. Độ phân giải của màn hình không đồng nghĩa với sai số nhỏ. Báo cáo cần tách độ lặp lại khỏi độ chính xác.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Ghi chú nhấn mạnh việc ghi điều kiện và kiểm chứng trước khi kết luận."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nExplain the central point of this note in one sentence:\nA laboratory measures the same sample repeatedly using one instrument. Repeated values estimate short-term variation, but a consistent offset may remain undetected. A reference standard helps assess that offset. The report records both the measurement procedure and the uncertainty instead of presenting excessive decimal places.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "The note emphasizes recording conditions and verifying evidence before drawing conclusions."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nGiải thích ý chính của ghi chú sau bằng một câu:\nMột máy tính cục bộ có thể xử lý ghi chú mà không gửi nội dung lên máy chủ. Tuy nhiên, quyền truy cập tệp và nhật ký vẫn phải được quản lý. Hoạt động ngoại tuyến không tự bảo đảm mọi dữ liệu đều an toàn. Người dùng cần biết tệp nào được lưu và cách xóa khi không còn sử dụng.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Ghi chú nhấn mạnh việc ghi điều kiện và kiểm chứng trước khi kết luận."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nExplain the central point of this note in one sentence:\nAn offline assistant processes documents on a local computer. The operator still needs access controls, a retention policy, and a clear way to remove stored conversations. Offline execution reduces dependence on a remote service, but it does not automatically protect files from other users of the same machine.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "The note emphasizes recording conditions and verifying evidence before drawing conclusions."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nGiải thích ý chính của ghi chú sau bằng một câu:\nMột xưởng kiểm tra sản phẩm ở đầu và cuối mỗi ca. Người vận hành ghi mã lô, máy sử dụng và nguyên nhân loại bỏ. Khi tỷ lệ lỗi tăng, nhóm đối chiếu thời điểm bảo trì và nguyên liệu. Sự trùng hợp về thời gian là gợi ý để điều tra, chưa đủ kết luận nguyên nhân.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Ghi chú nhấn mạnh việc ghi điều kiện và kiểm chứng trước khi kết luận."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nExplain the central point of this note in one sentence:\nA repair shop tracks the time spent on inspection, repair, and final testing separately. A change that shortens inspection may increase the number of repeat repairs. The team therefore evaluates total turnaround time together with the rate of returned items before adopting the new procedure.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "The note emphasizes recording conditions and verifying evidence before drawing conclusions."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nGiải thích ý chính của ghi chú sau bằng một câu:\nMột trạm thời tiết ghi nhiệt độ trong bóng râm tại cùng độ cao mỗi ngày. Khi trạm được di chuyển gần tường, nhóm đánh dấu thay đổi vị trí trong hồ sơ. Dữ liệu trước và sau khi di chuyển cần được xem xét thận trọng vì môi trường đo đã thay đổi.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Ghi chú nhấn mạnh việc ghi điều kiện và kiểm chứng trước khi kết luận."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nExplain the central point of this note in one sentence:\nA neighborhood monitors outdoor noise at fixed times and locations. Volunteers record unusual events such as construction work. A daily average can hide brief loud peaks, so the summary includes both typical levels and exceptional events. Comparisons use the same instrument settings and observation duration.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "The note emphasizes recording conditions and verifying evidence before drawing conclusions."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nGiải thích ý chính của ghi chú sau bằng một câu:\nMột nhóm dự án chia nhiệm vụ thành phần có thể kiểm chứng và phần cần thiết bị chuyên dụng. Các tài liệu chuẩn bị có thể hoàn thành trước, nhưng kết quả chạy trên máy khác không thay thế kiểm thử tại thiết bị mục tiêu. Mỗi kết luận phải đi kèm bằng chứng phù hợp với phạm vi của nó.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Ghi chú nhấn mạnh việc ghi điều kiện và kiểm chứng trước khi kết luận."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nExplain the central point of this note in one sentence:\nA research team separates preparation work from experiments that require shared equipment. They record dependencies and define what evidence closes each task. A simulation can validate the data pipeline, while a device measurement tests actual performance. The report labels these evidence types separately so readers can judge readiness.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "The note emphasizes recording conditions and verifying evidence before drawing conclusions."
+  }
+]

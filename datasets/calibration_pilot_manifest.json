@@ -1,0 +1,235 @@
+{
+  "version": "pilot-v1",
+  "task": "P2-01",
+  "sample_count": 24,
+  "status": "PILOT_READY_NOT_QUALITY_VALIDATED",
+  "seed": 42,
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "format": "RKLLM SDK 1.3.1 JSON input/target list, pp.19–20",
+  "sha256": "6b65ae1419185a04e0194a9c98a23eb067de3f30d78ebc6b2dd4be8789ddf759",
+  "evaluation_overlap_check": "No shared normalized contiguous 10-word sequence in either evaluation prompt set; not a semantic leakage proof",
+  "records": [
+    {
+      "id": "cal-pilot-001",
+      "language": "vi",
+      "domain": "storage",
+      "input_tokens": 117,
+      "target_tokens": 18,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-002",
+      "language": "en",
+      "domain": "storage",
+      "input_tokens": 93,
+      "target_tokens": 12,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-003",
+      "language": "vi",
+      "domain": "agriculture",
+      "input_tokens": 118,
+      "target_tokens": 18,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-004",
+      "language": "en",
+      "domain": "agriculture",
+      "input_tokens": 90,
+      "target_tokens": 12,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-005",
+      "language": "vi",
+      "domain": "energy",
+      "input_tokens": 117,
+      "target_tokens": 18,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-006",
+      "language": "en",
+      "domain": "energy",
+      "input_tokens": 94,
+      "target_tokens": 12,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-007",
+      "language": "vi",
+      "domain": "transport",
+      "input_tokens": 124,
+      "target_tokens": 18,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-008",
+      "language": "en",
+      "domain": "transport",
+      "input_tokens": 93,
+      "target_tokens": 12,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-009",
+      "language": "vi",
+      "domain": "water",
+      "input_tokens": 113,
+      "target_tokens": 18,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-010",
+      "language": "en",
+      "domain": "water",
+      "input_tokens": 92,
+      "target_tokens": 12,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-011",
+      "language": "vi",
+      "domain": "education",
+      "input_tokens": 114,
+      "target_tokens": 18,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-012",
+      "language": "en",
+      "domain": "education",
+      "input_tokens": 92,
+      "target_tokens": 12,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-013",
+      "language": "vi",
+      "domain": "software",
+      "input_tokens": 116,
+      "target_tokens": 18,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-014",
+      "language": "en",
+      "domain": "software",
+      "input_tokens": 90,
+      "target_tokens": 12,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-015",
+      "language": "vi",
+      "domain": "measurement",
+      "input_tokens": 112,
+      "target_tokens": 18,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-016",
+      "language": "en",
+      "domain": "measurement",
+      "input_tokens": 95,
+      "target_tokens": 12,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-017",
+      "language": "vi",
+      "domain": "privacy",
+      "input_tokens": 119,
+      "target_tokens": 18,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-018",
+      "language": "en",
+      "domain": "privacy",
+      "input_tokens": 95,
+      "target_tokens": 12,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-019",
+      "language": "vi",
+      "domain": "manufacturing",
+      "input_tokens": 115,
+      "target_tokens": 18,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-020",
+      "language": "en",
+      "domain": "manufacturing",
+      "input_tokens": 92,
+      "target_tokens": 12,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-021",
+      "language": "vi",
+      "domain": "environment",
+      "input_tokens": 112,
+      "target_tokens": 18,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-022",
+      "language": "en",
+      "domain": "environment",
+      "input_tokens": 92,
+      "target_tokens": 12,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-023",
+      "language": "vi",
+      "domain": "planning",
+      "input_tokens": 112,
+      "target_tokens": 18,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-pilot-024",
+      "language": "en",
+      "domain": "planning",
+      "input_tokens": 94,
+      "target_tokens": 12,
+      "source": "original project-authored passage, 2026-12-09",
+      "license": "CC0-1.0"
+    }
+  ],
+  "limitations": [
+    "24 short samples; not representative of all activation distributions",
+    "No conversion or quality experiment performed with this pilot yet",
+    "Generic one-sentence targets; compare with richer targets before final study"
+  ]
+}
