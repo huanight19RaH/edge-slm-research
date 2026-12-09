@@ -1,6 +1,6 @@
 # edge-slm-research
 
-> Cập nhật 09/12/2026: [M1/M2 đã đạt nghiệm thu kỹ thuật theo protocol context512](docs/m1_m2_technical_acceptance_20261209.md): CPU Q4/Q8 đủ8lõi (cap1.2GHz) và NPU W8A8/W8A8_G256, mỗi cấu hình1warm-up+5lượt, cùng source/prompt đã kiểm chứng. [Bảng4cấu hình](results/m1_completion_20261209/comparison_four_configs.csv) và [workbook RAM hiệu chỉnh](results/m1_completion_20261209/empirical_memory_budget.xlsx) có raw evidence/kiểmExcelnative. W4A16 đã bỏ; G128 initlỗi được giữ bằngchứng. Chấtlượng/contextdài/stress thuộcM3/M4, chưa nhận hoànthành toànđềtài. Slides giữ phiênbảntrướcsốđo8lõi và sẽtổnghợp sau giaiđoạnnày.
+> Cập nhật 09/12/2026: [M1/M2 đã đạt nghiệm thu kỹ thuật theo protocol context512](docs/m1_m2_technical_acceptance_20261209.md): CPU Q4/Q8 đủ8lõi (cap1.2GHz) và NPU W8A8/W8A8_G256, mỗi cấu hình1warm-up+5lượt, cùng source/prompt đã kiểm chứng. [Bảng4cấu hình](results/m1_completion_20261209/comparison_four_configs.csv) và [workbook RAM hiệu chỉnh](results/m1_completion_20261209/empirical_memory_budget.xlsx) có raw evidence/kiểmExcelnative. W4A16 đã bỏ; G128 initlỗi được giữ bằngchứng. Chấtlượng/contextdài/stress thuộcM3/M4, chưa nhận hoànthành toànđềtài. [Plan và báo cáo16trang đã được tổng hợp sau nghiệm thu](https://github.com/huanight19RaH/edge-slm-research/pull/7), trên nhánh báo cáo riêng.
 
 **Triển khai và Lượng tử hóa Mô hình Ngôn ngữ Nhỏ (SLM) Ngoại tuyến trên Thiết bị Biên Giới hạn Bộ nhớ**
 
