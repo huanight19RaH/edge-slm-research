@@ -1,0 +1,649 @@
+{
+  "audience": "Nhóm nghiên cứu báo cáo kỹ thuật với giảng viên hướng dẫn",
+  "evidence_commit": "993877e",
+  "scope": "Technical M1/M2 atcontext 512, one selected Qwen3B; approvedW4replacement",
+  "comparison": [
+    {
+      "configuration": "CPU Q4_K_M",
+      "measured_n": 5,
+      "ttft_median_s": 16.528152454993688,
+      "intertoken_median_tps": 4.585758055098613,
+      "peak_rss_gib": 3.680133819580078,
+      "peak_system_used_gib": 3.178192138671875,
+      "peak_temp_c": 63.769,
+      "cpu_control": "T8/TB8 strict0-7 cap1.2GHz poll0",
+      "ttft_scope": "loopback HTTP request to token event"
+    },
+    {
+      "configuration": "CPU Q8_0",
+      "measured_n": 5,
+      "ttft_median_s": 10.177555873000529,
+      "intertoken_median_tps": 3.8384206951767936,
+      "peak_rss_gib": 5.155521392822266,
+      "peak_system_used_gib": 4.365814208984375,
+      "peak_temp_c": 66.538,
+      "cpu_control": "T8/TB8 strict0-7 cap1.2GHz poll0",
+      "ttft_scope": "loopback HTTP request to token event"
+    },
+    {
+      "configuration": "NPU W8A8",
+      "measured_n": 5,
+      "ttft_median_s": 1.698682645,
+      "intertoken_median_tps": 6.96911955501,
+      "peak_rss_gib": 3.1026229858398438,
+      "peak_system_used_gib": 4.388790130615234,
+      "peak_temp_c": 66.538,
+      "cpu_control": "3NPU cores; CPUhelpers4-7 restored governor/frequencies",
+      "ttft_scope": "rkllm_run call to token callback"
+    },
+    {
+      "configuration": "NPU W8A8_G256",
+      "measured_n": 5,
+      "ttft_median_s": 3.243714332,
+      "intertoken_median_tps": 4.4826152364,
+      "peak_rss_gib": 3.3350563049316406,
+      "peak_system_used_gib": 4.605613708496094,
+      "peak_temp_c": 64.692,
+      "cpu_control": "3NPU cores; CPUhelpers4-7 restored governor/frequencies",
+      "ttft_scope": "rkllm_run call to token callback"
+    }
+  ],
+  "memory_model": {
+    "kind": "empirical_total_system_model_calibrated_in_sample_at512_not_isolated_runtime",
+    "memory_budget_bytes": 6500000000,
+    "memory_budget_gib": 6.05359673500061,
+    "linux_memtotal_gib": 7.743705749511719,
+    "system_before_load_gib": 1.2763328552246094,
+    "empirical_system_residual_gib": 0.08691927790641785,
+    "kv_fp16_payload_bytes_per_token": 36864,
+    "observed_quantizations": {
+      "Q4_K_M": {
+        "context": 512,
+        "projected_system_gib": 3.178192138671875,
+        "measured_peak_system_gib": 3.178192138671875,
+        "measured_peak_rss_gib": 3.680133819580078,
+        "actual_minus_projected_gib": 0
+      },
+      "Q8_0": {
+        "context": 512,
+        "projected_system_gib": 4.440668106079102,
+        "measured_peak_system_gib": 4.365814208984375,
+        "measured_peak_rss_gib": 5.155521392822266,
+        "actual_minus_projected_gib": -0.07485389709472656
+      }
+    },
+    "projections": [
+      {
+        "quantization": "Q4_K_M",
+        "kv_type": "FP16",
+        "context": 512,
+        "weights_gib": 1.7973618805408478,
+        "kv_payload_gib": 0.017578125,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 3.178192138671875,
+        "below_budget_arithmetic": true,
+        "evidence": "IN_SAMPLE_CALIBRATION"
+      },
+      {
+        "quantization": "Q4_K_M",
+        "kv_type": "FP16",
+        "context": 1024,
+        "weights_gib": 1.7973618805408478,
+        "kv_payload_gib": 0.03515625,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 3.195770263671875,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q4_K_M",
+        "kv_type": "FP16",
+        "context": 2048,
+        "weights_gib": 1.7973618805408478,
+        "kv_payload_gib": 0.0703125,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 3.230926513671875,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q4_K_M",
+        "kv_type": "FP16",
+        "context": 4096,
+        "weights_gib": 1.7973618805408478,
+        "kv_payload_gib": 0.140625,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 3.301239013671875,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q4_K_M",
+        "kv_type": "FP16",
+        "context": 8192,
+        "weights_gib": 1.7973618805408478,
+        "kv_payload_gib": 0.28125,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 3.441864013671875,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q4_K_M",
+        "kv_type": "FP16",
+        "context": 16384,
+        "weights_gib": 1.7973618805408478,
+        "kv_payload_gib": 0.5625,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 3.723114013671875,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q8_0",
+        "kv_type": "FP16",
+        "context": 512,
+        "weights_gib": 3.0598378479480743,
+        "kv_payload_gib": 0.017578125,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 4.440668106079102,
+        "below_budget_arithmetic": true,
+        "evidence": "IN_SAMPLE_CALIBRATION"
+      },
+      {
+        "quantization": "Q8_0",
+        "kv_type": "FP16",
+        "context": 1024,
+        "weights_gib": 3.0598378479480743,
+        "kv_payload_gib": 0.03515625,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 4.458246231079102,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q8_0",
+        "kv_type": "FP16",
+        "context": 2048,
+        "weights_gib": 3.0598378479480743,
+        "kv_payload_gib": 0.0703125,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 4.493402481079102,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q8_0",
+        "kv_type": "FP16",
+        "context": 4096,
+        "weights_gib": 3.0598378479480743,
+        "kv_payload_gib": 0.140625,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 4.563714981079102,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q8_0",
+        "kv_type": "FP16",
+        "context": 8192,
+        "weights_gib": 3.0598378479480743,
+        "kv_payload_gib": 0.28125,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 4.704339981079102,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q8_0",
+        "kv_type": "FP16",
+        "context": 16384,
+        "weights_gib": 3.0598378479480743,
+        "kv_payload_gib": 0.5625,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 4.985589981079102,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q4_K_M",
+        "kv_type": "Q8_0",
+        "context": 512,
+        "weights_gib": 1.7973618805408478,
+        "kv_payload_gib": 0.00933837890625,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 3.169952392578125,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q4_K_M",
+        "kv_type": "Q8_0",
+        "context": 1024,
+        "weights_gib": 1.7973618805408478,
+        "kv_payload_gib": 0.0186767578125,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 3.179290771484375,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q4_K_M",
+        "kv_type": "Q8_0",
+        "context": 2048,
+        "weights_gib": 1.7973618805408478,
+        "kv_payload_gib": 0.037353515625,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 3.197967529296875,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q4_K_M",
+        "kv_type": "Q8_0",
+        "context": 4096,
+        "weights_gib": 1.7973618805408478,
+        "kv_payload_gib": 0.07470703125,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 3.235321044921875,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q4_K_M",
+        "kv_type": "Q8_0",
+        "context": 8192,
+        "weights_gib": 1.7973618805408478,
+        "kv_payload_gib": 0.1494140625,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 3.310028076171875,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q4_K_M",
+        "kv_type": "Q8_0",
+        "context": 16384,
+        "weights_gib": 1.7973618805408478,
+        "kv_payload_gib": 0.298828125,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 3.459442138671875,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q8_0",
+        "kv_type": "Q8_0",
+        "context": 512,
+        "weights_gib": 3.0598378479480743,
+        "kv_payload_gib": 0.00933837890625,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 4.432428359985352,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q8_0",
+        "kv_type": "Q8_0",
+        "context": 1024,
+        "weights_gib": 3.0598378479480743,
+        "kv_payload_gib": 0.0186767578125,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 4.441766738891602,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q8_0",
+        "kv_type": "Q8_0",
+        "context": 2048,
+        "weights_gib": 3.0598378479480743,
+        "kv_payload_gib": 0.037353515625,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 4.460443496704102,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q8_0",
+        "kv_type": "Q8_0",
+        "context": 4096,
+        "weights_gib": 3.0598378479480743,
+        "kv_payload_gib": 0.07470703125,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 4.497797012329102,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q8_0",
+        "kv_type": "Q8_0",
+        "context": 8192,
+        "weights_gib": 3.0598378479480743,
+        "kv_payload_gib": 0.1494140625,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 4.572504043579102,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      },
+      {
+        "quantization": "Q8_0",
+        "kv_type": "Q8_0",
+        "context": 16384,
+        "weights_gib": 3.0598378479480743,
+        "kv_payload_gib": 0.298828125,
+        "system_before_load_gib": 1.2763328552246094,
+        "system_residual_gib": 0.08691927790641785,
+        "projected_system_gib": 4.721918106079102,
+        "below_budget_arithmetic": true,
+        "evidence": "EXTRAPOLATED_NOT_EXECUTED"
+      }
+    ]
+  },
+  "cpu_audit": {
+    "status": "VERIFIED",
+    "scope": "Qwen3B CPU8 cap1.2GHz; not unrestricted maximum-clock performance",
+    "frequency_restored_independently": true,
+    "configurations": {
+      "Q4_K_M": {
+        "warmup": 1,
+        "measured": 5,
+        "all_runs_active_pinned_cores": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "observed_frequency_min_khz": 408000,
+        "observed_frequency_max_khz": 1200000
+      },
+      "Q8_0": {
+        "warmup": 1,
+        "measured": 5,
+        "all_runs_active_pinned_cores": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "observed_frequency_min_khz": 408000,
+        "observed_frequency_max_khz": 1200000
+      }
+    }
+  },
+  "npu_artifacts": {
+    "W8A8": {
+      "rkllm_version": "1.3.1",
+      "timestamp_utc": "2026-12-09T00:45:11.817473+00:00",
+      "model_dir": "/mnt/c/Users/ADMIN/_Project/SLM_edge_device/.runtime/pinned_20261209/hf_model",
+      "target_platform": "rk3588",
+      "quantized_dtype": "w8a8",
+      "quantized_algorithm": "normal",
+      "optimization_level": 0,
+      "num_npu_core": 3,
+      "max_context": 2048,
+      "hybrid_rate": 0.0,
+      "artifact_path": "/home/qnhat/.local/share/slm-edge-runs/20261209/pinned_w8a8_3b_swap/hf_model_w8a8_opt0_rk3588.rkllm",
+      "bytes": 3749534180,
+      "sha256": "38fda31f5fa384dfc7abd4ba22b0711473b282693a8ab652e10c7bb4a03cb057"
+    },
+    "W8A8_G256": {
+      "rkllm_version": "1.3.1",
+      "timestamp_utc": "2026-12-09T02:39:15.652841+00:00",
+      "model_dir": "/mnt/c/Users/ADMIN/_Project/SLM_edge_device/.runtime/pinned_20261209/hf_model",
+      "target_platform": "rk3588",
+      "quantized_dtype": "w8a8_g256",
+      "quantized_algorithm": "normal",
+      "optimization_level": 0,
+      "num_npu_core": 3,
+      "max_context": 2048,
+      "hybrid_rate": 0.0,
+      "artifact_path": "/home/qnhat/.local/share/slm-edge-runs/20261209/pinned_w8a8_g256_3b/hf_model_w8a8_g256_opt0_rk3588.rkllm",
+      "bytes": 3922047132,
+      "sha256": "a50ef33529e21aa96a2ab1d0d575d4fe70a1753467024170c19a5e00074caf7e"
+    },
+    "W8A8_G128": {
+      "rkllm_version": "1.3.1",
+      "timestamp_utc": "2026-12-09T01:33:19.300799+00:00",
+      "model_dir": "/mnt/c/Users/ADMIN/_Project/SLM_edge_device/.runtime/pinned_20261209/hf_model",
+      "target_platform": "rk3588",
+      "quantized_dtype": "w8a8_g128",
+      "quantized_algorithm": "normal",
+      "optimization_level": 0,
+      "num_npu_core": 3,
+      "max_context": 2048,
+      "hybrid_rate": 0.0,
+      "artifact_path": "/home/qnhat/.local/share/slm-edge-runs/20261209/pinned_w8a8_g128_3b/hf_model_w8a8_g128_opt0_rk3588.rkllm",
+      "bytes": 4097558620,
+      "sha256": "dfb936b04bfd15c8ddcdb8beb7b18da4d324f6dafaac4cebb4b1cf75753d5320"
+    }
+  },
+  "old_guard_evidence": {
+    "reason": "memory_or_80C_guard",
+    "last_sample": {
+      "t": 257952.768604615,
+      "rss_bytes": 3955904512,
+      "system_used_bytes": 3761246208,
+      "memavailable_bytes": 4553494528,
+      "thermal_c": 80.384
+    }
+  },
+  "sources": [
+    "results/m1_completion_20261209/comparison_four_configs.json",
+    "results/m1_completion_20261209/cpu_summary.json",
+    "results/m1_completion_20261209/empirical_memory_model.json",
+    "results/m1_completion_20261209/cpu_8core_audit.json",
+    "results/m1_completion_20261209/board_after_cpu8.txt",
+    "results/m1_completion_20261209/requirements_source_receipt.json",
+    "results/npu_pinned_20261209/npu_summary.json",
+    "results/experiment_w8a8_g256_20261209/npu_summary.json",
+    "results/experiment_w8a8_g128_20261209/board_init_failed/",
+    "docs/m1_m2_technical_acceptance_20261209.md",
+    "results/board_baseline_20261209/cpu_baseline_v2/Q4_K_M/guard-failure-00.json"
+  ],
+  "limits": [
+    "One fixed performance prompt, input256/output128/context512, greedy with ignoreEOS for fixed output counts",
+    "CPU frequency capped; NPU helpers use restored clock policy; backend and quantization both change",
+    "CPU HTTP request-to-token and NPU call-to-callback timing scopes differ",
+    "RAM baseline is desktop system before load, not pure headless OS",
+    "Memory residual fitted in-sample at512 includes cache/ZRAM; not isolated runtime scratch",
+    "Swap/ZRAM captured before/after; no complete continuous physical-ZRAM trace for every CPU run",
+    "No quality60-question test, long-context sweep,15-turn stress or energy evaluation; these belong to M3/M4",
+    "No claim of cross-member reproduction; current review is host replay plus native Excel verification",
+    "Google worksheet/proposal left unchanged; task-sheet statuses may be stale"
+  ],
+  "external_media": [],
+  "slides": [
+    {
+      "slide": 1,
+      "takeaway": "M1/M2: từ triển khai đến bằng chứng thiết bị",
+      "headline": "M1/M2: từ triển khai đến bằng chứng thiết bị",
+      "visual_artifact": "Typographic scope cover",
+      "annotations": "Qwen2.5-3B-Instruct | Orange Pi 5 | Báo cáo kỹ thuật 09/12/2026",
+      "speaker_notes": "Mở bằng hai đầu ra đã đạt: CPU tám lõi và hai định dạng NPU. Chỉ đây là phạm vi M1/M2 tại context512; chất lượng và nghiệm thu toàn đề tài còn ở M3/M4. W4 đã được người dùng bỏ.",
+      "source": "Nguồn: results/m1_completion_20261209/comparison_four_configs.json",
+      "timing_seconds": 35
+    },
+    {
+      "slide": 2,
+      "takeaway": "Đã đạt đầu ra kỹ thuật của M1 và M2",
+      "headline": "Đã đạt đầu ra kỹ thuật của M1 và M2",
+      "visual_artifact": "Milestone acceptance table",
+      "annotations": "Một lượt làm nóng + năm lượt đo mỗi cấu hình; context 512, 256 token vào / 128 token ra",
+      "speaker_notes": "Chỉ vào từng hàng M1, M2 rồi M3/M4. Đề cương cho chọn Qwen hoặc Llama, nhóm đã khóa Qwen3B. M1 có giới hạn xung được ghi rõ; M2 thay W4 bằng G256 đã chạy thực.",
+      "source": "Nguồn: milestone_acceptance.json; requirements_source_receipt.json",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 3,
+      "takeaway": "Nguồn model và phép đo đã được khóa",
+      "headline": "Nguồn model và phép đo đã được khóa",
+      "visual_artifact": "Four protocol evidence blocks",
+      "annotations": "Không dùng artifact khác nguồn hoặc model nhỏ thay cho số đo 3B",
+      "speaker_notes": "Đi từ revision đến runtime và input IDs. Mười tệp nguồn đã hash khớp, sau chuyển board lại kiểm checksum. Hai backend cùng nguồn nhưng khác quantization; không coi là phép đo riêng tác động backend.",
+      "source": "Nguồn: hf_verified.json; GGUF/RKLLM manifests; configuration.json từng run",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 4,
+      "takeaway": "Cả 8 lõi đều có thời gian CPU tăng",
+      "headline": "Cả 8 lõi đều có thời gian CPU tăng",
+      "visual_artifact": "Native eight-core participation matrix",
+      "annotations": "Bằng chứng từ affinity một lõi và CPU ticks, không chỉ tham số threads8",
+      "speaker_notes": "Chỉ vào tám ô lõi. Các ô biểu diễn CPU time tăng trên luồng ghim vào một lõi, không phải 100% utilization. Cả hai model, gồm warm-up, đều có đủ tám lõi ở12/12 lượt. Xung đọc qua sysfs.",
+      "source": "Nguồn: cpu_8core_audit.json; cpu-observations-00…05.json từng GGUF",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 5,
+      "takeaway": "Cấu hình 8 lõi mới giữ dưới guard nhiệt",
+      "headline": "Cấu hình 8 lõi mới giữ dưới guard nhiệt",
+      "visual_artifact": "Native thermal chart",
+      "annotations": "Q4 đạt 63,8 °C; Q8 đạt 66,5 °C. Guard 80 °C vẫn được giữ nguyên",
+      "speaker_notes": "Chỉ hai cột nhiệt rồi ngưỡng80°C. Lượt T4 cũ dừng tại80,384°C. Profile mới đổi cùng lúc số luồng, capxung và polling; chưa ablation để quy nguyên nhân cho riêng một thay đổi. Cấu hình gốc đã khôi phục.",
+      "source": "Nguồn: CPU8 summary; cpu_baseline_v2/Q4_K_M/guard-failure-00.json",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 6,
+      "takeaway": "Q8 chờ đầu ngắn hơn, Q4 decode nhanh hơn",
+      "headline": "Q8 chờ đầu ngắn hơn, Q4 decode nhanh hơn",
+      "visual_artifact": "CPU result table",
+      "annotations": "Median và IQR từ 5 lượt; CPU 8 lõi có giới hạn xung, model resident",
+      "speaker_notes": "Đọc TTFT rồi throughput. Trong cùng profile tám lõi, Q8 phản hồi đầu sớm hơn nhưng Q4 sinh tiếp nhanh hơn. Không trộn số T2/TB1 cũ vào bảng. IQR chỉ từ năm lượt một prompt, chưa khái quát mọi tác vụ.",
+      "source": "Nguồn: results/m1_completion_20261209/cpu_summary.json; raw CPU evidence",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 7,
+      "takeaway": "Ngân sách RAM dùng đúng đơn vị",
+      "headline": "Ngân sách RAM dùng đúng đơn vị",
+      "visual_artifact": "Editable memory components table",
+      "annotations": "6,5 GB SI = 6,0536 GiB; Linux thấy 7,7437 GiB",
+      "speaker_notes": "Giải thích trần6,5GB SI khác6,5GiB. Bảng cộng các thành phần của mô hình hệ thống. Dư fit0,0869GiB chứa ảnh hưởng cache/ZRAM; không phải lượng scratch runtime đã được đo riêng.",
+      "source": "Nguồn: empirical_memory_model.json; workbook_native_verification.json",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 8,
+      "takeaway": "Hiệu chuẩn 512 giải thích số đo hệ thống",
+      "headline": "Hiệu chuẩn 512 giải thích số đo hệ thống",
+      "visual_artifact": "Native model-versus-observed chart",
+      "annotations": "So dự toán đã fit với Peak system; context dài vẫn là ngoại suy",
+      "speaker_notes": "Chỉ Q4 khớp và Q8 còn khoảng0,075GiB dư dự toán. Đây là hiệu chuẩn trong mẫu. Đổi context trong Excel chỉ kiểm công thức, không thay thử nghiệm context dài trên board. Workbook đã được tính lại bằng Excel16.",
+      "source": "Nguồn: empirical_memory_model.json; workbook_native_verification.json",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 9,
+      "takeaway": "Đọc riêng RSS và RAM hệ thống",
+      "headline": "Đọc riêng RSS và RAM hệ thống",
+      "visual_artifact": "Native grouped memory chart",
+      "annotations": "Hai đại lượng không cộng chồng; guard 6,054 GiB áp dụng cho system used",
+      "speaker_notes": "Phân biệt hai màu RSS và system used. RSS chứa file-backed pages, trong khi system used dựa vào total−available. Không cộng hai cột. CPU peak thuộc generation; NPU còn có all-phase riêng trong JSON.",
+      "source": "Nguồn: results/m1_completion_20261209/comparison_four_configs.json",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 10,
+      "takeaway": "ZRAM: dung lượng logic và RAM vật lý",
+      "headline": "ZRAM: dung lượng logic và RAM vật lý",
+      "visual_artifact": "Native ZRAM snapshot chart",
+      "annotations": "Snapshot sau CPU; ZRAM lzo-rle hiện có được giữ nguyên",
+      "speaker_notes": "Giải thích logical data, compressed và total physical. Disksize khoảng3,872GiB là dung lượng logic của thiết bị, không cộng thành RAM vật lý. Snapshot sau CPU ghi total physical khoảng0,205GiB; chưa có trace liên tục đủ từng lượt.",
+      "source": "Nguồn: results/m1_completion_20261209/board_after_cpu8.txt",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 11,
+      "takeaway": "W8 và G256 đã chạy thành công trên NPU",
+      "headline": "W8 và G256 đã chạy thành công trên NPU",
+      "visual_artifact": "Artifact and execution table",
+      "annotations": "Native dtype, hash và thiết bị RKNPU được kiểm; driver giữ nguyên",
+      "speaker_notes": "Đọc hai hàng thành công trước, rồi G128 thất bại. G128 có artifact nhưng init lỗi IOVA nên có0lượt, không có tốc độ hợp lệ. W8/G256 đều có native dtype và RKNPU evidence; driver không đổi.",
+      "source": "Nguồn: manifests và runtime logs của W8,G128,G256; npu_summary.json",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 12,
+      "takeaway": "W8 thường có TTFT thấp nhất trong phép đo",
+      "headline": "W8 thường có TTFT thấp nhất trong phép đo",
+      "visual_artifact": "Native four-configuration TTFT chart",
+      "annotations": "Cùng input IDs và số token sinh; wrapper và cấu hình CPU/NPU khác nhau",
+      "speaker_notes": "Chỉ cột W8 thấp nhất và bốn số bên phải. Đây là so cấu hình triển khai: CPU bị cap1,2GHz, NPU helper dùng clock gốc; TTFT HTTP và callback khác phạm vi. Không gọi đây là speedup backend đã cô lập.",
+      "source": "Nguồn: results/m1_completion_20261209/comparison_four_configs.json",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 13,
+      "takeaway": "G256 chưa cải thiện tốc độ trong protocol này",
+      "headline": "G256 chưa cải thiện tốc độ trong protocol này",
+      "visual_artifact": "Native throughput chart",
+      "annotations": "Intertoken throughput từ 127 khoảng thời gian giữa 128 token",
+      "speaker_notes": "Chỉ W8 và G256. G256 chậm hơn và có RSS cao hơn trong protocol này. Chưa có điểm chất lượng nên giữ G256 làm đối chứng M3; chưa đánh giá mô hình tốt hơn toàn diện.",
+      "source": "Nguồn: results/m1_completion_20261209/comparison_four_configs.json",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 14,
+      "takeaway": "Giới hạn quyết định cách diễn giải",
+      "headline": "Giới hạn quyết định cách diễn giải",
+      "visual_artifact": "Evidence boundaries table",
+      "annotations": "M1/M2 kỹ thuật đã đạt, không thay cho nghiệm thu toàn đề tài",
+      "speaker_notes": "Nêu một prompt, thứ tự không random, khác profile xung và chu kỳ nhiệt. Đã replay raw evidence và kiểm Excel native; chưa gán thành viên khác đã reproduction. Context dài, quality và stress vẫn chưa chạy.",
+      "source": "Nguồn: milestone_acceptance.json; giới hạn của protocol và nguồn yêu cầu",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 15,
+      "takeaway": "M3/M4 có kế hoạch và đầu ra kiểm chứng",
+      "headline": "M3/M4 có kế hoạch và đầu ra kiểm chứng",
+      "visual_artifact": "Next-milestone experiment matrix",
+      "annotations": "Kế hoạch tiếp theo, chưa thực hiện và chưa có kết quả",
+      "speaker_notes": "Thứ tự đề xuất là context và quality trước, sau đó tối ưu nhiệt và hội thoại. Graph RKLLM hiện max2048 nên4096 cần artifact tương thích. Q8 CPU là tham chiếu quantized, không phải FP16 ground truth. Plan chưa có kết quả.",
+      "source": "Nguồn: đề cương M3/M4; report_plan.md; giới hạn graph RKLLM hiện tại",
+      "timing_seconds": 50
+    },
+    {
+      "slide": 16,
+      "takeaway": "Bàn giao bằng raw evidence và bước tiếp rõ",
+      "headline": "Bàn giao bằng raw evidence và bước tiếp rõ",
+      "visual_artifact": "Evidence handoff and provisional choice",
+      "annotations": "Dữ liệu kỹ thuật đã ở main; báo cáo trên nhánh riêng",
+      "speaker_notes": "Chốt lựa chọn hiệu năng tạm thời là W8 thường. Không chọn cấu hình sản phẩm chỉ từ tốc độ. Bàn giao raw logs, hash, workbook và plan; review nhóm có thể dựa trên hồ sơ kỹ thuật đã push.",
+      "source": "Nguồn: technical acceptance993877e; manifests,rawlogs và các bảng kèm theo",
+      "timing_seconds": 40
+    }
+  ]
+}
