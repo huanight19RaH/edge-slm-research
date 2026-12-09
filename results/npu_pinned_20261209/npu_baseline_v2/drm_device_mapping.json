@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-09T00:55:21.814151+00:00",
+  "nodes": {
+    "/dev/dri/card0": {
+      "driver": "rockchip-drm",
+      "device_path": "/sys/devices/platform/display-subsystem"
+    },
+    "/dev/dri/card1": {
+      "driver": "RKNPU",
+      "device_path": "/sys/devices/platform/fdab0000.npu"
+    },
+    "/dev/dri/renderD128": {
+      "driver": "rockchip-drm",
+      "device_path": "/sys/devices/platform/display-subsystem"
+    },
+    "/dev/dri/renderD129": {
+      "driver": "RKNPU",
+      "device_path": "/sys/devices/platform/fdab0000.npu"
+    }
+  }
+}

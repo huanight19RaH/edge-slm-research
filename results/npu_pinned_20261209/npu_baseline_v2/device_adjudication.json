@@ -1,0 +1,30 @@
+{
+  "status": "COMPLETED_AFTER_DRIVER_MAPPING_AUDIT",
+  "timestamp_utc": "2026-12-09T00:56:10.045996+00:00",
+  "original_status": "INCOMPLETE",
+  "drivers": {
+    "/dev/dri/card0": "rockchip-drm",
+    "/dev/dri/card1": "RKNPU",
+    "/dev/dri/renderD128": "rockchip-drm",
+    "/dev/dri/renderD129": "RKNPU"
+  },
+  "observed_devices": [
+    "/dev/dri/card1"
+  ],
+  "reason": "Observed card1 and expected renderD129 resolve to the same fdab0000.npu / RKNPU driver; all inference, exit and resource criteria pass",
+  "configuration_preserved": true,
+  "source_file_sha256": {
+    "configuration.json": "08072b2b05a937553b4ca776ca1b0d12e45f4631940e7320472cc19678d74458",
+    "runs.jsonl": "e92dcf8c3f0cd5c056ebda40d60ae80adeee3c9845cb12849bd8eab1191f2a34",
+    "runtime.txt": "03d152cc5bd0032d4568e074862864869995fc403f0cc1a105575a04e21ae67b",
+    "telemetry.jsonl": "da103f17dc3a2acd288232a6e82fb4a8564362f158118505ab29f1e887721bd4",
+    "drm_device_mapping.json": "ef8a9cbb2027b6e226f5107184ff3becaf48e2b1c084044213dcbed65d63191a",
+    "token_ids.txt": "971106c484edf8475bde593421668cec5dd52a5b0b74b07c502b3146d7a014f9",
+    "events-0.jsonl": "a6ed95523c05432ae26ed97dc1a529623651387ce52843125bc6387bcd85e749",
+    "events-1.jsonl": "921ea5cef59200ed26a5249dc185e55f36180c0da986c25bda3bc27356a4fdbb",
+    "events-2.jsonl": "f0b04d0475c65d575a9310e627962b27de57d98960d84acc52b5fe3d240008f0",
+    "events-3.jsonl": "0eadb2ed781b08ca372faf4562d485b76905de269c0d1c6bc5382dcf179a9d56",
+    "events-4.jsonl": "e0ae45463844d91418cf4307f9868d340aba5db035a82db454c5e24264773c12",
+    "events-5.jsonl": "bb21cea73117833ecb4902d3a0f2e97bcceec99779e850bfaa76e9d0b393f830"
+  }
+}

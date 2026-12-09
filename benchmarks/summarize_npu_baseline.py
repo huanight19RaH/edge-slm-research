@@ -1,8 +1,10 @@
 """Validate NPU callback evidence and summarize exactly five measured runs."""
 import argparse
 import json
+import hashlib
 from pathlib import Path
 from benchmarks.summarize_streaming_baseline import distribution
+from benchmarks.run_npu_token_benchmark import npu_driver_nodes
 
 
 def main():
@@ -11,8 +13,21 @@ def main():
     a=p.parse_args()
     source=Path(a.input)
     config=json.loads((source/'configuration.json').read_text())
-    if config['status']!='COMPLETED' or '/dev/dri/renderD129' not in config['observed_drm_devices']:
-        raise ValueError('Need completed run with observed NPU device')
+    adjudication=None
+    if config['status']!='COMPLETED':
+        adjudication=json.loads((source/'device_adjudication.json').read_text(encoding='utf-8'))
+        if adjudication['status']!='COMPLETED_AFTER_DRIVER_MAPPING_AUDIT':
+            raise ValueError('Incomplete run has not passed driver mapping audit')
+        for name,digest in adjudication['source_file_sha256'].items():
+            with (source/name).open('rb') as stream:
+                if hashlib.file_digest(stream,'sha256').hexdigest()!=digest:
+                    raise ValueError('Adjudicated raw evidence changed')
+        if not npu_driver_nodes(config['observed_drm_devices'],adjudication['drivers']):
+            raise ValueError('No observed descriptor maps to the RKNPU driver')
+    elif not npu_driver_nodes(config['observed_drm_devices'],config['observed_drm_drivers']):
+        raise ValueError('No observed RKNPU driver')
+    if config['exit_code']!=0 or config['failures'] or config['completed_measured_runs']!=5:
+        raise ValueError('Process did not complete five measured runs cleanly')
     records=[json.loads(line) for line in (source/'runs.jsonl').read_text().splitlines() if line.strip()]
     measured=[r for r in records if not r['is_warmup']]
     if len(measured)!=5 or not all(r['ok'] and r['callback_tokens']==128 and r['prefill_tokens']==256 for r in records):
@@ -38,6 +53,7 @@ def main():
              'runtime_version':'1.3.1','driver_version':'0.9.8','platform':'RK3588',
              'npu_cores':3,'runtime_enabled_cpu_cores':[4,5,6,7],
              'model_sha256':config['model_sha256'],'configuration':config,
+             'device_adjudication':adjudication,
              'limitations':['One fixed performance prompt; not a quality evaluation',
                             'TTFT excludes model load; measured from RKLLM call to token callback',
                             'CPU measurement includes loopback HTTP; backend and quantization both change',

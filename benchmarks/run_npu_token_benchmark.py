@@ -22,6 +22,11 @@ def scan_drm_devices(pid):
     return devices
 
 
+def npu_driver_nodes(devices,drivers):
+    """Identify actual RKNPU devices, including primary DRM card aliases."""
+    return [node for node in devices if drivers.get(node,'').casefold()=='rknpu']
+
+
 def sha(path):
     with Path(path).open('rb') as stream: return hashlib.file_digest(stream,'sha256').hexdigest()
 
@@ -77,10 +82,16 @@ def main():
         if (out/'runs.jsonl').exists():
             records=[json.loads(line) for line in (out/'runs.jsonl').read_text().splitlines() if line.strip()]
         measured=[r for r in records if not r['is_warmup']]
+        drivers={}
+        for node in devices:
+            try:
+                drivers[node]=(Path('/sys/class/drm')/Path(node).name/'device/driver').resolve(strict=True).name
+            except OSError: pass
         valid=(code==0 and len(measured)==5 and all(r['ok'] for r in records)
-               and '/dev/dri/renderD129' in devices and not failures)
+               and bool(npu_driver_nodes(devices,drivers)) and not failures)
         meta.update({'status':'COMPLETED' if valid else 'INCOMPLETE','exit_code':code,
                      'observed_drm_devices':sorted(devices),'failures':failures,
+                     'observed_drm_drivers':drivers,
                      'completed_measured_runs':len(measured),
                      'peak_rss_bytes_all':max((s['rss_bytes'] for s in samples),default=None),
                      'peak_system_used_bytes_all':max((s['system_used_bytes'] for s in samples),default=None)})
