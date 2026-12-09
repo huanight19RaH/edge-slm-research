@@ -1,0 +1,23 @@
+{
+  "status": "COMPLETED",
+  "timestamp_utc": "2026-12-09T14:19:40.356704+00:00",
+  "files": [
+    {
+      "dtype": "w8a8",
+      "destination": "/home/orangepi/slm_codex_runs/20261209/m3_hf_model_w8a8_opt0_rk3588.rkllm",
+      "expected_sha256": "18fb375c37e5973b1b61082071875fe255351e157112820b670b8b046dbfb16d",
+      "bytes": 3757301708,
+      "status": "VERIFIED",
+      "actual_sha256": "18fb375c37e5973b1b61082071875fe255351e157112820b670b8b046dbfb16d"
+    },
+    {
+      "dtype": "w8a8_g256",
+      "destination": "/home/orangepi/slm_codex_runs/20261209/m3_hf_model_w8a8_g256_opt0_rk3588.rkllm",
+      "expected_sha256": "d835f26adfb27ffe162fb0fdc66220a76a915faede51fd991c738a9ce55f02df",
+      "bytes": 3929814660,
+      "status": "VERIFIED",
+      "actual_sha256": "d835f26adfb27ffe162fb0fdc66220a76a915faede51fd991c738a9ce55f02df"
+    }
+  ],
+  "updated_utc": "2026-12-09T14:22:19.703446+00:00"
+}

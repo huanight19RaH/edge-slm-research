@@ -1,5 +1,15 @@
 # M3 execution checkpoint — 09/12/2026
 
+## Cập nhật 14:23 UTC / 21:23 giờ Việt Nam
+
+- FULL60 Q8 CPU đã RAW_COLLECTION_COMPLETED_UNSCORED, đủ60IDs, rawreplayaudit đạt. Commitquality `55e399c` lưu archiveSHA `3f0c022b3eb9412e6e23e4577b460f116e28c50ad66a411b001b04c273299e51`/audit/README ở `results/m3_quality_cpu_20261209/`. 47EOS/13lengthlimit, nativecounts=emittedIDs cả60, cache0/no truncation/đúngsampling. Peakwholelife system5245251584bytes=4.885GiB,temp62.846C. Actualsysfs/profile restoređạt, process962165/962264 đãhết. Không chạy lạiQ8/pilot. Chưa cóqualityscores;13lengthstops giữtrongchấm, khôngloạiđểlàmđẹpđiểm.
+- Rubric cần Q4quality so với Q8 nữa. Qualitybranch đãpush `ec41f91`, collector/audit hỗtrợ `--quantization Q4_K_M` pinnedhash, defaultQ8giữnguyên,34selectedtests đạt/Q8rawauditvẫnđạt. CHƯA deploy/run Q4. Khi làm, dùng boardcodedir mới/sourcehashmới,pilottrướcfull60; giữcodedirQ8 f53513f cũ. NPUW8/G256quality vàverifiedscoring cònthiếu.
+- Cả2graph4608 đãTRANSFERvàhashverifytrênboard: `/home/orangepi/slm_codex_runs/20261209/m3_hf_model_w8a8_opt0_rk3588.rkllm` và `m3_hf_model_w8a8_g256_opt0_rk3588.rkllm`, hashes giữnhưconversion. StageCOMPLETED; hostsession71827 đãexit/collected. Receipt `results/m3_preparation_20261209/board_staged_graphs.json`.
+- Đã ARMcompile/linknativebinaryM3 tại `.../m3_npu_code/m3_token_event_benchmark`, SHA `179466b0215dd1892948766dd9df4819d0eb6a543a211ec2aa4a9e2a28c93edf`, giữM1binary. Compiler g++15.2.0,-O2/-std=c++17,-lrkllmrt/-pthread. Header/source/hashreceipt `native_arm_compile.json`; runtimehashf25e…khớp,actualcard1/renderD129driverRKNPU. Compile thànhcông chưa chứngminhinference.
+- Đã launch NPU W8 firstcase/pilotperformance P512/C640/O128,1warm+5measured, parentPID1074989, boardcodedir `.../m3_npu_code/benchmarks`, out `/home/orangepi/slm_codex_runs/20261209/m3_npu_context_w8_p512_v1`, launcherfile `.../m3_npu_context_w8_p512_v1.launcher.txt`, launchreceipt `npu_p512_launch.json`. Đanghash/load/run; đọcconfiguration/process/rawthực,khônglaunchtrùng. Chưa nhậncaseCOMPLETED. Nếucaseđạt, giữnócho sweepvàtiếp7casescònthiếu (W8 P1024/2048/4096;G256 P512/1024/2048/4096), cùnggraph4608/guard/runtime/binary, freshoutmỗi case,khôngchạyđồngthời. Nếupartial/initfail giữraw/kiểmprocesscleanup,rồicóattemptmớicólýdo;khôngđổidriver/khôngcoicompilelàinference.
+
+Không compile/transfer/chạyquality trênboard trongNPUbenchmark. Native cool gate55C trước từnglượt; wrapperguard80C/6.5GBSI,telemetry50ms/ZRAM0.5s/timeout3600s. Wrapper hiện chưa cóSIGTERMfinally chochild nếu bịdừngngoàibấtthường: tránhdừngwrapperđơnlẻ,kiểmownnativeprocess trước mọi jobtiếp;nếucầncoordinatorphải xửlýcleanupcótests trước.
+
 ## Cập nhật sau pilot: 12:23 UTC / 19:23 giờ Việt Nam
 
 QualityCPU pilot4IDs đã PILOT_COMPLETED và raw replay audit đạt: EOS cả4, nativecount=emittedIDs, đúnginput/limit/sampling, cache0/no truncation; peakwholelifecycle system4669067264bytes/temp61C. Frequencyprofile và actualsysfs saujob xác nhận restore original. Rawarchive SHA5107891ab69b99aeacfef3b2a0715c0ec364fc1dd4cb3528de49c536472aa1fe +audit/sourcehashes trên qualitybranch commit `385f920` đãpush. Chưa chấm correctness/faithfulness.

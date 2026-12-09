@@ -1,0 +1,28 @@
+{
+  "pid": 1074989,
+  "command": [
+    "python3",
+    "-m",
+    "benchmarks.run_npu_token_benchmark",
+    "--binary",
+    "/home/orangepi/slm_codex_runs/20261209/m3_npu_code/m3_token_event_benchmark",
+    "--model",
+    "/home/orangepi/slm_codex_runs/20261209/m3_hf_model_w8a8_opt0_rk3588.rkllm",
+    "--sha256",
+    "18fb375c37e5973b1b61082071875fe255351e157112820b670b8b046dbfb16d",
+    "--prompt",
+    "/home/orangepi/slm_codex_runs/20261209/m3_inputs/input_512.json",
+    "--out",
+    "/home/orangepi/slm_codex_runs/20261209/m3_npu_context_w8_p512_v1",
+    "--runtime-lib",
+    "/home/orangepi/TeamB_SLM/runtime/rkllm/lib",
+    "--expected-runtime-sha",
+    "f25e9b099db08aaacd0a3ac62b4697d3951d6ae61ae41ea09f6702cfa89eb32c",
+    "--input-tokens",
+    "512",
+    "--context-tokens",
+    "640",
+    "--output-tokens",
+    "128"
+  ]
+}

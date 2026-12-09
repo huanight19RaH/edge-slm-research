@@ -1,0 +1,43 @@
+{
+  "files": [
+    {
+      "path": "/home/orangepi/slm_codex_runs/20261209/m3_npu_code/src/benchmark_shape.h",
+      "bytes": 904,
+      "sha256": "33fc134fc9f886561784a48483ee1a2de05b7f8b6f0e456bea9d0a7e9cba2b9c"
+    },
+    {
+      "path": "/home/orangepi/slm_codex_runs/20261209/m3_npu_code/src/m3_token_event_benchmark.cpp",
+      "bytes": 5216,
+      "sha256": "a0197bd1b42034e1bb82d5e3c0a1e3d97be310cb16c8a327c15f0b7437903b2b"
+    },
+    {
+      "path": "/home/orangepi/slm_codex_runs/20261209/m3_npu_code/include/rkllm.h",
+      "bytes": 23956,
+      "sha256": "6ef2562be66dbb5568868b96df5f6d5ef5960708768187f8a995e28664cc2662"
+    },
+    {
+      "path": "/home/orangepi/slm_codex_runs/20261209/m3_npu_code/benchmarks/streaming_cpu_baseline.py",
+      "bytes": 14078,
+      "sha256": "71aeab65a54e12dc8abaf86de19283d8b37d47618a946011dfdd604ad9199fba"
+    },
+    {
+      "path": "/home/orangepi/slm_codex_runs/20261209/m3_npu_code/benchmarks/run_npu_token_benchmark.py",
+      "bytes": 7162,
+      "sha256": "c025fc07afed98a145119ab17b5c926bd0cccbde3a4d069ab5e959ef56faf288"
+    },
+    {
+      "path": "/home/orangepi/slm_codex_runs/20261209/m3_npu_code/m3_token_event_benchmark",
+      "bytes": 76520,
+      "sha256": "179466b0215dd1892948766dd9df4819d0eb6a543a211ec2aa4a9e2a28c93edf"
+    }
+  ],
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "status": "ARM_COMPILED_NOT_INFERENCE_VALIDATED",
+  "timestamp_utc": "2026-12-09T14:20:59.960193+00:00",
+  "runtime_sha256": "f25e9b099db08aaacd0a3ac62b4697d3951d6ae61ae41ea09f6702cfa89eb32c",
+  "compile_flags": "-O2 -std=c++17 -lrkllmrt -pthread",
+  "observed_driver_nodes": {
+    "card1": "RKNPU",
+    "renderD129": "RKNPU"
+  }
+}
