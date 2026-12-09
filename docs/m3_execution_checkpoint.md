@@ -1,5 +1,13 @@
 # M3 execution checkpoint — 09/12/2026
 
+## Cập nhật 11:20 UTC / 18:20 giờ Việt Nam
+
+- G256 context4608 đã COMPLETED exit0. Artifact3929814660bytes, SHA256 `d835f26adfb27ffe162fb0fdc66220a76a915faede51fd991c738a9ce55f02df`, đã đọc hash file thực và đối chiếu manifest/size. Raw receipt/log/manifest và artifact verification ở `results/m3_npu_graphs_20261209/w8a8_g256_ctx4608/`. Không chạy lại conversion. Host peakRSS15736717312bytes, minavailable33562624bytes, maxswap3724201984bytes: dùng gần hết RAM/swap mặc định nhưng job hoàn tất, không có thay đổi cấu hình swap. Chưa có NPU inference cho cả hai graph4608.
+- CPU input4096 đang Q8, đã có5records (1warmup+4measured); chưa có sixthrecord/whole-sweep completion. Temp64.692C, min/maxpolicy0=1200000, policy4/6max1200000 tại lần đọc; đây là cap đang áp dụng, chưa nên restore khi job còn active. Chờ receiptCOMPLETED/process hết, kiểm restoration rồi thu toàn bộ raw và audit.
+- Quality branch đã push `f53513f`: residentCPUcollector `benchmarks/collect_cpu_quality.py`, full-lifecycle guard50ms/ZRAM0.5s, sharedlock, ownserver, pinnedQ8/server/inputs, peritemtokenizercheck, rawanswers/events, naturalEOS, freshattempt, frequencyfinally+independentreadback. Selected33tests đạt, CLIhelp đạt. CHƯA deploy/run thực. Cần pilot4IDs (eval_001,016,031,046) sau khi board rảnh, dùng warmup256 riêng, kiểm finalstop/countschema trước full60. Không công bố score hay M3PASS từ hosttests. Xem plan trên qualitybranch.
+
+Trạng thái ở đoạn cập nhật mới nhất có ưu tiên; các mục RUNNING cũ bên dưới là lịch sử launch.
+
 ## Cập nhật 10:21 UTC / 17:21 giờ Việt Nam
 
 - CPU sweep vẫn RUNNING: input512,1024,2048 đều COMPLETED (Q4/Q8,1+5 mỗi cấu hình); input4096 đang chạy Q4. Parent901555,child920419. Chưa tổng hợp/nhận toàn sweep hoàn thành. Board MemAvailable4679MiB tại lần kiểm tra; không thêm tải trên board.
