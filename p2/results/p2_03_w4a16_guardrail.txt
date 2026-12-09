@@ -1,0 +1,5 @@
+$ /home/truong-cong-phuc/SLM_OrangePi5/.venv_rkllm/bin/python /home/truong-cong-phuc/SLM_OrangePi5/edge-slm-research/setup/quantization/convert_rkllm.py --platform rk3588 --dtype w4a16
+exit_code=3
+--- stdout ---
+--- stderr ---
+[BLOCKER] quantized_dtype='w4a16' is NOT supported on target_platform='rk3588' in RKLLM SDK v1.3.1! Supported dtypes for rk3588: ['w8a8', 'w8a8_g128', 'w8a8_g256', 'w8a8_g512']

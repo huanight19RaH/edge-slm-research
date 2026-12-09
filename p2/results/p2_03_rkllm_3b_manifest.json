@@ -1,0 +1,169 @@
+{
+  "manifest_version": "1.0.0",
+  "task_id": "P2-03",
+  "owner": "Phúc",
+  "collaborator": "Nhật",
+  "generated_at_utc": "2026-12-09T11:10:35.919115+00:00",
+  "host_os": "Linux (x86_64)",
+  "source_model": {
+    "repo_id": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "license": "qwen-research",
+    "verified_file_count": 10
+  },
+  "toolchain": {
+    "rkllm_toolkit_version": "1.3.1",
+    "supported_dtypes_rk3588": [
+      "w8a8",
+      "w8a8_g128",
+      "w8a8_g256",
+      "w8a8_g512"
+    ],
+    "unsupported_requested_dtype": "w4a16"
+  },
+  "calibration_datasets": {
+    "p2_full": {
+      "file": "p2/datasets/calibration_p2_v1.json",
+      "sample_count": 64,
+      "sha256": "0739fbdbb57f9b61f383abc8f5bb919a7b919aad0ce280a2d6245f4c2b5db9df"
+    },
+    "m2_pilot": {
+      "file": "datasets/calibration_pilot_v1.json",
+      "sample_count": 24,
+      "sha256": "6b65ae1419185a04e0194a9c98a23eb067de3f30d78ebc6b2dd4be8789ddf759"
+    }
+  },
+  "w4a16_blocker": {
+    "task_id": "P2-03",
+    "owner": "Phúc",
+    "checked_at_utc": "2026-12-09T11:10:35.913991+00:00",
+    "requested_dtype": "w4a16",
+    "target_platform": "rk3588",
+    "rkllm_toolkit_version": "1.3.1",
+    "guardrail_exit_code": 3,
+    "guardrail_blocked": true,
+    "stderr": "[BLOCKER] quantized_dtype='w4a16' is NOT supported on target_platform='rk3588' in RKLLM SDK v1.3.1! Supported dtypes for rk3588: ['w8a8', 'w8a8_g128', 'w8a8_g256', 'w8a8_g512']",
+    "sdk_evidence": "Rockchip_RKLLM_SDK_EN_1.3.1.pdf (p. 19): rk3588 supports only w8a8, w8a8_g128, w8a8_g256, w8a8_g512; w4a16 is restricted to rk3576/rv1126b.",
+    "approved_resolution": {
+      "decision_doc": "docs/m2_scope_decision_20261209.md",
+      "replacement_dtypes_tested": [
+        "w8a8",
+        "w8a8_g128",
+        "w8a8_g256"
+      ],
+      "accepted_working_dtypes": [
+        "w8a8",
+        "w8a8_g256"
+      ],
+      "failed_on_board_dtype": "w8a8_g128 (rkllm_init exit 3: IOVA allocation / dma map failure)"
+    }
+  },
+  "rkllm_3b_artifacts": {
+    "w8a8": {
+      "artifact_filename": "hf_model_w8a8_opt0_rk3588.rkllm",
+      "logical_name": "Qwen2.5-3B-Instruct_w8a8_opt0_rk3588.rkllm",
+      "bytes": 3749534180,
+      "gib": 3.492,
+      "gb_si": 3.7495,
+      "sha256": "38fda31f5fa384dfc7abd4ba22b0711473b282693a8ab652e10c7bb4a03cb057",
+      "rkllm_version": "1.3.1",
+      "target_platform": "rk3588",
+      "quantized_dtype": "w8a8",
+      "quantized_algorithm": "normal",
+      "optimization_level": 0,
+      "num_npu_core": 3,
+      "max_context": 2048,
+      "hybrid_rate": 0.0,
+      "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "calibration_sha256": "6b65ae1419185a04e0194a9c98a23eb067de3f30d78ebc6b2dd4be8789ddf759",
+      "conversion_status": "COMPLETED",
+      "conversion_duration_s": 1361.7,
+      "host_peak_rss_gib": 14.514,
+      "host_peak_swap_gib": 2.82,
+      "board_deployment_status": "ACCEPTED_WORKING_ON_BOARD",
+      "evidence_manifest": "results/npu_pinned_20261209/converted/hf_model_w8a8_opt0_rk3588_manifest.json",
+      "evidence_receipt": "results/npu_pinned_20261209/converted/run_receipt.json",
+      "board_summary": {
+        "summary_path": "results/npu_pinned_20261209/npu_summary.json",
+        "status": "COMPLETED",
+        "measured_runs": 5,
+        "ttft_median_s": 1.698683,
+        "intertoken_median_tps": 6.9691,
+        "peak_rss_gib": 3.1026,
+        "peak_system_used_gib": 4.3888,
+        "peak_thermal_c": 66.538,
+        "runtime_version": "1.3.1",
+        "driver_version": "0.9.8"
+      }
+    },
+    "w8a8_g256": {
+      "artifact_filename": "hf_model_w8a8_g256_opt0_rk3588.rkllm",
+      "logical_name": "Qwen2.5-3B-Instruct_w8a8_g256_opt0_rk3588.rkllm",
+      "bytes": 3922047132,
+      "gib": 3.6527,
+      "gb_si": 3.922,
+      "sha256": "a50ef33529e21aa96a2ab1d0d575d4fe70a1753467024170c19a5e00074caf7e",
+      "rkllm_version": "1.3.1",
+      "target_platform": "rk3588",
+      "quantized_dtype": "w8a8_g256",
+      "quantized_algorithm": "normal",
+      "optimization_level": 0,
+      "num_npu_core": 3,
+      "max_context": 2048,
+      "hybrid_rate": 0.0,
+      "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "calibration_sha256": "6b65ae1419185a04e0194a9c98a23eb067de3f30d78ebc6b2dd4be8789ddf759",
+      "conversion_status": "COMPLETED",
+      "conversion_duration_s": 1299.7,
+      "host_peak_rss_gib": 14.676,
+      "host_peak_swap_gib": 3.351,
+      "board_deployment_status": "ACCEPTED_WORKING_ON_BOARD",
+      "evidence_manifest": "results/experiment_w8a8_g256_20261209/converted/hf_model_w8a8_g256_opt0_rk3588_manifest.json",
+      "evidence_receipt": "results/experiment_w8a8_g256_20261209/converted/run_receipt.json",
+      "board_summary": {
+        "summary_path": "results/experiment_w8a8_g256_20261209/npu_summary.json",
+        "status": "COMPLETED",
+        "measured_runs": 5,
+        "ttft_median_s": 3.243714,
+        "intertoken_median_tps": 4.4826,
+        "peak_rss_gib": 3.3351,
+        "peak_system_used_gib": 4.6056,
+        "peak_thermal_c": 64.692,
+        "runtime_version": "1.3.1",
+        "driver_version": "0.9.8"
+      }
+    },
+    "w8a8_g128": {
+      "artifact_filename": "hf_model_w8a8_g128_opt0_rk3588.rkllm",
+      "logical_name": "Qwen2.5-3B-Instruct_w8a8_g128_opt0_rk3588.rkllm",
+      "bytes": 4097558620,
+      "gib": 3.8161,
+      "gb_si": 4.0976,
+      "sha256": "dfb936b04bfd15c8ddcdb8beb7b18da4d324f6dafaac4cebb4b1cf75753d5320",
+      "rkllm_version": "1.3.1",
+      "target_platform": "rk3588",
+      "quantized_dtype": "w8a8_g128",
+      "quantized_algorithm": "normal",
+      "optimization_level": 0,
+      "num_npu_core": 3,
+      "max_context": 2048,
+      "hybrid_rate": 0.0,
+      "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "calibration_sha256": "6b65ae1419185a04e0194a9c98a23eb067de3f30d78ebc6b2dd4be8789ddf759",
+      "conversion_status": "COMPLETED",
+      "conversion_duration_s": 1300.8,
+      "host_peak_rss_gib": 14.679,
+      "host_peak_swap_gib": 3.999,
+      "board_deployment_status": "HOST_CONVERTED_BOARD_INIT_FAILED_IOVA",
+      "evidence_manifest": "results/experiment_w8a8_g128_20261209/converted/hf_model_w8a8_g128_opt0_rk3588_manifest.json",
+      "evidence_receipt": "results/experiment_w8a8_g128_20261209/converted/run_receipt.json",
+      "board_summary": {
+        "status": "BOARD_INIT_FAILED",
+        "measured_runs": 0,
+        "failure_evidence": "results/experiment_w8a8_g128_20261209/board_init_failed/kernel_allocation.txt",
+        "note": "rkllm_init failed with exit code 3 (IOVA allocation / DMA map failure on RK3588S)."
+      }
+    }
+  },
+  "local_p2_calibration_smoke_0_5b": {}
+}

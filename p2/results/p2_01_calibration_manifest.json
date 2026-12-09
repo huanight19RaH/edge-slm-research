@@ -1,0 +1,800 @@
+{
+  "manifest_version": "1.0.0",
+  "task_id": "P2-01",
+  "owner": "Phúc",
+  "collaborator": "Hưng",
+  "generated_at_utc": "2026-12-09T11:02:40.582230+00:00",
+  "version": "p2-v1",
+  "status": "READY_FOR_RKLLM_CALIBRATION",
+  "seed": 42,
+  "dataset_file": "p2/datasets/calibration_p2_v1.json",
+  "dataset_bytes": 48497,
+  "dataset_sha256": "0739fbdbb57f9b61f383abc8f5bb919a7b919aad0ce280a2d6245f4c2b5db9df",
+  "format": "RKLLM SDK v1.3.1 JSON list [{'input': ..., 'target': ...}] (pp. 19-20)",
+  "sample_count": 64,
+  "distribution": {
+    "by_language": {
+      "vi": 32,
+      "en": 32
+    },
+    "by_task_type": {
+      "reasoning_analysis": 16,
+      "technical_qa": 16,
+      "summarization": 16,
+      "structured_instruction": 16
+    },
+    "by_domain": {
+      "embedded_systems": 4,
+      "linux_memory": 8,
+      "storage_backup": 4,
+      "energy_efficiency": 3,
+      "smart_agriculture": 4,
+      "urban_transport": 3,
+      "network_protocols": 3,
+      "thermodynamics": 4,
+      "metrology": 4,
+      "edge_deployment": 7,
+      "project_planning": 4,
+      "manufacturing_qa": 4,
+      "software_engineering": 3,
+      "data_privacy": 3,
+      "water_telemetry": 3,
+      "environmental_monitoring": 3
+    },
+    "domain_count": 16
+  },
+  "token_statistics": {
+    "input_tokens": {
+      "min": 45,
+      "p25": 72,
+      "median": 86.0,
+      "mean": 102.97,
+      "p75": 126,
+      "max": 319,
+      "total": 6590
+    },
+    "target_tokens": {
+      "min": 27,
+      "p25": 46,
+      "median": 62.0,
+      "mean": 65,
+      "p75": 81,
+      "max": 123,
+      "total": 4160
+    }
+  },
+  "tokenizer_config": {
+    "model_repo_id": "Qwen/Qwen2.5-3B-Instruct",
+    "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "vocab_size": 151643,
+    "eos_token": "<|im_end|>",
+    "eos_token_id": 151645,
+    "pad_token": "<|endoftext|>",
+    "pad_token_id": 151643,
+    "add_generation_prompt": true,
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "verification": {
+      "verified_locally": true,
+      "local_dir": "/home/truong-cong-phuc/SLM_OrangePi5/results/p0_04_hf_check",
+      "files": {
+        "config.json": {
+          "bytes": 661,
+          "sha256": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+          "verified": true
+        },
+        "generation_config.json": {
+          "bytes": 242,
+          "sha256": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+          "verified": true
+        },
+        "tokenizer.json": {
+          "bytes": 7031645,
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "verified": true
+        },
+        "tokenizer_config.json": {
+          "bytes": 7305,
+          "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+          "verified": true
+        },
+        "vocab.json": {
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "verified": true
+        },
+        "merges.txt": {
+          "bytes": 1671839,
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "verified": true
+        }
+      }
+    }
+  },
+  "calibration_parameters": {
+    "rkllm_toolkit_version": "1.3.1",
+    "target_platform": "rk3588",
+    "quantized_algorithm": "normal",
+    "recommended_dtypes": [
+      "w8a8",
+      "w8a8_g256"
+    ],
+    "max_context": 2048,
+    "hybrid_rate": 0.0
+  },
+  "evaluation_disjointness_audit": {
+    "status": "PASSED_ZERO_NGRAM_OVERLAP",
+    "ngram_sizes_checked": [
+      6,
+      10
+    ],
+    "fields_checked": [
+      "prompt",
+      "target",
+      "reference_answer"
+    ],
+    "evaluation_files": [
+      {
+        "path": "datasets/evaluation_dataset.jsonl",
+        "item_count": 60,
+        "sha256": "ff0328f5fa38f37a3dc806e53dc7dacdfabf1cecdd87306fd5bb08685525be2c"
+      },
+      {
+        "path": "datasets/evaluation_dataset_en.jsonl",
+        "item_count": 60,
+        "sha256": "e1601c5ca55164f78fd4a950349bb89a8dfd82824ff853567c36000bfd5041c0"
+      }
+    ],
+    "overlap_count": 0,
+    "note": "Zero contiguous 6-word or 10-word overlap and zero exact-match overlap across all 120 evaluation items (60 bilingual + 60 English-only); all 64 samples are original project-authored CC0-1.0 material."
+  },
+  "pilot_v1_reference": {
+    "path": "datasets/calibration_pilot_v1.json",
+    "sample_count": 24,
+    "sha256": "6b65ae1419185a04e0194a9c98a23eb067de3f30d78ebc6b2dd4be8789ddf759",
+    "status": "PILOT_READY_NOT_QUALITY_VALIDATED",
+    "expansion_notes": "Expanded from 24-sample short pilot (generic 1-sentence targets) to 64 diverse samples across 4 task archetypes and 16 domains with task-specific target responses and broader token lengths."
+  },
+  "records": [
+    {
+      "id": "cal-p2-001",
+      "language": "vi",
+      "task_type": "reasoning_analysis",
+      "domain": "embedded_systems",
+      "input_tokens": 110,
+      "target_tokens": 119,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-002",
+      "language": "en",
+      "task_type": "reasoning_analysis",
+      "domain": "embedded_systems",
+      "input_tokens": 74,
+      "target_tokens": 98,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-003",
+      "language": "vi",
+      "task_type": "reasoning_analysis",
+      "domain": "linux_memory",
+      "input_tokens": 86,
+      "target_tokens": 61,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-004",
+      "language": "en",
+      "task_type": "reasoning_analysis",
+      "domain": "linux_memory",
+      "input_tokens": 101,
+      "target_tokens": 87,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-005",
+      "language": "vi",
+      "task_type": "reasoning_analysis",
+      "domain": "storage_backup",
+      "input_tokens": 98,
+      "target_tokens": 91,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-006",
+      "language": "en",
+      "task_type": "reasoning_analysis",
+      "domain": "storage_backup",
+      "input_tokens": 85,
+      "target_tokens": 95,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-007",
+      "language": "vi",
+      "task_type": "reasoning_analysis",
+      "domain": "energy_efficiency",
+      "input_tokens": 110,
+      "target_tokens": 111,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-008",
+      "language": "en",
+      "task_type": "reasoning_analysis",
+      "domain": "energy_efficiency",
+      "input_tokens": 81,
+      "target_tokens": 61,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-009",
+      "language": "vi",
+      "task_type": "reasoning_analysis",
+      "domain": "smart_agriculture",
+      "input_tokens": 107,
+      "target_tokens": 95,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-010",
+      "language": "en",
+      "task_type": "reasoning_analysis",
+      "domain": "urban_transport",
+      "input_tokens": 82,
+      "target_tokens": 59,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-011",
+      "language": "vi",
+      "task_type": "reasoning_analysis",
+      "domain": "network_protocols",
+      "input_tokens": 103,
+      "target_tokens": 70,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-012",
+      "language": "en",
+      "task_type": "reasoning_analysis",
+      "domain": "thermodynamics",
+      "input_tokens": 90,
+      "target_tokens": 50,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-013",
+      "language": "vi",
+      "task_type": "reasoning_analysis",
+      "domain": "metrology",
+      "input_tokens": 112,
+      "target_tokens": 78,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-014",
+      "language": "en",
+      "task_type": "reasoning_analysis",
+      "domain": "edge_deployment",
+      "input_tokens": 88,
+      "target_tokens": 61,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-015",
+      "language": "vi",
+      "task_type": "reasoning_analysis",
+      "domain": "project_planning",
+      "input_tokens": 108,
+      "target_tokens": 102,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-016",
+      "language": "en",
+      "task_type": "reasoning_analysis",
+      "domain": "manufacturing_qa",
+      "input_tokens": 83,
+      "target_tokens": 62,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-017",
+      "language": "vi",
+      "task_type": "technical_qa",
+      "domain": "linux_memory",
+      "input_tokens": 72,
+      "target_tokens": 75,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-018",
+      "language": "en",
+      "task_type": "technical_qa",
+      "domain": "linux_memory",
+      "input_tokens": 57,
+      "target_tokens": 51,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-019",
+      "language": "vi",
+      "task_type": "technical_qa",
+      "domain": "edge_deployment",
+      "input_tokens": 73,
+      "target_tokens": 83,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-020",
+      "language": "en",
+      "task_type": "technical_qa",
+      "domain": "edge_deployment",
+      "input_tokens": 56,
+      "target_tokens": 54,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-021",
+      "language": "vi",
+      "task_type": "technical_qa",
+      "domain": "storage_backup",
+      "input_tokens": 71,
+      "target_tokens": 63,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-022",
+      "language": "en",
+      "task_type": "technical_qa",
+      "domain": "software_engineering",
+      "input_tokens": 55,
+      "target_tokens": 41,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-023",
+      "language": "vi",
+      "task_type": "technical_qa",
+      "domain": "embedded_systems",
+      "input_tokens": 82,
+      "target_tokens": 83,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-024",
+      "language": "en",
+      "task_type": "technical_qa",
+      "domain": "network_protocols",
+      "input_tokens": 67,
+      "target_tokens": 44,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-025",
+      "language": "vi",
+      "task_type": "technical_qa",
+      "domain": "data_privacy",
+      "input_tokens": 58,
+      "target_tokens": 64,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-026",
+      "language": "en",
+      "task_type": "technical_qa",
+      "domain": "metrology",
+      "input_tokens": 45,
+      "target_tokens": 40,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-027",
+      "language": "vi",
+      "task_type": "technical_qa",
+      "domain": "water_telemetry",
+      "input_tokens": 66,
+      "target_tokens": 68,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-028",
+      "language": "en",
+      "task_type": "technical_qa",
+      "domain": "smart_agriculture",
+      "input_tokens": 51,
+      "target_tokens": 37,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-029",
+      "language": "vi",
+      "task_type": "technical_qa",
+      "domain": "thermodynamics",
+      "input_tokens": 63,
+      "target_tokens": 62,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-030",
+      "language": "en",
+      "task_type": "technical_qa",
+      "domain": "environmental_monitoring",
+      "input_tokens": 57,
+      "target_tokens": 43,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-031",
+      "language": "vi",
+      "task_type": "technical_qa",
+      "domain": "manufacturing_qa",
+      "input_tokens": 65,
+      "target_tokens": 53,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-032",
+      "language": "en",
+      "task_type": "technical_qa",
+      "domain": "project_planning",
+      "input_tokens": 51,
+      "target_tokens": 37,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-033",
+      "language": "vi",
+      "task_type": "summarization",
+      "domain": "linux_memory",
+      "input_tokens": 185,
+      "target_tokens": 66,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-034",
+      "language": "en",
+      "task_type": "summarization",
+      "domain": "linux_memory",
+      "input_tokens": 135,
+      "target_tokens": 46,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-035",
+      "language": "vi",
+      "task_type": "summarization",
+      "domain": "edge_deployment",
+      "input_tokens": 224,
+      "target_tokens": 92,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-036",
+      "language": "en",
+      "task_type": "summarization",
+      "domain": "edge_deployment",
+      "input_tokens": 160,
+      "target_tokens": 58,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-037",
+      "language": "vi",
+      "task_type": "summarization",
+      "domain": "smart_agriculture",
+      "input_tokens": 199,
+      "target_tokens": 64,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-038",
+      "language": "en",
+      "task_type": "summarization",
+      "domain": "water_telemetry",
+      "input_tokens": 135,
+      "target_tokens": 41,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-039",
+      "language": "vi",
+      "task_type": "summarization",
+      "domain": "urban_transport",
+      "input_tokens": 174,
+      "target_tokens": 81,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-040",
+      "language": "en",
+      "task_type": "summarization",
+      "domain": "energy_efficiency",
+      "input_tokens": 132,
+      "target_tokens": 42,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-041",
+      "language": "vi",
+      "task_type": "summarization",
+      "domain": "data_privacy",
+      "input_tokens": 180,
+      "target_tokens": 65,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-042",
+      "language": "en",
+      "task_type": "summarization",
+      "domain": "software_engineering",
+      "input_tokens": 126,
+      "target_tokens": 33,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-043",
+      "language": "vi",
+      "task_type": "summarization",
+      "domain": "environmental_monitoring",
+      "input_tokens": 169,
+      "target_tokens": 62,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-044",
+      "language": "en",
+      "task_type": "summarization",
+      "domain": "manufacturing_qa",
+      "input_tokens": 126,
+      "target_tokens": 44,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-045",
+      "language": "vi",
+      "task_type": "summarization",
+      "domain": "thermodynamics",
+      "input_tokens": 319,
+      "target_tokens": 123,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-046",
+      "language": "en",
+      "task_type": "summarization",
+      "domain": "project_planning",
+      "input_tokens": 186,
+      "target_tokens": 78,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-047",
+      "language": "vi",
+      "task_type": "summarization",
+      "domain": "metrology",
+      "input_tokens": 181,
+      "target_tokens": 57,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-048",
+      "language": "en",
+      "task_type": "summarization",
+      "domain": "network_protocols",
+      "input_tokens": 130,
+      "target_tokens": 44,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-049",
+      "language": "vi",
+      "task_type": "structured_instruction",
+      "domain": "edge_deployment",
+      "input_tokens": 67,
+      "target_tokens": 68,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-050",
+      "language": "en",
+      "task_type": "structured_instruction",
+      "domain": "edge_deployment",
+      "input_tokens": 73,
+      "target_tokens": 99,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-051",
+      "language": "vi",
+      "task_type": "structured_instruction",
+      "domain": "linux_memory",
+      "input_tokens": 80,
+      "target_tokens": 77,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-052",
+      "language": "en",
+      "task_type": "structured_instruction",
+      "domain": "linux_memory",
+      "input_tokens": 65,
+      "target_tokens": 98,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-053",
+      "language": "vi",
+      "task_type": "structured_instruction",
+      "domain": "storage_backup",
+      "input_tokens": 94,
+      "target_tokens": 39,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-054",
+      "language": "en",
+      "task_type": "structured_instruction",
+      "domain": "software_engineering",
+      "input_tokens": 75,
+      "target_tokens": 42,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-055",
+      "language": "vi",
+      "task_type": "structured_instruction",
+      "domain": "project_planning",
+      "input_tokens": 75,
+      "target_tokens": 74,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-056",
+      "language": "en",
+      "task_type": "structured_instruction",
+      "domain": "data_privacy",
+      "input_tokens": 58,
+      "target_tokens": 58,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-057",
+      "language": "vi",
+      "task_type": "structured_instruction",
+      "domain": "embedded_systems",
+      "input_tokens": 86,
+      "target_tokens": 35,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-058",
+      "language": "en",
+      "task_type": "structured_instruction",
+      "domain": "metrology",
+      "input_tokens": 103,
+      "target_tokens": 40,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-059",
+      "language": "vi",
+      "task_type": "structured_instruction",
+      "domain": "smart_agriculture",
+      "input_tokens": 104,
+      "target_tokens": 81,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-060",
+      "language": "en",
+      "task_type": "structured_instruction",
+      "domain": "water_telemetry",
+      "input_tokens": 82,
+      "target_tokens": 27,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-061",
+      "language": "vi",
+      "task_type": "structured_instruction",
+      "domain": "urban_transport",
+      "input_tokens": 115,
+      "target_tokens": 46,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-062",
+      "language": "en",
+      "task_type": "structured_instruction",
+      "domain": "environmental_monitoring",
+      "input_tokens": 90,
+      "target_tokens": 47,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-063",
+      "language": "vi",
+      "task_type": "structured_instruction",
+      "domain": "manufacturing_qa",
+      "input_tokens": 82,
+      "target_tokens": 89,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cal-p2-064",
+      "language": "en",
+      "task_type": "structured_instruction",
+      "domain": "thermodynamics",
+      "input_tokens": 73,
+      "target_tokens": 46,
+      "source": "original project-authored text (P2-01), 2026-12-09",
+      "license": "CC0-1.0"
+    }
+  ]
+}
