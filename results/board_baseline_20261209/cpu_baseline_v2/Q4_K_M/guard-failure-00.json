@@ -1,0 +1,10 @@
+{
+  "reason": "memory_or_80C_guard",
+  "last_sample": {
+    "t": 257952.768604615,
+    "rss_bytes": 3955904512,
+    "system_used_bytes": 3761246208,
+    "memavailable_bytes": 4553494528,
+    "thermal_c": 80.384
+  }
+}
