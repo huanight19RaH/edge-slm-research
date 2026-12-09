@@ -1,5 +1,11 @@
 # M3 execution checkpoint — 09/12/2026
 
+## Cập nhật sau pilot: 12:23 UTC / 19:23 giờ Việt Nam
+
+QualityCPU pilot4IDs đã PILOT_COMPLETED và raw replay audit đạt: EOS cả4, nativecount=emittedIDs, đúnginput/limit/sampling, cache0/no truncation; peakwholelifecycle system4669067264bytes/temp61C. Frequencyprofile và actualsysfs saujob xác nhận restore original. Rawarchive SHA5107891ab69b99aeacfef3b2a0715c0ec364fc1dd4cb3528de49c536472aa1fe +audit/sourcehashes trên qualitybranch commit `385f920` đãpush. Chưa chấm correctness/faithfulness.
+
+Đã launch FULL60 mới (không dùngpilotanswers thay thế): parentPID962165, output `/home/orangepi/slm_codex_runs/20261209/m3_quality_cpu_full_v1`, code/sourcehash không đổi từf53513f, launcherfile `.../m3_quality_cpu_full_v1.launcher.txt`. Đọc actualreceipt/process/telemetry trước khi làm; không chạytrùng. Chờfull60đủ vàcleanup/frequencyrestore, thuarchive/auditall60rồi mới chấmverifiedmetrics. Không compile/transferbigmodels/chạyNPU khifull60đangactive. Cả CPUcontext vàqualitypilot đãcompleted; không chạy lại chúng. M3 cònfullquality/NPUcontext/NPUquality/verifiedscoring.
+
 ## Cập nhật 12:20 UTC / 19:20 giờ Việt Nam
 
 - CPU sweep COMPLETED đủ4input×2GGUF, 48lượt gồm40measured. Không chạy lại. Đã thu archive3169319bytes SHA256 `3aecd74417d8d7bb77f79813d3e2e48b96c1af199965fb0ce446e4808681429d`, giữ181rawfiles. Commit `98ab7d1` đã push kèm `benchmarks/audit_cpu_context_sweep.py`, rawarchive, audit/summary/README ở `results/m3_cpu_context_20261209/`. Audit xác minh counts/token-events/TTFT/cores/guard/cache/truncation/frequencyrestore; đây là kiểm tra tái lập nội bộ, chưa externalreview.
