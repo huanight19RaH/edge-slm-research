@@ -63,13 +63,17 @@ def run_configuration(args,model,output):
     if projected>6_500_000_000: raise RuntimeError('Preflight projected RAM exceeds 6.5 GB SI')
     prompt=json.loads(Path(args.prompt).read_text(encoding='utf-8'))
     if len(prompt['token_ids'])!=256: raise ValueError('Exactly 256 prompt IDs required')
-    command=[args.server,'--model',model['path'],'--ctx-size','512','--threads','4',
-             '--threads-batch','4','--batch-size','256','--ubatch-size','128',
+    command=[args.server,'--model',model['path'],'--ctx-size','512','--threads',str(args.threads),
+             '--threads-batch',str(args.threads_batch),'--batch-size','256','--ubatch-size','128',
              '--n-gpu-layers','0','--parallel','1','--host','127.0.0.1','--port',str(args.port)]
     records=[]
     meta={'model':model,'command':command,'prompt':prompt,'warmup_runs':1,'measured_runs':args.repeats,
           'kind':'resident_model_uncached_prompt_loopback_sse_token_event',
           'budget_bytes':6_500_000_000,'sample_interval_ms':50,
+          'preflight_memory':{'total_bytes':memory.total,'available_bytes':memory.available,
+                              'system_used_bytes':memory.total-memory.available,
+                              'swap_used_bytes':psutil.swap_memory().used},
+          'runtime_version':subprocess.run([args.server,'--version'],capture_output=True,text=True).stderr,
           'generation_parameters':{'n_predict':128,'temperature':0,'seed':42,'repeat_penalty':1.1,
                                    'cache_prompt':False,'ignore_eos':True,'return_tokens':True},
           'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
@@ -109,7 +113,9 @@ def run_configuration(args,model,output):
                                         'memavailable_bytes':vm.available,'thermal_c':temp})
                         if vm.total-vm.available>6_500_000_000 or temp>=80:
                             failures.append('memory_or_80C_guard')
-                            proc.terminate()
+                            write_atomic(output/f'guard-failure-{index:02}.json',
+                                         {'reason':failures[-1],'last_sample':samples[-1]})
+                            proc.kill()  # Graceful server shutdown can wait on the active stream.
                             break
                         event_stop.wait(.05)
                 monitor=threading.Thread(target=sample,daemon=True); monitor.start()
@@ -153,6 +159,8 @@ def main():
     p.add_argument('--server',required=True); p.add_argument('--models',required=True)
     p.add_argument('--prompt',required=True); p.add_argument('--out',required=True)
     p.add_argument('--repeats',type=int,default=5); p.add_argument('--port',type=int,default=18081)
+    p.add_argument('--threads',type=int,default=4)
+    p.add_argument('--threads-batch',type=int,default=2)
     a=p.parse_args()
     if a.repeats<5: p.error('At least five measured repeats required')
     out=Path(a.out); out.mkdir(parents=True,exist_ok=True)
