@@ -1,0 +1,140 @@
+[
+  {
+    "index": 0,
+    "is_warmup": true,
+    "ttft_ms": 22352.392825006973,
+    "first_visible_text_ms": 22352.392825006973,
+    "wall_ms": 43718.707741005346,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 256,
+      "prompt_ms": 22344.912,
+      "prompt_per_token_ms": 87.2848125,
+      "prompt_per_second": 11.456746842413162,
+      "predicted_n": 128,
+      "predicted_ms": 21366.255,
+      "predicted_per_token_ms": 168.2382283464567,
+      "predicted_per_second": 5.943952274275487
+    },
+    "peak_rss_bytes": 5522350080,
+    "peak_system_used_bytes": 4913070080,
+    "peak_thermal_c": 77.615,
+    "status": "ok",
+    "source_event_file": "events-00.jsonl"
+  },
+  {
+    "index": 1,
+    "is_warmup": false,
+    "ttft_ms": 22539.954033010872,
+    "first_visible_text_ms": 22539.954033010872,
+    "wall_ms": 43817.24532099906,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 256,
+      "prompt_ms": 22534.382,
+      "prompt_per_token_ms": 88.0249296875,
+      "prompt_per_second": 11.360418049183687,
+      "predicted_n": 128,
+      "predicted_ms": 21276.304,
+      "predicted_per_token_ms": 167.52995275590553,
+      "predicted_per_second": 5.969081848050301
+    },
+    "peak_rss_bytes": 5518589952,
+    "peak_system_used_bytes": 4875726848,
+    "peak_thermal_c": 77.615,
+    "status": "ok",
+    "source_event_file": "events-01.jsonl"
+  },
+  {
+    "index": 2,
+    "is_warmup": false,
+    "ttft_ms": 22569.455410994124,
+    "first_visible_text_ms": 22569.455410994124,
+    "wall_ms": 44013.01624698681,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 256,
+      "prompt_ms": 22564.433,
+      "prompt_per_token_ms": 88.14231640625,
+      "prompt_per_second": 11.34528840144133,
+      "predicted_n": 128,
+      "predicted_ms": 21442.616,
+      "predicted_per_token_ms": 168.83949606299214,
+      "predicted_per_second": 5.92278479454186
+    },
+    "peak_rss_bytes": 5509185536,
+    "peak_system_used_bytes": 4874829824,
+    "peak_thermal_c": 78.538,
+    "status": "ok",
+    "source_event_file": "events-02.jsonl"
+  },
+  {
+    "index": 3,
+    "is_warmup": false,
+    "ttft_ms": 22283.495371986646,
+    "first_visible_text_ms": 22283.495371986646,
+    "wall_ms": 43586.72304599895,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 256,
+      "prompt_ms": 22278.753,
+      "prompt_per_token_ms": 87.02637890625,
+      "prompt_per_second": 11.490768805596973,
+      "predicted_n": 128,
+      "predicted_ms": 21302.229,
+      "predicted_per_token_ms": 167.73408661417324,
+      "predicted_per_second": 5.961817422956067
+    },
+    "peak_rss_bytes": 5509185536,
+    "peak_system_used_bytes": 4869869568,
+    "peak_thermal_c": 77.615,
+    "status": "ok",
+    "source_event_file": "events-03.jsonl"
+  },
+  {
+    "index": 4,
+    "is_warmup": false,
+    "ttft_ms": 22652.221669995924,
+    "first_visible_text_ms": 22652.221669995924,
+    "wall_ms": 44038.70209600427,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 256,
+      "prompt_ms": 22650.477,
+      "prompt_per_token_ms": 88.47842578125,
+      "prompt_per_second": 11.302190236435198,
+      "predicted_n": 128,
+      "predicted_ms": 21384.416,
+      "predicted_per_token_ms": 168.3812283464567,
+      "predicted_per_second": 5.93890429366881
+    },
+    "peak_rss_bytes": 5509185536,
+    "peak_system_used_bytes": 4870893568,
+    "peak_thermal_c": 77.615,
+    "status": "ok",
+    "source_event_file": "events-04.jsonl"
+  },
+  {
+    "index": 5,
+    "is_warmup": false,
+    "ttft_ms": 22584.07799800625,
+    "first_visible_text_ms": 22584.07799800625,
+    "wall_ms": 43842.97587699257,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 256,
+      "prompt_ms": 22581.459,
+      "prompt_per_token_ms": 88.20882421875,
+      "prompt_per_second": 11.33673426504461,
+      "predicted_n": 128,
+      "predicted_ms": 21257.891,
+      "predicted_per_token_ms": 167.38496850393702,
+      "predicted_per_second": 5.974252102431046
+    },
+    "peak_rss_bytes": 5509455872,
+    "peak_system_used_bytes": 4873580544,
+    "peak_thermal_c": 78.538,
+    "status": "ok",
+    "source_event_file": "events-05.jsonl"
+  }
+]
