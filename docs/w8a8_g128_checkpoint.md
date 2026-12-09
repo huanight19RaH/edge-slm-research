@@ -1,5 +1,11 @@
 # Thí nghiệm W8A8_G128 — checkpoint 09/12/2026
 
+## Trạng thái mới nhất: board INIT FAILED
+
+Artifact đã transfer và hash khớp. Runner driver-aware quan sát card1/RKNPU nhưng rkllm_init thất bại, exit3, 0 lượt đo. Kernel báo failed to allocate IOVA -12, dma map 3085697024 fail. Raw evidence ở `results/experiment_w8a8_g128_20261209/board_init_failed/`. Không chạy lại conversion hoặc nhận G128 đã benchmark.
+
+Người dùng đã bỏ W4A16 khỏi phạm vi M2, cho phép định dạng khác, không sửa driver. Quyết định hiện hành: `docs/m2_scope_decision_20261209.md`; kế tiếp thử G256 trên nhánh riêng. Nội dung dưới là checkpoint lịch sử, không còn là hướng dẫn bước tiếp mới nhất.
+
 ## Cập nhật hoàn tất conversion
 
 Đã kiểm tra job kết thúc COMPLETED, child exit0. Conversion receipt, manifest và raw log được lưu tại `results/experiment_w8a8_g128_20261209/converted/`. Không chạy lại conversion; bước tiếp theo là hash/transfer artifact, deploy và benchmark G128 trên board. Chưa có kết quả inference G128, chưa được kết luận hiệu năng hoặc chất lượng. Không tạo swap tạm trong attempt này; chỉ dùng swap mặc định WSL. Các dòng RUNNING bên dưới là lịch sử checkpoint lúc job bắt đầu.

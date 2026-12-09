@@ -1,10 +1,10 @@
 # edge-slm-research
 
-> Cập nhật 09/12/2026: đã có [CPU Q4/Q8 3B, 5 lượt/config](results/board_baseline_20261209/cpu_summary.json) và [NPU W8A8 3B, 5 lượt](results/npu_pinned_20261209/npu_summary.json), dùng source/hash đã kiểm chứng. CPU chạy T2/TB1 do điều kiện nhiệt, NPU có 3 cores và helper CPU [4,5,6,7]; đây là so sánh cấu hình triển khai, chưa cô lập hiệu ứng backend hoặc đánh giá chất lượng. [Báo cáo và slides số đo mới](https://github.com/huanight19RaH/edge-slm-research/tree/feat/report-measured-m1-m2) được lưu trên nhánh báo cáo riêng. RKLLM SDK 1.3.1 **không hỗ trợ W4A16 trên RK3588**; M2 vẫn thiếu cấu hình này theo đề cương gốc. Grouped W8A8 là ứng viên nghiên cứu bổ sung, chưa phải thay đổi tiêu chí nghiệm thu đã duyệt.
+> Cập nhật 09/12/2026: đã có [CPU Q4/Q8 3B, 5 lượt/config](results/board_baseline_20261209/cpu_summary.json) và [NPU W8A8 3B, 5 lượt](results/npu_pinned_20261209/npu_summary.json), dùng source/hash đã kiểm chứng. CPU chạy T2/TB1 do điều kiện nhiệt, NPU có 3 cores và helper CPU [4,5,6,7]; đây là so sánh cấu hình triển khai, chưa cô lập hiệu ứng backend hoặc đánh giá chất lượng. [Báo cáo và slides số đo mới](https://github.com/huanight19RaH/edge-slm-research/tree/feat/report-measured-m1-m2) được lưu trên nhánh báo cáo riêng. **Phạm vi M2 đã đổi theo yêu cầu người dùng:** bỏ W4A16, dùng W8A8 thường và một biến thể RKLLM được hỗ trợ, chạy thực được trên board; không sửa driver. G128 đã conversion nhưng lỗi IOVA khi khởi tạo (0 lượt đo); G256 là ứng viên tiếp theo. Xem [quyết định và tiêu chí hiện tại](docs/m2_scope_decision_20261209.md).
 
 **Triển khai và Lượng tử hóa Mô hình Ngôn ngữ Nhỏ (SLM) Ngoại tuyến trên Thiết bị Biên Giới hạn Bộ nhớ**
 
-Repository nghiên cứu khoa học và kỹ thuật triển khai các mô hình ngôn ngữ nhỏ (Small Language Models - SLM) chạy hoàn toàn ngoại tuyến (offline) trên nền tảng phần cứng nhúng **Orange Pi 5 (RK3588S, 8GB RAM)**, so sánh định lượng giữa thực thi trên CPU (`llama.cpp` / GGUF) và tăng tốc NPU (`RKLLM` / W8A8, W4A16).
+Repository nghiên cứu khoa học và kỹ thuật triển khai các mô hình ngôn ngữ nhỏ (Small Language Models - SLM) chạy hoàn toàn ngoại tuyến (offline) trên nền tảng phần cứng nhúng **Orange Pi 5 (RK3588S, 8GB RAM)**, so sánh định lượng giữa thực thi trên CPU (`llama.cpp` / GGUF) và tăng tốc NPU (`RKLLM` / W8A8 và biến thể nhóm).
 
 ---
 
@@ -24,7 +24,7 @@ Repository nghiên cứu khoa học và kỹ thuật triển khai các mô hình
 
 ### Định dạng lượng tử hóa đối chứng
 - **CPU Baseline (`llama.cpp`):** GGUF `Q8_0`, `Q4_K_M`
-- **NPU Acceleration (`RKLLM`):** `W8A8` đã kiểm chứng; `W4A16` bị chặn trên RK3588/SDK1.3.1.
+- **NPU Acceleration (`RKLLM`):** `W8A8` đã kiểm chứng; biến thể nhóm đang kiểm chứng; W4A16 đã bỏ khỏi phạm vi.
 
 ### Tham số khảo sát
 - **Context Length (KV Cache):** `512`, `1024`, `2048`, `4096` tokens
@@ -56,7 +56,7 @@ edge-slm-research/
 
 | Thành viên | Vai trò | Thư mục phụ trách | Nhiệm vụ chính |
 | :--- | :--- | :--- | :--- |
-| **TV1** | Model & Quantization Formats Engineer | `quantization/` | Chuyển đổi model sang RKLLM (`W8A8`, `W4A16`) và GGUF (`Q4_K_M`, `Q8_0`) |
+| **TV1** | Model & Quantization Formats Engineer | `quantization/` | Chuyển đổi model sang RKLLM (`W8A8`, biến thể nhóm) và GGUF (`Q4_K_M`, `Q8_0`) |
 | **TV2** | NPU Runtime Engineer | `runtime/` | Triển khai RKLLM Runtime, quản lý context length và driver NPU |
 | **TV3** | CPU Baseline & Memory Profiler | `benchmarks/` | Đối chứng CPU qua `llama.cpp`, cấu hình ZRAM, giám sát Peak RAM chống OOM dưới 6.5 GiB |
 | **TV4** | Evaluation Dataset & Quality Lead | `datasets/` | Xây dựng tập hiệu chuẩn (Calibration) và bộ 60 câu hỏi kiểm thử phân tầng |
@@ -69,7 +69,7 @@ edge-slm-research/
 - **Milestone 1 — Memory Budget, ZRAM & CPU Baseline:**
   Tính toán phân bổ bộ nhớ dưới ngưỡng an toàn 6.5 GiB, cấu hình ZRAM 4 GB trên Orange Pi 5, chạy mốc chuẩn CPU với `llama.cpp` (`Q8_0` và `Q4_K_M`). Xem chi tiết tại [docs/milestone_1_setup.md](docs/milestone_1_setup.md).
 - **Milestone 2 — Biên dịch & Chạy thử nghiệm NPU RKLLM:**
-  Biên dịch và hiệu chuẩn `W8A8`, triển khai và chạy xác minh trên NPU RK3588S. Giữ `W4A16` là blocker của ma trận ban đầu; không tự thay bằng grouped W8A8 trong nghiệm thu.
+  Biên dịch và hiệu chuẩn `W8A8`, triển khai và chạy xác minh trên NPU RK3588S. Theo quyết định 09/12, bỏ W4A16; kiểm chứng thêm một biến thể được hỗ trợ thực thi thành công, giữ nguồn và protocol đối chiếu.
 - **Milestone 3 — Khảo sát KV Cache & Đánh giá chất lượng:**
   Đo đạc tác động của ngữ cảnh (`512`, `1024`, `2048`, `4096` tokens) lên Peak RAM và độ trễ; chấm điểm chất lượng mô hình trên bộ 60 câu hỏi phân tầng.
 - **Milestone 4 — Tối ưu hóa Prefill/Decode & Đóng gói Demo:**
@@ -91,5 +91,5 @@ pip install -r requirements.txt
 
 ### Quy ước quản lý mã nguồn và dữ liệu lớn
 - **Không commit trọng số mô hình** (`.gguf`, `.rkllm`, `.safetensors`, `.bin`, `.pt`) lên Git. Lưu trữ trọng số tại thư mục cục bộ được cấu hình trong `.gitignore`.
-- Mỗi thành viên làm việc trên nhánh riêng theo quy ước `feat/tv<so>-<ten-tinh-nang>` (ví dụ: `feat/tv1-rkllm-w4a16`, `feat/tv3-zram-profiler`) và tạo Pull Request vào `main`.
+- Mỗi thành viên làm việc trên nhánh riêng theo quy ước `feat/tv<so>-<ten-tinh-nang>` (ví dụ: `feat/tv1-rkllm-grouped`, `feat/tv3-zram-profiler`) và tạo Pull Request vào `main`.
 - Mọi kết quả đo đạc tổng hợp lưu dưới dạng `.csv` hoặc `.json` có cấu trúc rõ ràng trong `results/` kèm metadata phần cứng và cấu hình chạy từ `configs/`.

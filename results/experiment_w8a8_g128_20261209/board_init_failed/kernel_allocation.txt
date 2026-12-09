@@ -1,0 +1,2 @@
+[264459.982370] RKNPU: failed to allocate IOVA: -12
+[264459.983761] RKNPU fdab0000.npu: RKNPU: rknpu_gem_get_pages: dma map 3085697024 fail
