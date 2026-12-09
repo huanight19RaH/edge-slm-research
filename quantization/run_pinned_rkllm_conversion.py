@@ -17,7 +17,7 @@ def sha(path):
 
 
 def build_command(root,model_dir,out,dataset,dtype):
-    if dtype not in ('w8a8','w8a8_g128'):
+    if dtype not in ('w8a8','w8a8_g128','w8a8_g256'):
         raise ValueError('Unsupported experiment dtype')
     return [sys.executable,str(root/'setup/quantization/convert_rkllm.py'),
             '--model-dir',str(model_dir.resolve()),'--out-dir',str(out),
@@ -30,7 +30,7 @@ def main():
     import psutil
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--model-dir',required=True); p.add_argument('--out-dir',required=True)
-    p.add_argument('--dtype',choices=['w8a8','w8a8_g128'],default='w8a8')
+    p.add_argument('--dtype',choices=['w8a8','w8a8_g128','w8a8_g256'],default='w8a8')
     p.add_argument('--allow-local-swap',action='store_true',
                    help='Allow documented host-only swap while retaining emergency headroom')
     a=p.parse_args()

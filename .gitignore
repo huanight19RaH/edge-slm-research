@@ -79,3 +79,9 @@ Thumbs.db
 
 # Local knowledge graph cache
 graphify-out/
+
+# Bundled authoring dependencies (local junction)
+node_modules/
+
+# Reproducible authoring scratch outputs; final research artifacts live in results/
+outputs/

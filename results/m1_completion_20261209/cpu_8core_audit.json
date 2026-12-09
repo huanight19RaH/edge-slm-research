@@ -1,0 +1,39 @@
+{
+  "status": "VERIFIED",
+  "scope": "Qwen3B CPU8 cap1.2GHz; not unrestricted maximum-clock performance",
+  "frequency_restored_independently": true,
+  "configurations": {
+    "Q4_K_M": {
+      "warmup": 1,
+      "measured": 5,
+      "all_runs_active_pinned_cores": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "observed_frequency_min_khz": 408000,
+      "observed_frequency_max_khz": 1200000
+    },
+    "Q8_0": {
+      "warmup": 1,
+      "measured": 5,
+      "all_runs_active_pinned_cores": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "observed_frequency_min_khz": 408000,
+      "observed_frequency_max_khz": 1200000
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "document_url": "https://docs.google.com/document/d/1eQ5kiUGckMUm1CKcXKvRExY3z1ymAbZcZOwwp8W0BuQ/edit",
+  "document_modified_time": "2026-12-03T00:41:44.548Z",
+  "read_utc": "2026-12-09",
+  "scope": [
+    {
+      "text": "Mô hình nghiên cứu: Các kiến trúc SLM hiện đại quy mô 3 tỷ tham số (Qwen2.5-3B-Instruct hoặc Llama-3.2-3B-Instruct).",
+      "startIndex": 2327,
+      "endIndex": 2443
+    },
+    {
+      "text": "Xây dựng mô hình ngân sách bộ nhớ (Memory Budget): Tính toán tổng dung lượng RAM vật lý cần thiết cho mô hình quy mô 3 tỷ tham số dựa trên 03 thành phần: Dung lượng trọng số mô hình sau khi nén + Dung lượng bộ nhớ đệm ngữ cảnh KV Cache (tăng tuyến tính theo độ dài chuỗi hội thoại) + Dung lượng hệ điều hành và vùng đệm runtime. Xác định ngưỡng an toàn tối đa trên bo mạch 8GB RAM ở mức 6.5GB để ngăn ngừa cơ chế tự động ngắt tiến trình của nhân Linux (OOM Killer).",
+      "startIndex": 5013,
+      "endIndex": 5478
+    },
+    {
+      "text": "Tối ưu cấu hình hệ điều hành: Thiết lập phân vùng nén bộ nhớ trực tiếp trên RAM (ZRAM) trên Orange Pi 5 nhằm gia tăng vùng đệm an toàn trong giai đoạn nạp trọng số mô hình từ bộ nhớ lưu trữ.",
+      "startIndex": 5479,
+      "endIndex": 5669
+    },
+    {
+      "text": "Thực nghiệm mốc chuẩn trên CPU: Triển khai mô hình định dạng GGUF ở hai mức lượng tử hóa Q8_0 và Q4_K_M chạy hoàn toàn trên 8 nhân CPU của RK3588S. Ghi nhận tốc độ sinh token, thời gian phản hồi đầu tiên và mức chiếm dụng RAM làm cơ sở so sánh.",
+      "startIndex": 5670,
+      "endIndex": 5914
+    },
+    {
+      "text": "Sản phẩm khoa học đầu ra Milestone 1: Bảng tính toán ngân sách bộ nhớ lý thuyết cho từng mức lượng tử hóa; bộ số liệu hiệu năng gốc của mô hình 3B vận hành trên CPU ARM.",
+      "startIndex": 5915,
+      "endIndex": 6084
+    },
+    {
+      "text": "Biên dịch sang định dạng NPU: Trên máy trạm Host x86, sử dụng bộ công cụ chuyển đổi RKLLM để biên dịch mô hình gốc sang hai cấu hình lượng tử hóa tiêu biểu: W8A8 (trọng số 8-bit, giá trị kích hoạt 8-bit) và W4A16 (trọng số 4-bit, giữ nguyên giá trị kích hoạt 16-bit).",
+      "startIndex": 6377,
+      "endIndex": 6644
+    },
+    {
+      "text": "Hiệu chuẩn phân phối giá trị kích hoạt: Cung cấp tập văn bản hiệu chuẩn (Calibration dataset) đa dạng chủ đề để công cụ lượng tử hóa nhận diện các giá trị ngoại lai (Outliers) xuất hiện trong các lớp chiếu tuyến tính (Linear projections), qua đó giảm thiểu sai số làm tròn khi nén trọng số xuống 4-bit.",
+      "startIndex": 6645,
+      "endIndex": 6947
+    },
+    {
+      "text": "Triển khai thực nghiệm trên NPU: Nạp hai phiên bản mô hình đã biên dịch lên NPU của Orange Pi 5 và kiểm tra tính tương thích của trình điều khiển nhân thực thi (RKLLM Runtime).",
+      "startIndex": 6948,
+      "endIndex": 7124
+    },
+    {
+      "text": "Sản phẩm khoa học đầu ra Milestone 2: Bộ 02 tệp mô hình định dạng RKLLM (W8A8 và W4A16) khởi chạy thành công và ổn định trên NPU của bo mạch.",
+      "startIndex": 7125,
+      "endIndex": 7266
+    }
+  ],
+  "sheet_url": "https://docs.google.com/spreadsheets/d/14dfPCgszUc5OLg9uEnSHKUJufZ4IZte3gsSTCzoZH0Y/edit#gid=201",
+  "sheet_range": "'Checklist Chi tiết'!A5:J32",
+  "tasks": [
+    [
+      "P1-01",
+      "P1 · CPU Baseline",
+      "Phúc",
+      "Hưng",
+      "Chuyển model 3B thành GGUF Q8_0/Q4_K_M",
+      "Dùng model/revision đã khóa P0; ghi checksum và kích thước file (GiB), tham số config, version tool.",
+      "2 GGUF artifacts + manifest",
+      "Cao",
+      "Đang kiểm tra",
+      "Tuần 2 / Ngày 2"
+    ],
+    [
+      "P1-02",
+      "P1 · CPU Baseline",
+      "Nhật",
+      "Hưng",
+      "Chuẩn hóa CPU baseline & OS/ZRAM",
+      "Đo usable RAM, OS idle, kiểm tra ZRAM; ghi baseline không thay đổi cấu hình; thiết lập threads/affinity, theo dõi swap, nhiệt độ và log OOM.",
+      "CPU baseline config + OS/ZRAM logs",
+      "Cao",
+      "Chưa bắt đầu",
+      "Tuần 2 / Ngày 3"
+    ],
+    [
+      "P1-03",
+      "P1 · CPU Baseline",
+      "Phúc",
+      "Nhật, Hưng",
+      "Xây mô hình Memory Budget 8GB",
+      "Tính weights + KV cache theo layers/KV heads/head dim/context/precision + OS/runtime; dùng GiB nhất quán; trần kế hoạch 6.5 GB theo đề cương, xác nhận đơn vị và đo thực tế.",
+      "Memory budget workbook + assumptions",
+      "Cao",
+      "Đang kiểm tra",
+      "Tuần 2 / Ngày 4"
+    ],
+    [
+      "P1-04",
+      "P1 · CPU Baseline",
+      "Nhật",
+      "Phúc",
+      "Deploy 2 GGUF & kiểm chứng RAM",
+      "Chạy Q8_0/Q4_K_M, ghi Peak RAM, model load, logs, CPU threads; kiểm tra context ngắn trước khi tăng; dừng nếu vượt ngưỡng an toàn.",
+      "CPU runtime scripts + smoke logs",
+      "Cao",
+      "Chưa bắt đầu",
+      "Tuần 2 / Ngày 4"
+    ],
+    [
+      "P1-05",
+      "P1 · CPU Baseline",
+      "Hưng",
+      "Nhật",
+      "Benchmark CPU baseline",
+      "Dùng prompt 256 tokens, giới hạn output và sampling cố định; warmup rồi tối thiểu 5 lần/config; log TTFT, tokens/s, peak RAM và nhiệt độ.",
+      "cpu_baseline.csv + raw logs",
+      "Cao",
+      "Chưa bắt đầu",
+      "Tuần 2 / Ngày 6"
+    ],
+    [
+      "P1-06",
+      "P1 · CPU Baseline",
+      "Hưng",
+      "Phúc, Nhật",
+      "Đối chiếu memory budget & chốt baseline",
+      "So sánh dự toán với RAM thực tế; phân tích sai lệch, kiểm tra Q8_0 làm tham chiếu chất lượng (không phải FP16 gốc); review số liệu.",
+      "M1 report + baseline table",
+      "Cao",
+      "Chưa bắt đầu",
+      "Tuần 2 / Ngày 7"
+    ],
+    [
+      "P2-01",
+      "P2 · NPU & Quantization",
+      "Phúc",
+      "Hưng",
+      "Chuẩn bị calibration dataset",
+      "Chọn văn bản đa dạng, tách 60 câu đánh giá; lưu nguồn, hash, số sample, cấu hình tokenizer/calibration.",
+      "calibration dataset + manifest",
+      "Cao",
+      "Chưa bắt đầu",
+      "Tuần 3"
+    ],
+    [
+      "P2-02",
+      "P2 · NPU & Quantization",
+      "Nhật",
+      "Phúc",
+      "Xác nhận Toolkit/Runtime/Driver trước deploy",
+      "Dùng version matrix P0; kiểm tra RK3588S, backend thực tế, khả năng chạy dtype và context; xác nhận tương thích, không đổi versions tùy ý.",
+      "NPU environment lock + logs",
+      "Cao",
+      "Chưa bắt đầu",
+      "Tuần 3"
+    ],
+    [
+      "P2-03",
+      "P2 · NPU & Quantization",
+      "Phúc",
+      "Nhật",
+      "Lượng tử hóa RKLLM W8A8/W4A16",
+      "Chạy đúng dtype mà Toolkit hỗ trợ; lưu conversion log, calibration config, checksum. Nếu thiếu một dtype, báo blocker và xin duyệt phương án thay thế.",
+      "2 RKLLM artifacts hoặc blocker có bằng chứng",
+      "Cao",
+      "Chưa bắt đầu",
+      "Tuần 3–4"
+    ],
+    [
+      "P2-04",
+      "P2 · NPU & Quantization",
+      "Nhật",
+      "Phúc",
+      "Triển khai & kiểm chứng NPU",
+      "Nạp artifact đã tạo; kiểm tra inference, backend NPU, RAM/context; ghi lỗi driver, model load và nhiệt độ; không tự gán kết quả CPU fallback cho NPU.",
+      "NPU runtime scripts + smoke logs",
+      "Cao",
+      "Chưa bắt đầu",
+      "Tuần 4"
+    ],
+    [
+      "P2-05",
+      "P2 · NPU & Quantization",
+      "Hưng",
+      "Nhật",
+      "Benchmark NPU theo protocol CPU",
+      "Dùng prompt, max output, sampling và số lần lặp tương đương P1; ghi TTFT/decode/Peak RAM; đánh dấu metrics không đo được.",
+      "npu_baseline.csv + raw logs",
+      "Cao",
+      "Chưa bắt đầu",
+      "Tuần 4"
+    ],
+    [
+      "P2-06",
+      "P2 · NPU & Quantization",
+      "Hưng",
+      "Phúc, Nhật",
+      "Đối chiếu 4 cấu hình & review M2",
+      "Tổng hợp CPU Q8_0/Q4_K_M và NPU W8A8/W4A16; ghi rõ backend + quantization cùng thay đổi, không quy toàn bộ chênh lệch cho NPU.",
+      "M2 report + comparison table",
+      "Cao",
+      "Chưa bắt đầu",
+      "Tuần 4 / Cuối tuần"
+    ]
+  ],
+  "user_scope_override": "W4A16 removed by explicit user instruction on 2026-12-09; replace with supported working RKLLM format. Prioritize M1/M2 before slides."
+}

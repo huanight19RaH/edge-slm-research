@@ -1,0 +1,5 @@
+configuration,measured_n,ttft_median_s,intertoken_median_tps,peak_rss_gib,peak_system_used_gib,peak_temp_c,cpu_control,ttft_scope
+CPU Q4_K_M,5,16.528152454993688,4.585758055098613,3.680133819580078,3.178192138671875,63.769,T8/TB8 strict0-7 cap1.2GHz poll0,loopback HTTP request to token event
+CPU Q8_0,5,10.177555873000529,3.8384206951767936,5.155521392822266,4.365814208984375,66.538,T8/TB8 strict0-7 cap1.2GHz poll0,loopback HTTP request to token event
+NPU W8A8,5,1.698682645,6.96911955501,3.1026229858398438,4.388790130615234,66.538,3NPU cores; CPUhelpers4-7 restored governor/frequencies,rkllm_run call to token callback
+NPU W8A8_G256,5,3.243714332,4.4826152364,3.3350563049316406,4.605613708496094,64.692,3NPU cores; CPUhelpers4-7 restored governor/frequencies,rkllm_run call to token callback

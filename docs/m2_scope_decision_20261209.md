@@ -1,5 +1,7 @@
 # Phạm vi M2 đã được điều chỉnh — 09/12/2026
 
+> Kết quả cuối: W8A8 và W8A8_G256 đều đã đủ 1 warm-up + 5 lượt trên NPU, đúng counts/hash/device/guard. Xem [nghiệm thu kỹ thuật](m1_m2_technical_acceptance_20261209.md). Những câu mô tả G256 còn là ứng viên bên dưới là lịch sử trước khi kiểm chứng hoàn tất.
+
 Người dùng xác nhận trong chat: “W4A16 không còn quan tâm nữa. Cái này giới hạn trên driver rồi, không chỉnh sửa được nữa, đổi sang định dạng khác dùng là được”. Quyết định này thay yêu cầu W4A16 của đề cương gốc; không cần xin lại phê duyệt thay định dạng.
 
 M2 hiện hướng tới W8A8 thường và một biến thể RKLLM được SDK hỗ trợ, thực sự chạy được trên Orange Pi 5. Không chỉnh sửa driver. W4A16 bị loại khỏi tiêu chí còn thiếu; không được gọi grouped W8A8 là 4-bit hoặc suy kết quả weight-only 4-bit từ thí nghiệm này. Đề cương/worksheet Google gốc chưa được sửa trong lượt này.

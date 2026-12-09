@@ -15,13 +15,15 @@ device:
 
 memory:
   physical_ram_gib: 8.0
-  safe_budget_gib: 6.5
-  oom_warning_gib: 6.0
+  safe_budget_bytes: 6500000000  # Proposal: 6.5 GB SI
+  safe_budget_gib: 6.05359673500061
+  oom_warning_gib: 6.0  # Warning only, not kernel OOM evidence
   zram:
     enabled: true
     size_gb: 4
-    algorithm: "lz4"
-    priority: 100
+    observed_disksize_bytes: 4157370368
+    algorithm: "lzo-rle"  # Existing board setting; do not reset active swap
+    priority: 5
 
 benchmark_constraints:
   context_lengths: [512, 1024, 2048, 4096]

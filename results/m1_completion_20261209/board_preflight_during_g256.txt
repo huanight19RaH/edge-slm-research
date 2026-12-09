@@ -1,0 +1,55 @@
+Wed Dec  9 03:15:38 AM UTC 2026
+               total        used        free      shared  buff/cache   available
+Mem:      8314740736  4933791744    62763008  3488546816  6900281344  3380948992
+Swap:     4157366272   623116288  3534249984
+NAME       ALGORITHM   DISKSIZE      DATA     COMPR     TOTAL STREAMS MOUNTPOINT
+/dev/zram1 zstd       209715200         0         0         0       8 
+/dev/zram0 lzo-rle   4157370368 621821952 201037487 209268736       8 [SWAP]
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	4059928		608512		5
+lzo [lzo-rle] zstd 
+/sys/devices/system/cpu/cpufreq/policy0
+affected_cpus
+0 1 2 3
+scaling_governor
+ondemand
+scaling_min_freq
+1800000
+scaling_max_freq
+1800000
+scaling_available_frequencies
+408000 600000 816000 1008000 1200000 1416000 1608000 1800000 
+/sys/devices/system/cpu/cpufreq/policy4
+affected_cpus
+4 5
+scaling_governor
+ondemand
+scaling_min_freq
+408000
+scaling_max_freq
+2256000
+scaling_available_frequencies
+408000 600000 816000 1008000 1200000 1416000 1608000 1800000 2016000 2208000 2256000 
+/sys/devices/system/cpu/cpufreq/policy6
+affected_cpus
+6 7
+scaling_governor
+ondemand
+scaling_min_freq
+408000
+scaling_max_freq
+2256000
+scaling_available_frequencies
+408000 600000 816000 1008000 1200000 1416000 1608000 1800000 2016000 2208000 2256000 
+/sys/class/thermal/cooling_device0
+devfreq-fb000000.gpu
+0
+/sys/class/thermal/cooling_device1
+cpufreq-cpu0
+0
+/sys/class/thermal/cooling_device2
+cpufreq-cpu4
+0
+/sys/class/thermal/cooling_device3
+cpufreq-cpu6
+0

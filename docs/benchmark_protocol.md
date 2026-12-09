@@ -1,89 +1,51 @@
-# Giao thức Đo lường & Định nghĩa Metrics (Benchmark Protocol)
+# Giao thức benchmark M1/M2 hiện hành — 09/12/2026
 
-- **Mã Task:** `P0-06`
-- **Phụ trách:** Hưng (Benchmark & Evaluation Lead)
-- **Phạm vi áp dụng:** Toàn bộ các mốc thí nghiệm CPU (`llama.cpp`) và NPU (`rkllm-runtime`) trên **Orange Pi 5 (RK3588S, 8GB LPDDR4X RAM)** từ Milestone 1 đến Milestone 4.
+Task P0-06/P1-05/P2-05. Áp dụng cho số đo mới trong `results/m1_completion_20261209/`, `results/npu_pinned_20261209/` và `results/experiment_w8a8_g256_20261209/`. [Hồ sơ nghiệm thu](m1_m2_technical_acceptance_20261209.md) ghi trạng thái cuối.
 
----
+## Đầu vào và điều khiển
 
-## 1. Điều kiện Tiền đề trước khi Đo (Pre-run Conditions)
+- Model Qwen2.5-3B-Instruct, revision aa8e72537993ba99e69dfaafa59ed015b17504d1. Cùng source/tokenizer đã hash; GGUF và RKLLM có manifest riêng.
+- Cùng 256 input IDs gồm ChatML, 128 output token; context runtime 512. Greedy, repeat penalty 1.1, ignore EOS để giữ số token hiệu năng. Chưa phải chế độ chấm chất lượng.
+- Model resident. Một lượt warm-up bỏ khỏi thống kê, sau đó năm lượt đo mỗi cấu hình. Xóa lịch sử/cache prompt, kiểm token counts và raw callbacks/events.
+- CPU: Q4_K_M và Q8_0, T8/TB8, strict affinity0–7, cap tối đa1.2GHz trên cả ba policy, poll0. Đối chiếu CPU time/affinity và clock; lưu cấu hình xung trước/sau, hoàn nguyên sau job. Bản T2/TB1 cũ giữ riêng.
+- NPU: W8A8 và W8A8_G256, Toolkit/Runtime1.3.1, driver0.9.8,3NPUcores và helperCPU4–7. NPU chạy với chính sách xung gốc. W4A16 đã bỏ theo quyết định người dùng; G128 init lỗi, không đưa vào cấu hình thành công.
+- CPU/NPU thực thi tuần tự, cùng lock `/tmp/slm-research-benchmark.lock`. Không dừng workload không xác định. Dịch vụ chat cũ giữ inactive theo yêu cầu tiếp quản; không disable.
 
-**Hiệu chỉnh 09/12/2026:** Runner CLI hiện khởi tạo tiến trình/model cho từng prompt. Cờ warmup không biến những lần nạp model tiếp theo thành phép đo warm steady-state. Muốn đo warm cần giữ model resident bằng server/callback riêng. Trần 6.50 GiB trong protocol cũ khác 6.5 GB SI của đề cương; chưa thống nhất đơn vị cho phiên benchmark chính thức, xem `m1_m2_progress_20261209.md`. Trường `oom_flag` cũ là heuristic (SIGKILL hoặc vượt ngân sách), không chứng minh OOM killer đã chạy; cần kernel/cgroup evidence để kết luận OOM. Delta swap tổng không phải bộ nhớ nén vật lý ZRAM; cần lưu `zramctl` và `/sys/block/zram*/mm_stat` riêng.
+## Metrics
 
-Để đảm bảo tính lặp lại và tránh nhiễu nhiệt/bộ nhớ trên thiết bị biên:
+| Metric | Định nghĩa |
+|---|---|
+| CPU TTFT | Request HTTP loopback đến event đầu có token ID |
+| NPU TTFT | Lời gọi rkllm_run đến callback đầu có token ID không âm |
+| Prefill | Timing native, báo riêng; không gán làm TTFT |
+| Intertoken tok/s | 127 khoảng thời gian giữa 128 token, từ event đầu đến cuối |
+| Native decode tok/s | Giữ riêng, không trộn với intertoken throughput |
+| Peak RSS | Các trang resident của tiến trình, có thể gồm file-backed pages |
+| Peak system | Heuristic MemTotal−MemAvailable; không cộng RSS vào đây |
+| Swap/ZRAM | Phân biệt logical swap/data, compressed size và total physical ZRAM |
 
-1. **Thực thi tuần tự tuyệt đối:** Không bao giờ chạy đồng thời workload CPU (`llama.cpp`) và workload NPU (`rkllm`) trong cùng thời điểm đo.
-2. **Môi trường nền sạch:** Tắt các tiến trình đồ họa không cần thiết; chỉ giữ lại dịch vụ hệ thống tối thiểu (`ssh`, `tailscaled`).
-3. **Kiểm tra nhiệt độ nghỉ (Thermal Gate):** Nhiệt độ `soc-thermal` trước mỗi phiên đo phải ổn định dưới `55.0 °C` (nhiệt độ nghỉ chuẩn quan sát ở `P0-05` là `40.5 – 43.5 °C`). Nếu vượt ngưỡng, tạm nghỉ `60–120` giây trước khi chạy cấu hình tiếp theo.
-4. **Kiểm tra Memory Budget:**
-   - Tổng RAM vật lý khả dụng trên OS: `7.744 GiB` (`8,314,740,736` bytes).
-   - **Trần an toàn tuyệt đối (`safe_budget_gib`):** `6.50 GiB`.
-   - **Ngưỡng cảnh báo (`oom_warning_gib`):** `6.00 GiB`.
-   - Mọi cấu hình có Peak System RAM vượt `6.50 GiB` hoặc bị `SIGKILL` (OOM killer) đều phải gắn cờ `oom_flag = true` và `within_budget_6_5_gib = false`.
-5. **Chính sách Warm-up:**
-   - Lượt suy luận đầu tiên sau khi nạp model vào RAM/NPU phải được đánh dấu `is_warmup = true` và không tính vào trung bình TTFT/Tokens/s của báo cáo chính thức (nhằm loại bỏ nhiễu page-fault và biên dịch/nạp kernel ban đầu).
+Cả hai TTFT loại trừ nạp model. Phạm vi wrapper khác nhau nên không diễn giải chênh lệch như tác động backend đã được cô lập. Báo median và IQR từ năm lượt.
 
----
+## Tài nguyên và nhiệt
 
-## 2. Định nghĩa Metrics Chuẩn
+Trần hiện hành **6.500.000.000 bytes = 6.053596735 GiB**, áp dụng cho heuristic hệ thống. Không dùng6.5GiB làm trần mới. Warning6.0GiB chỉ là cảnh báo, không phải bằng chứng OOM.
 
-### 2.1. Nhóm Latency & Throughput
-| Tên trường (`result_schema.json`) | Đơn vị | Định nghĩa & Công thức | Nguồn đo |
-| :--- | :---: | :--- | :--- |
-| `model_init_ms` | `ms` | Thời gian nạp trọng số mô hình và khởi tạo context | RKLLM (`Model init time (ms)`) hoặc wall-clock trước prompt eval |
-| `ttft_ms` | `ms` | Từ lúc gửi request đến callback token đầu tiên; cần quy định cold/warm | Chỉ callback/streaming instrumentation; parser CLI hiện để null |
-| `prefill_ms` | `ms` | Thời gian runtime xử lý prompt; không bao gồm toàn bộ đường request đến token đầu | llama.cpp prompt eval time / RKLLM Prefill Total Time |
-| `prefill_tokens_per_sec` | `tok/s` | Tốc độ xử lý prompt đầu vào (`prompt_tokens / (prefill_ms / 1000)`) | `llama.cpp` `[ Prompt: X t/s ]` / RKLLM `Prefill Tokens per Second` |
-| `decode_tokens_per_sec` | `tok/s` | Tốc độ sinh token ở pha Decode (`generated_tokens / (decode_time_ms / 1000)`) | `llama.cpp` `[ Generation: Y t/s ]` / RKLLM `Generate Tokens per Second` |
-| `total_elapsed_sec` | `s` | Tổng thời gian wall-clock của một lượt đo (bao gồm init nếu cold-start) | `time.monotonic()` trong `benchmark_runner.py` |
+Guard generation CPU/NPU lấy mẫu khoảng50ms, dừng khi nhiệt≥80°C hoặc vượt ngân sách. CPU kiểm RAM khi nạp; NPU có dữ liệu all-phase. PeakCPU tổng hợp hiện chỉ thuộc cửa sổ generation. Cần ghi đúng cửa sổ đo, không gọi đó là peak cả vòng đời.
 
-### 2.2. Nhóm Bộ nhớ & Tài nguyên Hệ thống
-| Tên trường (`result_schema.json`) | Đơn vị | Định nghĩa & Công thức | Ngưỡng đánh giá |
-| :--- | :---: | :--- | :--- |
-| `peak_rss_mib` | `MiB` | Đỉnh RSS tiến trình do psutil lấy mẫu; không thay bằng vendor MB | Càng thấp càng tốt; polling có thể bỏ lỡ đỉnh ngắn |
-| `sys_ram_used_peak_gib` | `GiB` | Đỉnh RAM hệ thống đang dùng (`total - available`) trong quá trình chạy | Bắt buộc `<= 6.50 GiB` |
-| `sys_ram_available_min_gib` | `GiB` | Mức RAM khả dụng thấp nhất ghi nhận được trong quá trình chạy | Càng cao càng tốt (`>= 1.24 GiB`) |
-| `zram_used_delta_mib` | `MiB` | Chênh lệch dung lượng ZRAM bị đẩy vào swap (`swap_used_after - swap_used_before`) | Theo dõi mức độ áp lực bộ nhớ |
-| `within_budget_6_5_gib` | `bool` | `true` nếu `sys_ram_used_peak_gib <= 6.50` và `exit_code == 0` | Điều kiện đạt chuẩn |
-| `oom_flag` | `bool` | `true` nếu tiến trình bị OOM kill (`exit_code in {-9, 137}`) hoặc vượt trần `6.50 GiB` | Phải bằng `false` |
+CPU làm nguội dưới55°C trước mỗi lượt. NPU bắt đầu khi board rảnh và mát, thực hiện batch native1+5 liên tiếp. Hai chu kỳ nhiệt khác nhau; DVFS/nhiệt/thứ tự không random là giới hạn của đối chiếu này. Không tăng guard để nhận pass.
 
-### 2.3. Nhóm Nhiệt độ (Thermal Telemetry)
-| Tên trường | Đơn vị | Định nghĩa |
-| :--- | :---: | :--- |
-| `temp_start_c` | `degC` | Nhiệt độ `soc-thermal` tại `/sys/class/thermal/thermal_zone0/temp` ngay trước khi chạy |
-| `temp_peak_c` | `degC` | Đỉnh nhiệt độ ghi nhận trong suốt quá trình polling (`50 ms`) |
-| `temp_end_c` | `degC` | Nhiệt độ ngay sau khi tiến trình kết thúc |
+ZRAM hiện có lzo-rle,disksize4157370368bytes,priority5. Giữ dữ liệu đang dùng. CPU có snapshot trước/sau và swap trước nạp, chưa có trace ZRAM vật lý liên tục đủ từng lượt. Dung lượng disksize không phải RAM thêm.
 
----
+## Kiểm chứng và bằng chứng
 
-## 3. Tham số Sinh (Decoding Parameters) Cố định cho Đối chứng
+- Hash sau transfer, actual versions, binary/source receipt, prompt ID và parameter metadata.
+- CPU cần đúng128 token, input256, cache_n0, raw event timings; chứng minh đủ8lõi có CPU time dương khi ghim một lõi.
+- NPU cần actual driver RKNPU. card1 vàrenderD129 là alias cùngfdab0000.npu, khác displaycard0. Receipt normalW8 v2 có adjudication riêng vì validator cũ chỉ chấp nhận renderD129; giữ nguyên original receipt.
+- Process exit0, đủ1+5 lượt, không lỗi guard. Không biến init failure/model nhỏ/dry-run thành số đo3B.
+- SIGKILL hoặc vượt guard không tự chứng minh OOM killer. Chỉ kết luận OOM khi có kernel/cgroup evidence phù hợp.
 
-Để đảm bảo công bằng giữa CPU (`llama.cpp`) và NPU (`rkllm`), mọi bài đo benchmark hiệu năng và chất lượng sử dụng chung bộ tham số chuẩn:
-- `temperature`: `0.0` (greedy decoding cho đánh giá chất lượng 60 câu hỏi và baseline tái lập; nếu runtime yêu cầu `> 0` dùng `0.1` với seed cố định `42`).
-- `top_p`: `1.0` (khi greedy) hoặc `0.9` (khi stress-test hội thoại).
-- `repeat_penalty`: `1.1`.
-- `max_new_tokens`: `128` (benchmark latency ngắn) hoặc `256` (đánh giá 60 câu hỏi `datasets/evaluation_dataset.jsonl`).
-- `threads` (CPU `llama.cpp`): `4` (ghim vào 4 nhân hiệu năng cao Cortex-A76 khi đo chuẩn CPU).
-- `npu_cores` (NPU `rkllm`): `3` (tối đa 3 nhân NPU RK3588S, tổng 6.0 TOPS).
+Runner CLI/schema1.0 cũ trong P0 là hồ sơ tương thích, không phải giao thức resident này. Trường cũ `within_budget_6_5_gib` và heuristic `oom_flag` phải đọc theo giới hạn lịch sử; không dùng chúng thay raw evidence hiện hành.
 
----
+## M3/M4
 
-## 4. Ma trận Lượng tử hóa & Mốc Ngữ cảnh Khảo sát
-
-### 4.1. Lưu ý Quan trọng sau Setup Gate (`P0-10`)
-Theo kết quả kiểm chứng `rkllm-toolkit v1.3.1` (tài liệu SDK tr. 19) ở `P0-10`:
-- `rk3588` **hỗ trợ:** `w8a8`, `w8a8_g128`, `w8a8_g256`, `w8a8_g512`.
-- `rk3588` **KHÔNG hỗ trợ:** `w4a16`, `w4a16_g*`, `w4a8_g32`.
-Do đó, ma trận đối chứng trên Orange Pi 5 được chuẩn hóa gồm:
-1. **CPU (`llama.cpp`):** `GGUF Q8_0`, `GGUF Q4_K_M`
-2. **NPU (`rkllm`):** `RKLLM W8A8`, `RKLLM W8A8_G128` (hoặc cấu hình `hybrid_rate` được thống nhất ở Milestone 2)
-
-### 4.2. Khảo sát KV Cache & Stress-test
-- **Mốc Context Length (Milestone 3):** `512`, `1024`, `2048`, `4096` tokens.
-- **Stress-test hội thoại (Milestone 4):** `15` lượt hội thoại liên tục tích lũy lịch sử chat, đo độ trễ và Peak RAM tại mỗi lượt `turn = 1..15`.
-
----
-
-## 5. Quy ước Lưu trữ Kết quả
-- Toàn bộ kết quả đo chuẩn hóa phải tuân thủ schema tại [configs/result_schema.json](../configs/result_schema.json).
-- File CSV/JSON tổng hợp lưu trong `results/<milestone>/` kèm `git_commit` và cờ `is_dry_run` (`false` cho số liệu thật trên Orange Pi 5).
+Khảo sát context512/1024/2048/4096 và chất lượng60câu ởM3; stress15lượt và tối ưu trải nghiệm ởM4. Đồ thị RKLLM hiện compile max-context2048, không mặc nhiên chạy được4096 chỉ bằng đổi tham số runtime. Các mức dài cần artifact/cấu hình tương thích và đo lại.

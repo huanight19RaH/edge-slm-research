@@ -1,0 +1,40 @@
+{
+  "same_source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "same_calibration": true,
+  "same_prompt_sha256": true,
+  "normal_w8a8": {
+    "ttft_ms": {
+      "median": 1698.682645,
+      "q1": 1659.157677,
+      "q3": 1707.953229,
+      "iqr": 48.79555200000004
+    },
+    "intertoken_tokens_per_sec": {
+      "median": 6.96911955501,
+      "q1": 6.95434281977,
+      "q3": 6.97782668437,
+      "iqr": 0.02348386460000018
+    },
+    "peak_rss_gib": 3.1026229858398438,
+    "peak_system_used_gib": 4.388790130615234,
+    "peak_thermal_c": 66.538
+  },
+  "g256": {
+    "ttft_ms": {
+      "median": 3243.714332,
+      "q1": 3235.456437,
+      "q3": 3263.375623,
+      "iqr": 27.91918600000008
+    },
+    "intertoken_tokens_per_sec": {
+      "median": 4.4826152364,
+      "q1": 4.46819992732,
+      "q3": 4.48428678468,
+      "iqr": 0.016086857360000373
+    },
+    "peak_rss_gib": 3.3350563049316406,
+    "peak_system_used_gib": 4.605613708496094,
+    "peak_thermal_c": 64.692
+  },
+  "interpretation": "G256 ran successfully, but slower and higher observed RSS than normal W8A8 in this protocol; no quality inference. Order not randomized, temperature and DVFS not fully controlled."
+}

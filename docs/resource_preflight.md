@@ -12,7 +12,7 @@ Kết quả JSON và mã thoát:
 - `INCONCLUSIVE`, exit 3: chưa có đủ dữ liệu RAM, kiến trúc ARM64, nhiệt độ hoặc inventory tiến trình.
 - `ELIGIBLE_FOR_OWNERSHIP_CHECK`, exit 0: qua bước sàng lọc tài nguyên, **chưa tự cho phép chạy inference**. Cần xác minh Antigravity đã ngừng dùng board và có phiên đo độc quyền, rồi kiểm tra lại sát thời điểm chạy. Không có khóa liên tiến trình phối hợp với Antigravity nên không thể chứng minh quyền sử dụng board chỉ từ một snapshot.
 
-Mặc định dự trù thêm 4 GiB, nhiệt độ dưới 55°C và tổng dùng RAM dự phóng dưới 6.5 GB SI (conservative; vẫn chờ nhóm thống nhất đơn vị). Đây là giả định kế hoạch, không phải số đo Peak RAM 3B. Điều chỉnh dự trù theo artifact/context/runtime trước mỗi thí nghiệm; không gọi màn hình preflight là bảo đảm chống OOM.
+Mặc định dự trù thêm 4 GiB, nhiệt độ dưới 55°C và tổng dùng RAM dự phóng dưới 6.5 GB SI (đúng trần6.5GB SI trong đề cương gốc, đã đối chiếu09/12). Đây là giả định kế hoạch, không phải số đo Peak RAM 3B. Điều chỉnh dự trù theo artifact/context/runtime trước mỗi thí nghiệm; không gọi màn hình preflight là bảo đảm chống OOM.
 
 Phát hiện ứng viên workload theo tên llama/RKLLM/Antigravity, Python RSS >=256 MiB hoặc CPU >=10% một core. Không thu thập command line, environment hay credentials. Ngưỡng này là heuristic, có thể bỏ sót tác vụ chờ hay tăng RAM ngay sau snapshot; vì vậy vẫn cần kiểm tra quyền sử dụng và theo dõi liên tục khi chạy. Tiến trình mới giữa hai sample làm inventory chưa đủ chắc chắn. Output chỉ giữ process dùng >=64 MiB, CPU >=10%, hoặc tên runtime; quyết định được tính trên toàn inventory trước khi lọc output.
 
