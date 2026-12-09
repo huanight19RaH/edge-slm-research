@@ -1,0 +1,31 @@
+# M3 execution checkpoint — 09/12/2026
+
+## Người dùng đã yêu cầu tiếp tục sau M1/M2
+
+Tiếp tục M3, không chạy lại baseline M1/M2 và không sửa slides theo từng kết quả trung gian. Branch `feat/m3-context-quality`, worktree `C:/Users/ADMIN/.codex/worktrees/slm-m3-context/edge-slm-research`, commit82b0c58 đã push.34tests đạt. M1/M2 và báo cáo16trang/PR7 giữ nguyên; sửa mô tả cooldown bằng erratum419fea6: cảCPU/NPU có gate<55C từnglượt. Raw metrics không đổi. Các snapshot ngay saugate có thể >55C do lấy mẫu sau khi compute bắt đầu; không dùng nearestsample để suy chính xác thời điểm gate.
+
+## CPU context sweep đang RUNNING — không chạy trùng
+
+Board SSHorangepi@100.115.216.86, jobparentPID901555, childđầu901558. Hostsession89818 chỉ tham khảo; actualprocess vàreceipt mới là nguồn trạng thái. Code ở `/home/orangepi/slm_codex_runs/20261209/m3_context_code/benchmarks/`; inputs ở`.../m3_inputs/`; output `/home/orangepi/slm_codex_runs/20261209/m3_cpu_context_v1`. Đọc `sweep_receipt.json`, từng `input_<P>.console.txt`, raw `<input_P>/<Q4_K_M|Q8_0>/` và ambientJSONL. Launcher nohup có lockparent `/tmp/slm-m3-cpu-sweep.lock`; từng child giữ shared `/tmp/slm-research-benchmark.lock`.
+
+Đề cương gốc gọi các mốc là TOKEN ĐẦU VÀO, nên P=512/1024/2048/4096 gồmChatML. Output128 được dành thêm: runtimecontextC=640/1152/2176/4224. Không cắt prompt xuốngC−128 để vẫn gọi làinput4096. Prompt synthetic chỉ đo performance/memory, không phảiquality/retrievaltest. Tokenizerlocal đãhash, vòngdecode/encodekhớp vàserverretokenizationkiểmđộc lập. SourceQwen3B/revisioncũ, haiGGUFhashcũ. T8/TB8,strict0–7,cap1200000kHz,poll0,1warmup+5measured từngGGUF/mốc. Timeoutrequest1800s choinput4K; không dùngtimeout180s cũ. Guard80C/6500000000bytes, before-each-run cooldown55C.
+
+M3 thêm swapbytes mỗi50ms,ZRAM0mm_stat khoảng0.5s trongrun,ambientwholecase1s gồmload/cooldown. Tách logical/compressed/physical. Không gọi systemRAM slope là KV được cô lập; payloadFP16theory36KiB/token, allocator/contextcapacity vàsystemnoise phải phân biệt. Vẫn cần xác minhactualcachetype/backendallocation trước kết luận riêngKV. Sau mỗiinputcase, wrapper hoàn nguyênfrequency; phải đọcprofile/sysfs saujob, không chỉ tinfinally. Đừng compile/chạy NPU hoặc SHA model lớn trênboard khiCPU đang benchmark.
+
+Smoke thực tếinput512 Q4 đã cówarmup+ít nhất1measured, đúng512input/128output/8cores, nhiệt khoảng60–62C. Chưa công bố sweep hoàn tất hoặc fitcurves trước khi đủcả4mốc/haiGGUF. Outputfolderexisting/partial phải giữ; nếu lỗi, điều tra và dùngattemptmới córunIDriêng, không ghiđè hay retrytrùng. OuterreceiptFAILED/INCOMPLETE có thể cònchildcleanup; kiểmprocess trước xử lý.
+
+## Host NPU graph lớn đang RUNNING — không chạy trùng
+
+WSLoutput `/home/qnhat/.local/share/slm-edge-runs/20261209/pinned_w8a8_ctx4608_3b`; env`/home/qnhat/.local/share/slm-edge-runs/20261209/rkllm-env`. Hostsession73304, đọc actualreceipt/process/log. Wrapper có--max-context được kiểm thử; so command gốc chỉ đổi2048→4608, giữdtypeW8A8,calibration24,hybrid0,opt0,3NPUcores,toolkit1.3.1/sourcehash. CPU vẫn tựfloat32. SwapWSLdefault4GiB, không tạo thêm swap hay đổidriver/.wslconfig/ZRAM. GuardRAM được giữ. KiểmRAMWindows/WSL trước các conversion tiếp theo; không dừng workloadkhông rõ.
+
+Maxgraph4608 để dành choinput4096+output128; artifactM1/M2max2048 không đủ mốcP2048+128/4096+128. KhiCOMPLETED thuconvertedreceipt/rawlog/manifest/hash vàoresultsM3 riêng. Chỉ sau khiW8jobkếtthúc, đủRAM và khôngjobtrùng mới convertG256max4608 vàooutmới; không chạy hai conversion cùnglúc. Không nhận compile thành công là inference thành công. Giữ artifactsM1/M2, deploy tên riêng sauCPU boardrảnh. Chuẩn bịNPUrunner mới choP/C/output; hiệnbinarytoken_event_benchmark cũhardcode256/512/128, không dùng nó giảđoM3. Cần sửa cótests, compile khiCPUjobđãxong,giữbinary/hashriêng,guard/deviceRKNPU,1+5lượt vàcountsđúng từngP.
+
+## Chất lượng: đã chuẩn bị, CHƯA chạy/chấm
+
+`datasets/m3_inputs_20261209/quality_inputs.jsonl`,60IDs,15/nhóm; datasetnguồnprimarymix10VI/50EN hashff0328f5… đãkhóa. Không tựđổi sangbản60EN. Prompts chỉ lấyitemprompt,khôngđưa reference/gold vào input. Maxinput320,maxinput+target448, vì vậyquality hiệncó thểdùngruntime512 vàhaiartifactNPU2048 gốc đãđượcverify; không cần chờlargegraph để chạyquality. RespectEOS choquality, giới hạnoutputtheoitem(96/128/160/256), không épignoreEOS128 của performance. Cầnrunner resident thu rawtext/token IDs/stopreason,giữ samplinggreedy/repeat1.1 vàhash/tokenizer/model; chưa córunnerqualityđãkiểmchứng trong nhánh này.
+
+Rubric có numeric/choice/EM-F1/ROUGE/IFEval vàopenresponse1–10. Chỉ chấm metrics được implement/verify; không invent MTBench/faithfulness/hallucination scores. Phầnchủquan cầnmethodjudge rõ,rawrationale vàlabel provisional khi chưa độc lậpreview. Corpus là bộ60câu nhỏ/shortdocument, không đại diện toànkhả năng3B; không tựthay dataset/gold đểlàmđẹp điểm. XSumgold có thể nêuentity ngoài passage, nênfaithfulness dựa trênpassagekhôngchỉgold. Chuẩn bịchấm sau rawcollection,không gọiM3hoànthành khi mới cópromptfiles.
+
+## Tự tiếp tục
+
+Người dùng đã yêu cầu từ đầu tựchờquota/RAM và tiếp tục; kiểm get_usage_limits nếu có,khôngresetcredits/muaquota. Chỉ báo materialcompletion/failure/actionneeded, healthyRUNNING thìquiet. Tiếp tục context+rawquality trên cácnhánh riêng, test/commit/push; không cậpnhật slidesliêntục. KhiđủM3evidence, tổnghợp hạnchếvà planM4; nếugrade/hardwarebịblockerkhônggiảiquyếtđượctrongphạmvi thìlưu rõ vàbáo, khôngloopvôhạn. Stopautomation khiđợtM3đãcókếtquảbàn giaohoặcblockerđãđượcđiềutrahữuích; khôngđánhdấuM3PASSchỉvìhếtquota.
