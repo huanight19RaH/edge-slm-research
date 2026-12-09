@@ -1,5 +1,27 @@
 # M3 raw quality collection — implementation checkpoint
 
+## Q4 actual pilot launched; NPU quality stop-reason observability
+
+After the NPU context sweep completed, Q4 pilot was launched on09/12/2026 at
+16:21UTC, parent1105487, fresh output
+`/home/orangepi/slm_codex_runs/20261209/m3_quality_q4_pilot_v1`.
+Code deployed to separate `.../m3_quality_q4_code/benchmarks`, sourceec41f91;
+the old Q8 code directory and all completed Q8 evidence remain intact.
+Pilot IDs001/016/031/046, warmup256 separate, same registered input dataset and
+per-item caps, naturalEOS/greedy/repeat1.1. Check actualreceipt before any new job.
+When completed, archive/replay-audit and verify restoration before fresh Q4full60.
+
+Inspection of the pinned RKLLM1.3.1 public header finds only callback states
+(NORMAL/FINISH/ERROR), token_id/text and performance counters; `RKLLMResult`
+does not expose a separate finish_reason field. A native resident-quality runner
+must retain raw callback states/text bytes/token IDs and distinguish observed EOS
+IDs, inferred EOS below the cap, and ambiguous EOS-versus-limit at the cap.
+Do not label an inferred reason as directly reported by the SDK. Probe the actual
+runtime in a separate pilot before accepting NPU quality collection. Preserve
+UTF8 byte fragments losslessly (e.g.hex) rather than assuming each token callback
+is independently validUTF8. None of these proposed NPU-quality mechanisms has
+been implemented or device-tested yet; no new quality score is established.
+
 ## Full Q8 raw collection completed; comparison formats remain
 
 All60 Q8 answers have been collected and raw-audited, retained at

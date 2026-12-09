@@ -1,0 +1,32 @@
+{
+  "pid": 1105487,
+  "command": [
+    "python3",
+    "-m",
+    "benchmarks.collect_cpu_quality",
+    "--server",
+    "/home/orangepi/slm_codex_runs/20261209/llama.cpp/build/bin/llama-server",
+    "--models",
+    "/home/orangepi/slm_codex_runs/20261209/board_models.json",
+    "--inputs",
+    "/home/orangepi/slm_codex_runs/20261209/m3_inputs/quality_inputs.jsonl",
+    "--warmup",
+    "/home/orangepi/slm_codex_runs/20261209/performance_prompt.json",
+    "--out",
+    "/home/orangepi/slm_codex_runs/20261209/m3_quality_q4_pilot_v1",
+    "--quantization",
+    "Q4_K_M",
+    "--pilot-ids",
+    "eval_001",
+    "eval_016",
+    "eval_031",
+    "eval_046"
+  ],
+  "deployed_files_sha256": {
+    "collect_cpu_quality.py": "820d92cb7ea1109c9aeea3928b15ebd3128bc973d9f951c57460b3dc2238e7da",
+    "quality_collection_contract.py": "12102616e6bd1618c8f29cae79e450124767c54ad1114d1c1365aa6ad64cbb43",
+    "streaming_cpu_baseline.py": "71aeab65a54e12dc8abaf86de19283d8b37d47618a946011dfdd604ad9199fba",
+    "cpu_frequency_guard.py": "5138d5880cede6f0b16ec11a632d0d7369ace4d65ea11f9773cb738c145f2e62"
+  },
+  "source_commit": "ec41f91"
+}
