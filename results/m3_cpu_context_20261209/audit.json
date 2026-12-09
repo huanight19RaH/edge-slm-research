@@ -1,0 +1,1099 @@
+{
+  "status": "CPU_CONTEXT_RAW_AUDITED",
+  "archive_sha256": "3aecd74417d8d7bb77f79813d3e2e48b96c1af199965fb0ce446e4808681429d",
+  "rows": [
+    {
+      "input_tokens": 512,
+      "requested_context_tokens": 640,
+      "observed_n_ctx_slot": 768,
+      "quantization": "Q4_K_M",
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_s_mean": 33.38193172240862,
+      "ttft_s_sd": 0.06715189716330519,
+      "intertoken_tps_mean": 4.302457043349203,
+      "intertoken_tps_sd": 0.031152265874019307,
+      "peak_rss_gib_mean": 3.692535400390625,
+      "peak_rss_gib_sd": 0.0,
+      "peak_system_gib_mean": 3.140088653564453,
+      "peak_system_gib_sd": 0.0017015893201710968,
+      "peak_thermal_c_mean": 62.846,
+      "peak_thermal_c_sd": 0.6526595590351821,
+      "max_swap_used_bytes_all_runs": 657981440,
+      "max_zram_original_bytes_all_runs": 656781312,
+      "max_zram_physical_bytes_all_runs": 219095040,
+      "case_ambient_peak_system_gib_both_models": 4.344890594482422
+    },
+    {
+      "input_tokens": 512,
+      "requested_context_tokens": 640,
+      "observed_n_ctx_slot": 768,
+      "quantization": "Q8_0",
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_s_mean": 20.682067513186485,
+      "ttft_s_sd": 0.09656851051396352,
+      "intertoken_tps_mean": 3.5808371949108624,
+      "intertoken_tps_sd": 0.03911993817885033,
+      "peak_rss_gib_mean": 4.6357887268066404,
+      "peak_rss_gib_sd": 0.00012112489807318502,
+      "peak_system_gib_mean": 4.345755004882813,
+      "peak_system_gib_sd": 0.002332520654417346,
+      "peak_thermal_c_mean": 65.615,
+      "peak_thermal_c_sd": 0.0,
+      "max_swap_used_bytes_all_runs": 767295488,
+      "max_zram_original_bytes_all_runs": 766414848,
+      "max_zram_physical_bytes_all_runs": 258924544,
+      "case_ambient_peak_system_gib_both_models": 4.344890594482422
+    },
+    {
+      "input_tokens": 1024,
+      "requested_context_tokens": 1152,
+      "observed_n_ctx_slot": 1280,
+      "quantization": "Q4_K_M",
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_s_mean": 68.55301020438783,
+      "ttft_s_sd": 0.13954280020230578,
+      "intertoken_tps_mean": 3.812745325469794,
+      "intertoken_tps_sd": 0.005057414830904333,
+      "peak_rss_gib_mean": 3.7096023559570312,
+      "peak_rss_gib_sd": 0.0,
+      "peak_system_gib_mean": 3.1211700439453125,
+      "peak_system_gib_sd": 0.0021351947998687194,
+      "peak_thermal_c_mean": 63.769,
+      "peak_thermal_c_sd": 0.0,
+      "max_swap_used_bytes_all_runs": 719060992,
+      "max_zram_original_bytes_all_runs": 718139392,
+      "max_zram_physical_bytes_all_runs": 237576192,
+      "case_ambient_peak_system_gib_both_models": 4.3183135986328125
+    },
+    {
+      "input_tokens": 1024,
+      "requested_context_tokens": 1152,
+      "observed_n_ctx_slot": 1280,
+      "quantization": "Q8_0",
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_s_mean": 43.020378527615684,
+      "ttft_s_sd": 0.17138125973974755,
+      "intertoken_tps_mean": 3.262188517226649,
+      "intertoken_tps_sd": 0.010699787429796888,
+      "peak_rss_gib_mean": 4.881623077392578,
+      "peak_rss_gib_sd": 0.00028106579692348753,
+      "peak_system_gib_mean": 4.319462585449219,
+      "peak_system_gib_sd": 0.0012245398070836627,
+      "peak_thermal_c_mean": 66.538,
+      "peak_thermal_c_sd": 0.0,
+      "max_swap_used_bytes_all_runs": 840171520,
+      "max_zram_original_bytes_all_runs": 839106560,
+      "max_zram_physical_bytes_all_runs": 285204480,
+      "case_ambient_peak_system_gib_both_models": 4.3183135986328125
+    },
+    {
+      "input_tokens": 2048,
+      "requested_context_tokens": 2176,
+      "observed_n_ctx_slot": 2304,
+      "quantization": "Q4_K_M",
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_s_mean": 143.6004145437968,
+      "ttft_s_sd": 0.14316311092002934,
+      "intertoken_tps_mean": 3.034914717036015,
+      "intertoken_tps_sd": 0.008681194876486635,
+      "peak_rss_gib_mean": 3.7454872131347656,
+      "peak_rss_gib_sd": 0.00016715165939488712,
+      "peak_system_gib_mean": 3.1242462158203126,
+      "peak_system_gib_sd": 0.006156494522896471,
+      "peak_thermal_c_mean": 62.6614,
+      "peak_thermal_c_sd": 0.4127781486464588,
+      "max_swap_used_bytes_all_runs": 784072704,
+      "max_zram_original_bytes_all_runs": 782651392,
+      "max_zram_physical_bytes_all_runs": 260636672,
+      "case_ambient_peak_system_gib_both_models": 4.360462188720703
+    },
+    {
+      "input_tokens": 2048,
+      "requested_context_tokens": 2176,
+      "observed_n_ctx_slot": 2304,
+      "quantization": "Q8_0",
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_s_mean": 92.80348261339823,
+      "ttft_s_sd": 0.28017523731086896,
+      "intertoken_tps_mean": 2.7047993920532463,
+      "intertoken_tps_sd": 0.0032888045081269192,
+      "peak_rss_gib_mean": 4.8123046875,
+      "peak_rss_gib_sd": 0.00012954253603103752,
+      "peak_system_gib_mean": 4.346798706054687,
+      "peak_system_gib_sd": 0.0033875321473074496,
+      "peak_thermal_c_mean": 66.7226,
+      "peak_thermal_c_sd": 0.412778148646462,
+      "max_swap_used_bytes_all_runs": 865599488,
+      "max_zram_original_bytes_all_runs": 864387072,
+      "max_zram_physical_bytes_all_runs": 294707200,
+      "case_ambient_peak_system_gib_both_models": 4.360462188720703
+    },
+    {
+      "input_tokens": 4096,
+      "requested_context_tokens": 4224,
+      "observed_n_ctx_slot": 4352,
+      "quantization": "Q4_K_M",
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_s_mean": 315.76542146619175,
+      "ttft_s_sd": 0.22381394170880797,
+      "intertoken_tps_mean": 2.1749150609314545,
+      "intertoken_tps_sd": 0.005057929623550729,
+      "peak_rss_gib_mean": 3.8168067932128906,
+      "peak_rss_gib_sd": 0.0004194866325629771,
+      "peak_system_gib_mean": 3.184515380859375,
+      "peak_system_gib_sd": 0.005669895690247457,
+      "peak_thermal_c_mean": 61.5538,
+      "peak_thermal_c_sd": 0.5055479205772693,
+      "max_swap_used_bytes_all_runs": 806879232,
+      "max_zram_original_bytes_all_runs": 805474304,
+      "max_zram_physical_bytes_all_runs": 268849152,
+      "case_ambient_peak_system_gib_both_models": 4.424434661865234
+    },
+    {
+      "input_tokens": 4096,
+      "requested_context_tokens": 4224,
+      "observed_n_ctx_slot": 4352,
+      "quantization": "Q8_0",
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_s_mean": 210.14350914760726,
+      "ttft_s_sd": 0.3120891957829045,
+      "intertoken_tps_mean": 1.9906675271102208,
+      "intertoken_tps_sd": 0.0021086537782014476,
+      "peak_rss_gib_mean": 6.0993293762207035,
+      "peak_rss_gib_sd": 0.014061999322418918,
+      "peak_system_gib_mean": 4.421827697753907,
+      "peak_system_gib_sd": 0.004048650727972414,
+      "peak_thermal_c_mean": 67.2764,
+      "peak_thermal_c_sd": 0.412778148646462,
+      "max_swap_used_bytes_all_runs": 877395968,
+      "max_zram_original_bytes_all_runs": 876036096,
+      "max_zram_physical_bytes_all_runs": 298647552,
+      "case_ambient_peak_system_gib_both_models": 4.424434661865234
+    }
+  ],
+  "raw_file_inventory": [
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/results.json",
+      "bytes": 4729,
+      "sha256": "f073b49eaa65059c69d4eca7d031825710b3b4980c8c7ec3fb55480b055ec2e6"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/cpu-observations-03.json",
+      "bytes": 667993,
+      "sha256": "fa1cb50f147f8b083283e3503a130c00f14b99b76ba94a8132ec89ed4bcba1b3"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/cpu-observations-01.json",
+      "bytes": 667817,
+      "sha256": "81f89585a3ab38b306e79c9adf85b3a697bfbd1526a7c5c037a6e985eb45beeb"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/telemetry-02.json",
+      "bytes": 419197,
+      "sha256": "65c4cb56d83118a53f9b9e5ac87414ced90d012b8c60df4d56c4ff3fb88304c2"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/server.log",
+      "bytes": 11271,
+      "sha256": "f71ad4b0c16998aca9b9d255d516321281577ab9b3cc33dda8bfa7c3ebff9e51"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/cpu-observations-00.json",
+      "bytes": 662888,
+      "sha256": "7052c60237c2f6cd0a78c448b76b55d3530d8d21b10f99cdbf4bf7aee6780dcf"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/telemetry-05.json",
+      "bytes": 418178,
+      "sha256": "7b8504f67b411bfddd0d2214c109f52c0995ca3da2e850b6874fe1b7502092dd"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/configuration.json",
+      "bytes": 20784,
+      "sha256": "2819e51bcf912591782b8bc5cb3124e4dcbfbdad9582b0d93814625f1c4152c2"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/cpu-observations-02.json",
+      "bytes": 667970,
+      "sha256": "1f57b9f3d8152e3a97a404835066c67fcf1533a12b5b8bca305474a39c8421c3"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/telemetry-01.json",
+      "bytes": 417217,
+      "sha256": "bb0cd13de5b12ae5aa7ce967182f16a078f9cbb7e01fffdc892f273e6444eb7c"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/telemetry-04.json",
+      "bytes": 418468,
+      "sha256": "aa4bdb36189d0b86f6646cc068efb2c3a782649acb5e3a31ff31d8435c072e9e"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/events-04.jsonl",
+      "bytes": 31179,
+      "sha256": "51d71e94d66d300575e6afa8f5e0aba5cc3fbd50a41fa7e0e7ae219408c4e5e8"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/events-02.jsonl",
+      "bytes": 31188,
+      "sha256": "c856635901b85f97e9ca3987b1b1098015f94e66f763412ce3dc31391ef3d7e9"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/telemetry-03.json",
+      "bytes": 418170,
+      "sha256": "0927e594e57bbd376ec3f94f37877f6fd41fb651a2c53a764dd3bdc200cec377"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/cpu-observations-04.json",
+      "bytes": 667964,
+      "sha256": "b94d289b003592d419a1b02f3e5742418fa70d4e3fd8ae86e308ed94c6e14774"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/events-05.jsonl",
+      "bytes": 31173,
+      "sha256": "a172da9ba0c8db00730ec43a784e93b6ecee91e662ac335970789dc001b31f0d"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/cpu-observations-05.json",
+      "bytes": 667986,
+      "sha256": "53725fb2462f0731bd4c33e9eec5a9746fe875ca6f0252e4cae458431b6139ad"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/telemetry-00.json",
+      "bytes": 417196,
+      "sha256": "1c48ec9c3109c41dbbacaf0bd9c484e88c2f95645a4eb37b74cced4d86b8f0f2"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/events-00.jsonl",
+      "bytes": 31173,
+      "sha256": "1aaa68786dd8a72915d3ddea7559a45bdff9b0e2dc5ac309d1e0cdbb5aa30b27"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/events-03.jsonl",
+      "bytes": 31182,
+      "sha256": "a6f6470714ca2924d015a45d80341625d2d77fe05ee9eae2d0cb15370f76ab8d"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q4_K_M/events-01.jsonl",
+      "bytes": 31188,
+      "sha256": "d4cdc7b31e69d4e37117f0244a3b85d7e499bf24a06f8d0c11e4ebdd6cc60948"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/frequency_profile.json",
+      "bytes": 660,
+      "sha256": "4c7bbf29d231a4fae1a3a692acba6bade0449117cf8232c86abcd2a03c20174f"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/results.json",
+      "bytes": 4729,
+      "sha256": "3a6840f1ce09f4fc6b7abb817108b465ac0922ad2ceb74de157c31e527d3938c"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/cpu-observations-03.json",
+      "bytes": 533714,
+      "sha256": "6463536a5b25707f61cab96218159f091b6312f8f6becf0244243401abd7f098"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/cpu-observations-01.json",
+      "bytes": 536625,
+      "sha256": "6f04c96e5fa76ca2f5621ca1fa8b9ce84debc07e8348a8f19f52ae56776f2608"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/telemetry-02.json",
+      "bytes": 337053,
+      "sha256": "cd6779840b7ac41eb580d5a7ea9c52fe390f10c510059ce5e27d47c61f2c47b3"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/server.log",
+      "bytes": 11257,
+      "sha256": "d00033b2b42d3b5f947669981a2ab41223ad76055c5beac7d9af38a88e4d6134"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/cpu-observations-00.json",
+      "bytes": 535635,
+      "sha256": "72c4409d0d6904c2f47397f9e2b91d6aa5c88bbb7cd437505f76063a39f75981"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/telemetry-05.json",
+      "bytes": 337644,
+      "sha256": "499550f5768e559568fcfb20a956ffd227ac30cee6e071248599376b54abf33b"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/configuration.json",
+      "bytes": 20778,
+      "sha256": "e58c9df3dd152a0d514c3fe30988c4a2390df15d41102b9b1e058bd1d77e85dc"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/cpu-observations-02.json",
+      "bytes": 537069,
+      "sha256": "86abba5d7c61b5b0c655f25d303b0d6d78daab65a6db06573a74115690a16cc2"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/telemetry-01.json",
+      "bytes": 337069,
+      "sha256": "309d256dd14b602f568ab2397c74c8611509d0b5212f03ba8a6570ad7b04b3fd"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/telemetry-04.json",
+      "bytes": 336313,
+      "sha256": "aaac93552ac4957987d4837d5fa24f15d3eaeb9db3f222f3b03009e9e0a7cae7"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/events-04.jsonl",
+      "bytes": 31192,
+      "sha256": "3b3e1f1e6570ab188152d3e41dddd28487277589bb187a8d0a20093631db25cf"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/events-02.jsonl",
+      "bytes": 31193,
+      "sha256": "29fcea7036136e52df40f50ab38e36a2800a04b8f3918d521de263b7371e1c77"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/telemetry-03.json",
+      "bytes": 336119,
+      "sha256": "c5c620e0da7fb4a6bdd1af3ace6ed815fca4de2880f6fef834196143dbf998cf"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/cpu-observations-04.json",
+      "bytes": 533734,
+      "sha256": "6c73e4a613ec27d481542a50d4f0618b9ee54c7177fa5a301066134c4ef2f5eb"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/events-05.jsonl",
+      "bytes": 31174,
+      "sha256": "c671731bcb284a5e6c52c744a4532c52e7c2c98a1b38d62aefa8c3c5c7f7a9e6"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/cpu-observations-05.json",
+      "bytes": 537075,
+      "sha256": "a4abca7dffd92117afe564098edd1d84b878bf6b1340211f285d6f019db5d514"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/telemetry-00.json",
+      "bytes": 337981,
+      "sha256": "7ad3c8ae2c98efd65dc6f7190d1c022c50e8a4f72709e23207c5b64130ed815f"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/events-00.jsonl",
+      "bytes": 31189,
+      "sha256": "efbbb7ec7a1e34073110a69b3c5e19428667c0f06e9f79147482797809c550e8"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/events-03.jsonl",
+      "bytes": 31182,
+      "sha256": "7ef6d175229fcca47516a5595bb25c42c546e14b886da340f5f1aef920beeeec"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024/Q8_0/events-01.jsonl",
+      "bytes": 31189,
+      "sha256": "ebd7b2666c4c7c2d94ed7383c1794a9ed6e78c0ebfdeb3474687239a4eb255d4"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048.console.txt",
+      "bytes": 7703,
+      "sha256": "50c9280adac52890cc81cabac06bf042db9dd026363b76eacff986b9ab024752"
+    },
+    {
+      "path": "m3_cpu_context_v1/sweep_receipt.json",
+      "bytes": 4548,
+      "sha256": "82875418a6fb5f6ed35fd2d93365125537b5f66e831ac61442eb70e5a4671b33"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/results.json",
+      "bytes": 4767,
+      "sha256": "512abe9d02795c55e72f097331f49f106a259bdc4a94d08c2c09d6ba17062755"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/cpu-observations-03.json",
+      "bytes": 2455040,
+      "sha256": "5129dfa5de2484a0773afffdd95f93ffebd0d26eff2d060bc4814ee82ae68204"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/cpu-observations-01.json",
+      "bytes": 2450379,
+      "sha256": "bbbbc77b328d2db428688c55746085dfe3e4c30206767e8bdbc8454fc08dfc82"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/telemetry-02.json",
+      "bytes": 1531825,
+      "sha256": "0bc515333e303414a649b769f13457e79bd6347f9659395859abb444d3895764"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/server.log",
+      "bytes": 22570,
+      "sha256": "06733003ceddf30ec3779600c7f917928bb6d20843fa7c67017b55e4b5b19aa5"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/cpu-observations-00.json",
+      "bytes": 2448477,
+      "sha256": "120c1b99ea122ddf83ef359ee8867a7a2725be97bf06e1c1b6d3db9882cf737c"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/telemetry-05.json",
+      "bytes": 1532279,
+      "sha256": "c6a5c6b07cab91965b7eda68f789390a547ec30d6401492cb43940b9bdb9ddb1"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/configuration.json",
+      "bytes": 76720,
+      "sha256": "c5d59dacb5ae91f92479e7e9d6e8de8134b1fd04a92b33a5fc5c06c1fd087c08"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/cpu-observations-02.json",
+      "bytes": 2451203,
+      "sha256": "7ae832a2ba981edba5a891f44a55ebca999ede6301affead3072f70c9f73746d"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/telemetry-01.json",
+      "bytes": 1531781,
+      "sha256": "5d9e9cd625cb3af876ce57be942a6a8c0cea0871bd38a03f2e0bc5c170620b1e"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/telemetry-04.json",
+      "bytes": 1531360,
+      "sha256": "cf772dee6ae234468d6e0126bf4d4ef50f865c650db6af29ca258b8d8698556b"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/events-04.jsonl",
+      "bytes": 50355,
+      "sha256": "89e46c876af41ba2c16dc48bfb6afec2485971f01ed523cdecff0482ca81c3d2"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/events-02.jsonl",
+      "bytes": 50370,
+      "sha256": "b9aeff982f6c72a423717c2d25c822100769a01901f680214534bba576d1b22d"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/telemetry-03.json",
+      "bytes": 1532087,
+      "sha256": "a58d70b234fe68af2a8c0baa3dbd20ed0cdcb0669d1fb1423af40b220996df42"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/cpu-observations-04.json",
+      "bytes": 2456247,
+      "sha256": "c4bb7c8660f94bbbb81009b840e1a9837182a85eb89fdfaf640658366df66831"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/events-05.jsonl",
+      "bytes": 50354,
+      "sha256": "34aa0092017637c3586f70d21f8cf103a4fdae6a9429e35b0386ed16bb575c49"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/cpu-observations-05.json",
+      "bytes": 2456234,
+      "sha256": "69769a2448efc1dd41548e5e22e7869431740a5f479e0091bfedfe9062eb89e0"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/telemetry-00.json",
+      "bytes": 1532549,
+      "sha256": "e11a710b47b8b986b9929e619bec4529f63acccb8b1bb8fab8f97e1c76fb9336"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/events-00.jsonl",
+      "bytes": 50370,
+      "sha256": "62320d1a20b13c9b5dc032f141b92729cb716f74d4e455a70ae6bba142e7fcd8"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/events-03.jsonl",
+      "bytes": 50369,
+      "sha256": "c4532305f891072ce18e9b4471d0370ebce26e778a7b9e2f770c13bfbbd3bec6"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q4_K_M/events-01.jsonl",
+      "bytes": 50365,
+      "sha256": "1a96f303a23bb9a41fea44c577f351fd7d9a9915910228730a665499595f32d9"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/frequency_profile.json",
+      "bytes": 660,
+      "sha256": "4c7bbf29d231a4fae1a3a692acba6bade0449117cf8232c86abcd2a03c20174f"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/results.json",
+      "bytes": 4776,
+      "sha256": "daa42a3f93f7f18933a566e4b1ca707437fcacc1fc0f340e19672b8ad96e3418"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/cpu-observations-03.json",
+      "bytes": 1789741,
+      "sha256": "64cc7b190dba44ab6baf7ee7412b1d9e5cf121c76b4753f87907de4652b6ceb4"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/cpu-observations-01.json",
+      "bytes": 1789137,
+      "sha256": "f734bf05b4ae0d8af82511960ee4cae77b6490982681a2ebf7919826bf5a6c01"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/telemetry-02.json",
+      "bytes": 1127193,
+      "sha256": "8d28ae69dc593f06e186485fc54186a6e5a8be46b4159b191a05592fc0c20992"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/server.log",
+      "bytes": 23183,
+      "sha256": "37a0efae3d12452e9599d813079d6df2e88403bc0b2c449d4545556efb334793"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/cpu-observations-00.json",
+      "bytes": 1787284,
+      "sha256": "811e01734f62c74ddc0d90cc21a88d3b28afbc2241cf864dc7982c1bccd878b9"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/telemetry-05.json",
+      "bytes": 1130698,
+      "sha256": "422e38ce34270669996efadcc5a223420150b51b78ca323f2867b354aa9a0c62"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/configuration.json",
+      "bytes": 76714,
+      "sha256": "6a06b36aa7f953dd37795135fcbc5d4542b68b63f0d76188e03e2f1d5843119f"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/cpu-observations-02.json",
+      "bytes": 1789128,
+      "sha256": "e016fa4d3ae66ac9e40cd2ddf41fef8e9dc06f4b71f8a72ec7632c39420a3571"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/telemetry-01.json",
+      "bytes": 1128838,
+      "sha256": "1e56a2d244c402ec335a51728df20186dcae556266173a38d3c6ec0e2770db86"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/telemetry-04.json",
+      "bytes": 1128783,
+      "sha256": "0babe60c1330972e43ff1816c4069ef51315bc29faf95da236c8a00c919c45fd"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/events-04.jsonl",
+      "bytes": 50379,
+      "sha256": "3eb4add7ff198f27281e1b9e3064db0fd053182cc4af666a674853d34f0c80b8"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/events-02.jsonl",
+      "bytes": 50384,
+      "sha256": "d2884a294b322e85d8c3b3cdafe256e26842c7afb98e7e3483a874e857f38f60"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/telemetry-03.json",
+      "bytes": 1127962,
+      "sha256": "4bd0fe7a5251dc6278ff4075245d6436e3e5ad206b0f49f14eb80241d58e5e76"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/cpu-observations-04.json",
+      "bytes": 1791995,
+      "sha256": "a9ce887ced8139810386af6df771c507222e36c256bf0a24a03a217911a47e52"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/events-05.jsonl",
+      "bytes": 50390,
+      "sha256": "adc12e821eb1291eb1a43826bbe6c3bec24a12e7bf9e22fcdd2e4c856d8ae9bf"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/cpu-observations-05.json",
+      "bytes": 1796766,
+      "sha256": "416070d2c68c260f49ae45a789f96bc8b191969ff241d19279c4c56894471a8a"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/telemetry-00.json",
+      "bytes": 1128570,
+      "sha256": "869301595fae028502dcc3cb22729b3a5bd3f82a195015168b9eb13e5e5d470f"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/events-00.jsonl",
+      "bytes": 50375,
+      "sha256": "3921fc37893d3eea092d8e37f187fe738c126e92ab32b3a11da6247180e2f8da"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/events-03.jsonl",
+      "bytes": 50373,
+      "sha256": "50514b9ec9f9eee4c64864fdc27c1390933f18925a9f6cec998fe77b90e2666d"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096/Q8_0/events-01.jsonl",
+      "bytes": 50375,
+      "sha256": "5f0588a505226eb1fa3848236cc4b9c11f8cd68902425638e8d53f021e68605b"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512.console.txt",
+      "bytes": 7649,
+      "sha256": "5c7df27c61b871a6d5c5ef5ad893e389af71eea502694af44c1087fc21db2280"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/results.json",
+      "bytes": 4769,
+      "sha256": "3422a306f1c9d00ca80375ec713c6a0b8321c512dcfc4cec0079b0b9252cc83b"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/cpu-observations-03.json",
+      "bytes": 1218483,
+      "sha256": "77d774c9565bb649c64ea8b408cf4cf11c48ed54ccbfe1958528c2ee29d24d98"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/cpu-observations-01.json",
+      "bytes": 1215127,
+      "sha256": "565ac51fe22abfd725fe262a2539ab0c209f1cceaf8b5bf8ab12a1a812d471e7"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/telemetry-02.json",
+      "bytes": 760095,
+      "sha256": "68889a4151723d4c1dd513dc4cd25154072b8a2881e3b86fae81b8883532779c"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/server.log",
+      "bytes": 14832,
+      "sha256": "1de241acaf40bbc8c3b0806e7e229dcbafbb092041c41e1a51854f6d17660e38"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/cpu-observations-00.json",
+      "bytes": 1216568,
+      "sha256": "909bb957a53696a855dece3b7fa3fc905efbd6b2e918ac68b0a07b6ee0c5426b"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/telemetry-05.json",
+      "bytes": 760274,
+      "sha256": "e7a32eea5198cc0b9e9c67abe5eafe46089f45259375948738bb0db6d670aca4"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/configuration.json",
+      "bytes": 39434,
+      "sha256": "fe7c59816fceaf971a4d921c3cee4e3bbb93f0977ba6610148e1a00cca1197b1"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/cpu-observations-02.json",
+      "bytes": 1215127,
+      "sha256": "7c52e1edfc85ceb5668c9e5a0567aba416f5004e4decb59da855a2b570d17b79"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/telemetry-01.json",
+      "bytes": 759444,
+      "sha256": "2d5a9f793f294b00aeece1f201bffa88c37de4b3f503ab342344a6a425771160"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/telemetry-04.json",
+      "bytes": 760197,
+      "sha256": "5cfe68e46cab92b39c6815c0d2f8652c113f7a1271f51fe5d8f54e5bdda10cd5"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/events-04.jsonl",
+      "bytes": 37666,
+      "sha256": "dad4f63a220e744685ff9252d8d9a2694364e3b69b753d2d450166a69f57b4ce"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/events-02.jsonl",
+      "bytes": 37668,
+      "sha256": "16aedcbcb88270542b93f18952f3e2c56022f5fc217014ddb872a7041bb080d6"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/telemetry-03.json",
+      "bytes": 761658,
+      "sha256": "c7b81cb855fba84fd9e4af2d409582ffcc8896276154cd0956f62f3df8b006fb"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/cpu-observations-04.json",
+      "bytes": 1215128,
+      "sha256": "8feaa9a715fe262860269c812e03c654829312e8a3c6fb4f40d3b5a981b91000"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/events-05.jsonl",
+      "bytes": 37672,
+      "sha256": "3c8cf23b190fbf8b857855831c59ee2cdb9e4aae70d6518a26603c9d19f1908f"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/cpu-observations-05.json",
+      "bytes": 1215868,
+      "sha256": "639741ac1564477cc5f159939aeb9c476f9978c5e1a101e6593c8fc7bc0f0baf"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/telemetry-00.json",
+      "bytes": 762296,
+      "sha256": "7c6dfc6a899a2305a930ce3181ade0f4dfefde1530ccd3e1d1a2d7e439f0bbe1"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/events-00.jsonl",
+      "bytes": 37669,
+      "sha256": "0854e814726655869729a60d9dca284c5620c3b285f9007cbd136b425b97674e"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/events-03.jsonl",
+      "bytes": 37669,
+      "sha256": "cc36dabddf134df1baf9a8cf89ec73e82a7492cf7fe5e3c2ece103c0e34259b7"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q4_K_M/events-01.jsonl",
+      "bytes": 37680,
+      "sha256": "9754722dd7e800ae4d7c7511769addd15411b586c3a64af662bd93226932f4f4"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/frequency_profile.json",
+      "bytes": 660,
+      "sha256": "4c7bbf29d231a4fae1a3a692acba6bade0449117cf8232c86abcd2a03c20174f"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/results.json",
+      "bytes": 4752,
+      "sha256": "3fbbbc9b17cc8d4a4a8e952e861537074ff3575df4dfcb1a85e5e93d4c3e4d4a"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/cpu-observations-03.json",
+      "bytes": 913032,
+      "sha256": "c07836a25bdb4e24b20e6228981c7ebe321fa825ce4217a267df0d5c4ad8bb76"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/cpu-observations-01.json",
+      "bytes": 913017,
+      "sha256": "719b062a5fd2d6f340fbf2577d4a5d7f5700a05ea0b9d9bfdcd5c3651ffdb7bb"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/telemetry-02.json",
+      "bytes": 574425,
+      "sha256": "3ceba212d9849c99a8c4eb156f90ac66d8bcfc3d0cb0f43aa4dad5264a4f1456"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/server.log",
+      "bytes": 15454,
+      "sha256": "cf85492551302868834181d02846517e2f36ee52b5428bc15c377033df15163b"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/cpu-observations-00.json",
+      "bytes": 911136,
+      "sha256": "5bf67d96776a2016060bc0a5563dbbf464a90b4637d97e84f8cb60c2e547bf98"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/telemetry-05.json",
+      "bytes": 573921,
+      "sha256": "a5a08feb5c8a0d9a486d158cbfe425236ead5f6eaa2b5ac454dacfef57c1fc8b"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/configuration.json",
+      "bytes": 39428,
+      "sha256": "396fb5ec1b913cca7dfd614e4581aecf5a6f5dca0d5df3885066ea5b39cf2516"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/cpu-observations-02.json",
+      "bytes": 913033,
+      "sha256": "d82ff38add8eba22192e44aa9caec6d4984fc99040431d970e5349e107b93122"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/telemetry-01.json",
+      "bytes": 575834,
+      "sha256": "43d8b0421e8aa0f6b68e0b2a9ab6b606313e3752ccc4b1f1d1f65cadfbefbc38"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/telemetry-04.json",
+      "bytes": 576410,
+      "sha256": "69065c01e9a5cdc16a4b8195bc3b30c20829bd84b56394f4fab5e420665290b7"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/events-04.jsonl",
+      "bytes": 37641,
+      "sha256": "92a8de67a6ffcd8f1947c9fae1d05d40b42268f712bae3202cb766b8ec586695"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/events-02.jsonl",
+      "bytes": 37644,
+      "sha256": "964204f2bb7bad1742087ada4fbfd3971cfe3959737faa7ca176d7c7e34e9555"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/telemetry-03.json",
+      "bytes": 575048,
+      "sha256": "34926e7fd1200f8dacca2b1ba37b51fd20fc344305ca231c17f3c80a04065994"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/cpu-observations-04.json",
+      "bytes": 916375,
+      "sha256": "455a89a40e113753978c1c0a66ad5a8ae01f8b787bf7d9d90f1259d2eede01cc"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/events-05.jsonl",
+      "bytes": 37636,
+      "sha256": "edff12554d0215a9704d786010623eda5da3d2c18c9eb543222f45f1831f0301"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/cpu-observations-05.json",
+      "bytes": 909665,
+      "sha256": "3e90a4c1b2628f8380fb6fc8193ffa23c60307e86511de00613f3b2809dde816"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/telemetry-00.json",
+      "bytes": 574609,
+      "sha256": "0dd5fe1fb81674f6bdeaee26dba4194682df189a0e0a3c14aced9ba004ed4034"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/events-00.jsonl",
+      "bytes": 37633,
+      "sha256": "2da58a4460e06a9f64c7ee14b3ab273720b86dbaecd728326509c8156728952c"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/events-03.jsonl",
+      "bytes": 37643,
+      "sha256": "39c9233310117def1c2eda556ba2ee00a54998651bd8bd8ef7c7e7bd903d3cd6"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048/Q8_0/events-01.jsonl",
+      "bytes": 37643,
+      "sha256": "008eae529b703d2a7077dec1f45bb5707faa639b010a1b9e5775e71ad10937de"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_2048.ambient.jsonl",
+      "bytes": 555748,
+      "sha256": "bb11adcb2603f32b6b9247cdff6defeb897bb915e84b9e06f14294c4df3e08bf"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024.console.txt",
+      "bytes": 7640,
+      "sha256": "d464553b1125aceb3f093dc692cb76d54ae762bb3c2698f611574c5a59a54641"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_1024.ambient.jsonl",
+      "bytes": 336389,
+      "sha256": "d1b085c142f137b05bf48d17388e2daed8f54d47b8fce1f0fedcf1783a6da853"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096.console.txt",
+      "bytes": 7725,
+      "sha256": "dcafa4fd60ca386f53faa1da4b5c5a307bcdd25776c0ea6a8b1dbd1f881bf754"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512.ambient.jsonl",
+      "bytes": 223789,
+      "sha256": "806981f2a322585b44eff8f0b16441b6f12a3bdf993ddd33bd9b822a2fb741e8"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_4096.ambient.jsonl",
+      "bytes": 1050424,
+      "sha256": "c64a3cc5ca0495d8dde61d096d6afc7d82cc270830420d33a443afc9ebbf9bd5"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/results.json",
+      "bytes": 4729,
+      "sha256": "9fbe9f419c8a2b2a263350c146510ac703b3619d3b5cc69e9228d2afa358b8e7"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/cpu-observations-03.json",
+      "bytes": 412878,
+      "sha256": "22fad25df50ebb73c3b59cfe4d79fb81fc3a50bbaff6ed5c12b27dd4348dbbd1"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/cpu-observations-01.json",
+      "bytes": 412114,
+      "sha256": "8236f3577bc48a51c31a19862e7b82acbb123c9bb1565ebc9d662bbee43c9c68"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/telemetry-02.json",
+      "bytes": 260786,
+      "sha256": "0d47f813babd0001b6598da82e4ee13d60805802e1cd96407b8015d00e2eb93b"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/server.log",
+      "bytes": 9492,
+      "sha256": "9706120b5cdc7315a922e3693609afb28e01530b9a77c23b29385ae7203b2601"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/cpu-observations-00.json",
+      "bytes": 415076,
+      "sha256": "fc820629399d5362688c91615147dc4a8a7b979822ce7ae98fd917ac2a95e7ac"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/telemetry-05.json",
+      "bytes": 259439,
+      "sha256": "7a34aaa5895ddd578603634e9721bf4d272d6c75d7d679ebe6d6cd0ec36fece5"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/configuration.json",
+      "bytes": 11461,
+      "sha256": "e9006aa91ab6942c85b877833995644e6fdf4ded015e678f59ff5ebd4c568475"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/cpu-observations-02.json",
+      "bytes": 416235,
+      "sha256": "0e85e240dad62115c80300e4773d4af5212d3b9bfa1950ef499efaa11340b49a"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/telemetry-01.json",
+      "bytes": 257680,
+      "sha256": "42fffaf7073f0719cb6ac0ccc0e649504db94b46c8d0f94ada4304e404fa8a2b"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/telemetry-04.json",
+      "bytes": 258870,
+      "sha256": "ccac06298b962382fb7723e485f95db3fbaaddd08c1c69ee2c9cfc8785bc7241"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/events-04.jsonl",
+      "bytes": 27826,
+      "sha256": "3d01398964c3d7b0ba1409df781c035c32696ef299ed5ab561ce6aebed135c7f"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/events-02.jsonl",
+      "bytes": 27829,
+      "sha256": "7b6c7d1026a44d99b0fd275724317516c1a1b8ffe7a2638f5982a02fdf9bce1a"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/telemetry-03.json",
+      "bytes": 259096,
+      "sha256": "8a4edd6a4bcbd9757b6dc9db048bae295c536f472f55360ef3c074f6d4ec3fb2"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/cpu-observations-04.json",
+      "bytes": 412863,
+      "sha256": "42090fc1e738ec6b09232edf597611b5c0d2bcef29d97a1e58dcac84e9ca2e16"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/events-05.jsonl",
+      "bytes": 27839,
+      "sha256": "99d67726aaf41b67209af5bff9ed97a6f948a59d501c29cc5c96526c6049a108"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/cpu-observations-05.json",
+      "bytes": 412874,
+      "sha256": "1ec3414547984f05108602cd4ad91fe0c069b21ba8834eddfa9bf6e0eef1f901"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/telemetry-00.json",
+      "bytes": 261689,
+      "sha256": "e0671a809d8659685dc56ad51cd437d2944500a6bf97690da0290890131e7b09"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/events-00.jsonl",
+      "bytes": 27834,
+      "sha256": "1f62a1b9a6fc4ce9b5c7af0088707ac0e527a9951b796d3ffee15569b2b87aed"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/events-03.jsonl",
+      "bytes": 27844,
+      "sha256": "a15854872507d3e8df1d812b3d05bd0d4500f0e994a76aaea5e1bd58e4b02940"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q4_K_M/events-01.jsonl",
+      "bytes": 27840,
+      "sha256": "003b4d8e12c734fd38ddcdcf3385d86778f81201b9b9d3f37e8121bf28a3d94e"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/frequency_profile.json",
+      "bytes": 660,
+      "sha256": "4c7bbf29d231a4fae1a3a692acba6bade0449117cf8232c86abcd2a03c20174f"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/results.json",
+      "bytes": 4738,
+      "sha256": "e9273f5272048e5149d5e7b49f923809d750269af2d18c52a2f769cd2f0c1418"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/cpu-observations-03.json",
+      "bytes": 372594,
+      "sha256": "d540ab2bef267d3cb07c33d92e0d7acfb7d7cc79858e85948761d6bdbdadcc65"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/cpu-observations-01.json",
+      "bytes": 365097,
+      "sha256": "d706cf99b270c550a1bac94f224cfe06469fc8cbe214a83f7cc6a719e2308646"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/telemetry-02.json",
+      "bytes": 230209,
+      "sha256": "941b682acb729683caa3469ebc4932b0a4644e14e766748aa296c8710896c498"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/server.log",
+      "bytes": 9490,
+      "sha256": "f27c34ed05af44e711e501d4301dcfa08f6a7385eba9df424c8f3f4b98eeb210"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/cpu-observations-00.json",
+      "bytes": 378242,
+      "sha256": "c49a0cb16dda2f9cdc34ddeca42817f8cbf28012bf17cfcb0c4afc3cf4c6356a"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/telemetry-05.json",
+      "bytes": 229599,
+      "sha256": "506fea9b63752a50fde4ef672d209d1e877af0b38034d0e9c8d555f18bdd20bd"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/configuration.json",
+      "bytes": 11455,
+      "sha256": "d6020c83df742a6727445724003e920c873723c2e2a2c2ede2e8f68d87d6558a"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/cpu-observations-02.json",
+      "bytes": 365841,
+      "sha256": "c14bc2a2b95aa21bc4c8a4c06d6dee6f5cd58ba325c5e0a86ebf44ba41c92b1c"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/telemetry-01.json",
+      "bytes": 230436,
+      "sha256": "f691a51641bfeca1f0095219a4ea25f2054e7a2a2290012ad3a5dcaf070b3a27"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/telemetry-04.json",
+      "bytes": 230817,
+      "sha256": "7fbd87ab24f2bd0836cfa19a0b11aae61e4f69ceff61417aea2b7d0899d568d1"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/events-04.jsonl",
+      "bytes": 27911,
+      "sha256": "4c826d4c5887ee87d9bc56800cf42557fcf153e89812c56083acc3baec29f175"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/events-02.jsonl",
+      "bytes": 27891,
+      "sha256": "d88a598a0816ad53d4e22d873b246d8fddfc9691031962058fad94c460a56525"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/telemetry-03.json",
+      "bytes": 233656,
+      "sha256": "9e34db5de9d99d2402c2d5e5cf61fbd6def19f564eb1bf7b16af29bbe81f731c"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/cpu-observations-04.json",
+      "bytes": 365889,
+      "sha256": "aa7a0d744be0f0722cf916e1ec654441d27d47c890ff0779b2588d93cc84ac8f"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/events-05.jsonl",
+      "bytes": 27884,
+      "sha256": "b393777606542227b21072c242707ca8b22139f482d90c4d03089d5b5fe72d63"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/cpu-observations-05.json",
+      "bytes": 365883,
+      "sha256": "1b0e23d2ad8049acff6e86df6dd2ccdaec96590d74548ccd59fd1bbe5f882be9"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/telemetry-00.json",
+      "bytes": 237474,
+      "sha256": "c3806d89818bfcc04d41a302a9d58d64643b1e25a368b8a0fb9452f79fbb4bcd"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/events-00.jsonl",
+      "bytes": 27888,
+      "sha256": "56d449564070706d069e8c3f8b0cabdfb3b9695835a88ba3dafa9a82bb6d7f65"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/events-03.jsonl",
+      "bytes": 27890,
+      "sha256": "3621f113b80cf1da06fba885fedc65779dada11a4b722df1a26e74f440207cba"
+    },
+    {
+      "path": "m3_cpu_context_v1/input_512/Q8_0/events-01.jsonl",
+      "bytes": 27891,
+      "sha256": "19275abff43c1c189f32c1fb09ddd7da0a8b963e83fec231034157d4f0ec9311"
+    }
+  ],
+  "limits": [
+    "Input bins include ChatML; output128 is reserved separately.",
+    "Actual llama n_ctx_slot is padded above requested context; recorded per case.",
+    "RSS/system peaks include model, allocator, mapped pages and unrelated system activity; not isolated KV.",
+    "Cache element type/isolated allocation not certified by these logs; 36KiB/token is theoretical FP16 payload.",
+    "Synthetic repeated prompt measures performance/memory, not task quality.",
+    "1 warmup excluded; means and sample SD use five measured runs. No inferential confidence claim.",
+    "Whole-case ambient peaks span both models; per-run peaks have separate scopes.",
+    "Cooldown calls are in deployed source; nearest telemetry does not timestamp exact gate crossing."
+  ]
+}
