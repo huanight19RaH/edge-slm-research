@@ -1,5 +1,15 @@
 # M3 execution checkpoint — 09/12/2026
 
+## Cập nhật 10:21 UTC / 17:21 giờ Việt Nam
+
+- CPU sweep vẫn RUNNING: input512,1024,2048 đều COMPLETED (Q4/Q8,1+5 mỗi cấu hình); input4096 đang chạy Q4. Parent901555,child920419. Chưa tổng hợp/nhận toàn sweep hoàn thành. Board MemAvailable4679MiB tại lần kiểm tra; không thêm tải trên board.
+- W8A8 context4608 đã COMPLETED, exit0, artifact3757301708bytes, SHA256 `18fb375c37e5973b1b61082071875fe255351e157112820b670b8b046dbfb16d`. Đã kiểm hash artifact và lưu receipt/log/manifest ở `results/m3_npu_graphs_20261209/w8a8_ctx4608/converted/`. Chưa deploy hay chạy inference.
+- G256 context4608 đã bắt đầu sau W8 kết thúc, outputWSL `/home/qnhat/.local/share/slm-edge-runs/20261209/pinned_w8a8_g256_ctx4608_3b`, wrapperPID36670/child72280, hostsession27114. Receipt còn RUNNING. WSL available599MiB, swap124MiB tại10:21UTC; guard đang hoạt động, không tạo swap mới hoặc chạy conversion khác.
+- NPU variable-context source/header/Python wrapper đã push `9a44c90`; 37 tests ở suite trước đạt. Host parser6cases và fullC++ syntax-only với header SDK đạt; chưa compile/link ARM hay đo NPU. SourceM1 giữ nguyên; binaryM3 phải tên/hash riêng, đợi CPU sweep xong.
+- Quality pipeline có worktree riêng `C:/Users/ADMIN/.codex/worktrees/slm-m3-quality/edge-slm-research`, nhánh `feat/m3-quality-collection`, đã push `053695b`. Request/SSE contract có9tests, selected regression29tests đạt. Xem `docs/m3_quality_collection_plan.md` ở nhánh đó. Chưa có resident collector hoàn chỉnh, real-stream pilot, rawquality hoặc scores. Cần tiếp tục implement runner rồi kiểm actualEOS/stop/counts; không gọi synthetic fixtures là xác minh inference.
+
+Các mục RUNNING bên dưới là launch checkpoint trước cập nhật này; dùng trạng thái mới ở trên và actualprocess/receipt khi tiếp tục. Không khởi chạy lại W8 conversion đã hoàn tất.
+
 Lịch M3 đang ACTIVE: cbe294bb-5b61-43bc-a258-921daa3a5a9f, mỗi giờ trong chat hiện tại; đã kiểm tra config persisted và targetchat. Lịch M1/M2 cũ b44da5c5… đã được API xác nhận deleted ở lượt mới này; không dùng lại lịch cũ hoặc tạo lịch trùng. Xem automation_receipt.json.
 
 ## Người dùng đã yêu cầu tiếp tục sau M1/M2
