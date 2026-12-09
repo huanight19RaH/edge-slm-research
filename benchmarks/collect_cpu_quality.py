@@ -1,4 +1,4 @@
-"""Board-only resident Q8 raw quality collector. Pilot before full collection.
+"""Board-only resident Q8/Q4 raw quality collector. Pilot before full collection.
 
 No scoring. Uses a fresh output directory and never resumes partial attempts.
 The shared device lock covers hashes, loading, warmup, collection and cleanup.
@@ -21,6 +21,16 @@ from benchmarks.streaming_cpu_baseline import build_server_command, parse_zram_m
 INPUT_SHA='180a8698b57f230305c2323b7817dd68d8e871b2981faa36981bb357404585d3'
 SERVER_SHA='13233cc9f27b5c894f64411fa1a09440e901b87529acfb5bc442351fcf928f97'
 Q8_SHA='0c3a409bf4b3dc0c0c0b93aa774584effe716d398047fd8fa1a0fd53ddd1a3c2'
+Q4_SHA='ae06d8ef12ad18a927cfa1667110f3311a8833518a937158ce16c26324808885'
+
+
+def select_quality_model(models,quantization):
+    expected={'Q8_0':Q8_SHA,'Q4_K_M':Q4_SHA}
+    if quantization not in expected:raise ValueError('Unregistered quality model')
+    selected=[m for m in models if m['quantization']==quantization]
+    if len(selected)!=1 or selected[0]['sha256']!=expected[quantization]:
+        raise ValueError('Missing, duplicate or unpinned quality model')
+    return selected[0]
 
 
 def sha(path):
@@ -109,6 +119,7 @@ def main():
     for name in ('server','models','inputs','warmup','out'):p.add_argument('--'+name,required=True)
     p.add_argument('--pilot-ids',nargs='+',help='Explicit subset; receipt remains PILOT_COMPLETED, never full collection')
     p.add_argument('--port',type=int,default=18081)
+    p.add_argument('--quantization',choices=('Q8_0','Q4_K_M'),default='Q8_0')
     args=p.parse_args()
     import fcntl
     import psutil
@@ -135,10 +146,8 @@ def main():
                         raise ValueError('Unknown or duplicate pilot IDs')
                     items=[x for x in items if x['id'] in args.pilot_ids]
                 models=json.loads(Path(args.models).read_text())
-                selected=[m for m in models if m['quantization']=='Q8_0']
-                if len(selected)!=1:raise ValueError('Expected single Q8 reference model')
-                model=selected[0]
-                if model['sha256']!=Q8_SHA or sha(model['path'])!=Q8_SHA:raise ValueError('Q8 hash mismatch')
+                model=select_quality_model(models,args.quantization)
+                if sha(model['path'])!=model['sha256']:raise ValueError('Quality model hash mismatch')
                 if sha(args.server)!=SERVER_SHA:raise ValueError('Pinned server hash mismatch')
                 warmup=json.loads(Path(args.warmup).read_text())
                 if len(warmup['token_ids'])!=256:raise ValueError('Expected separate 256-token warmup')

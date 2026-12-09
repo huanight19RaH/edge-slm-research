@@ -1,7 +1,17 @@
 import json
 from pathlib import Path
 import pytest
-from benchmarks.collect_cpu_quality import collect_item, LifecycleGuard
+from benchmarks.collect_cpu_quality import collect_item, LifecycleGuard, select_quality_model, Q8_SHA, Q4_SHA
+
+
+def test_quality_model_selection_pins_both_quantizations():
+    models=[{'quantization':'Q8_0','sha256':Q8_SHA},{'quantization':'Q4_K_M','sha256':Q4_SHA}]
+    assert select_quality_model(models,'Q4_K_M') is models[1]
+    assert select_quality_model(models,'Q8_0') is models[0]
+    with pytest.raises(ValueError):select_quality_model(models,'unknown')
+    with pytest.raises(ValueError):select_quality_model(models+[models[0]],'Q8_0')
+    models[1]['sha256']='changed'
+    with pytest.raises(ValueError):select_quality_model(models,'Q4_K_M')
 
 
 def item():

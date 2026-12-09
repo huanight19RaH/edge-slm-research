@@ -1,5 +1,19 @@
 # M3 raw quality collection — implementation checkpoint
 
+## Full Q8 raw collection completed; comparison formats remain
+
+All60 Q8 answers have been collected and raw-audited, retained at
+`results/m3_quality_cpu_20261209/` (commit55e399c). No quality scores yet.
+There are47 EOS and13 length-limit stops; retain all60 for scoring.
+
+The rubric also requires Q4 quality relative to Q8. The collector now accepts
+`--quantization Q4_K_M` with the pinned Q4 hash, preserving Q8 as the default.
+Selection/rejection tests cover both hashes, missing/duplicate/unknown models.
+This update has NOT been deployed or executed for Q4. Deploy it to a new board
+code directory and record new hashes; preserve the old Q8 deployed source and
+receipts. Run a separate Q4 pilot before fresh full60 collection when the board
+is free. NPU W8/G256 resident-quality collectors and verified scoring also remain.
+
 ## Actual board pilot completed 09/12/2026, about 12:21 UTC
 
 The four registered pilot IDs (one per category, including Vietnamese QA) completed

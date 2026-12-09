@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import tarfile
 
-from benchmarks.collect_cpu_quality import INPUT_SHA, Q8_SHA, SERVER_SHA
+from benchmarks.collect_cpu_quality import INPUT_SHA, SERVER_SHA, select_quality_model
 from benchmarks.quality_collection_contract import consume_quality_stream, validate_quality_inputs
 
 
@@ -24,7 +24,8 @@ def audit(archive,expected_sha):
         def data(name):return json.load(raw.extractfile(prefix+name))
         receipt=data('receipt.json')
         assert receipt['status'] in ('PILOT_COMPLETED','RAW_COLLECTION_COMPLETED_UNSCORED')
-        assert receipt['model']['sha256']==Q8_SHA and receipt['server_sha256']==SERVER_SHA
+        select_quality_model([receipt['model']],receipt['model']['quantization'])
+        assert receipt['server_sha256']==SERVER_SHA
         assert receipt['quality_inputs_sha256']==INPUT_SHA
         assert receipt['completed_ids']==receipt['selected_ids']
         assert len(set(receipt['completed_ids']))==len(receipt['completed_ids'])
@@ -59,6 +60,7 @@ def audit(archive,expected_sha):
                 'emitted_token_ids':len(answer['token_ids']),'token_count_delta':answer['token_count_delta'],
                 'answer_characters':len(answer['text'])})
         return {'status':'RAW_COLLECTION_AUDITED_UNSCORED','mode':receipt['mode'],
+            'quantization':receipt['model']['quantization'],
             'archive_sha256':digest,'items':summary,'quality_scores':None,
             'max_system_used_bytes':max(x['system_used_bytes'] for x in telemetry),
             'max_thermal_c':max(x['thermal_c'] for x in telemetry),
