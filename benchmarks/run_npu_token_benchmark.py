@@ -8,6 +8,20 @@ import subprocess
 import time
 
 
+def scan_drm_devices(pid):
+    """An exiting process may make fd inventory unreadable before poll sees exit."""
+    import os
+    devices=set()
+    try:
+        for fd in (Path('/proc')/str(pid)/'fd').iterdir():
+            try:
+                target=os.readlink(fd)
+                if target.startswith('/dev/dri/'): devices.add(target)
+            except OSError: pass
+    except (FileNotFoundError,PermissionError): pass
+    return devices
+
+
 def sha(path):
     with Path(path).open('rb') as stream: return hashlib.file_digest(stream,'sha256').hexdigest()
 
@@ -49,11 +63,7 @@ def main():
                 vm=psutil.virtual_memory()
                 try:
                     rss=psutil.Process(proc.pid).memory_info().rss
-                    for fd in (Path('/proc')/str(proc.pid)/'fd').iterdir():
-                        try:
-                            target=os.readlink(fd)
-                            if target.startswith('/dev/dri/'): devices.add(target)
-                        except OSError: pass
+                    devices.update(scan_drm_devices(proc.pid))
                 except (psutil.NoSuchProcess,FileNotFoundError): break
                 thermal=float(Path('/sys/class/thermal/thermal_zone0/temp').read_text())/1000
                 row={'unix_ms':time.time()*1000,'rss_bytes':rss,'system_used_bytes':vm.total-vm.available,

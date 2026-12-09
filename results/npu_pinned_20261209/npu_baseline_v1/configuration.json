@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-12-09T00:46:22.592006+00:00",
+  "model_path": "/home/orangepi/slm_codex_runs/20261209/models/pinned-w8a8-3b.rkllm",
+  "model_sha256": "38fda31f5fa384dfc7abd4ba22b0711473b282693a8ab652e10c7bb4a03cb057",
+  "runtime_library_sha256": "f25e9b099db08aaacd0a3ac62b4697d3951d6ae61ae41ea09f6702cfa89eb32c",
+  "binary_sha256": "8d38ec04e438db0862730c127983be3ae334b0c0e1003890cbb4ff73155d23ce",
+  "prompt_sha256": "beba4b8ed917ec1b0a12eab47bfe24c800d2d1f14e292f4382461ec1188627c4",
+  "status": "RUNNING",
+  "budget_bytes": 6500000000,
+  "temperature_guard_c": 80,
+  "timing_scope": "rkllm_run invocation to first nonnegative-token-id callback",
+  "warning": "CPU TTFT includes loopback HTTP transport; backend and quantization both change"
+}
