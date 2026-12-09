@@ -1,5 +1,9 @@
 # Thí nghiệm W8A8_G128 — checkpoint 09/12/2026
 
+## Cập nhật hoàn tất conversion
+
+Đã kiểm tra job kết thúc COMPLETED, child exit0. Conversion receipt, manifest và raw log được lưu tại `results/experiment_w8a8_g128_20261209/converted/`. Không chạy lại conversion; bước tiếp theo là hash/transfer artifact, deploy và benchmark G128 trên board. Chưa có kết quả inference G128, chưa được kết luận hiệu năng hoặc chất lượng. Không tạo swap tạm trong attempt này; chỉ dùng swap mặc định WSL. Các dòng RUNNING bên dưới là lịch sử checkpoint lúc job bắt đầu.
+
 Automation `b44da5c5-551a-4ce6-b7f9-6e62ffce54ca`, lượt01:10 UTC. Không chạy lại baseline đã hoàn tất. Main vẫn8958c37; report14 slides ở PR#5, nhánh feat/report-measured-m1-m2.
 
 ## Đã thực hiện
