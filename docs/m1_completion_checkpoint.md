@@ -1,5 +1,15 @@
 # M1 completion checkpoint — 09/12/2026
 
+## Đợt M1/M2 và báo cáo đã hoàn tất
+
+M1/M2 có đủ đầu ra kỹ thuật theo phạm vi context512; dữ liệu được chốt tại993877e. Sau đó mới tạo plan, nội dung và báo cáo16trang trên nhánh `feat/report-m1-m2-complete`, commit4f9d77e, [PR#7](https://github.com/huanight19RaH/edge-slm-research/pull/7). PPTX có6charts native và16notes; PDF16trang, PowerPoint render0lỗi geometry.29tests đạt, auditCPU8 vànativeExcel đạt;68hash evidence khớp trên freshcheckout. PR#5/#6 đã đóng vì được thay thế. Không chạy lại các model/conversion hoặc làm thêm slides cho cùng đợt này.
+
+Không còn jobCPU/NPU của đợt này trên board; xung đã khôi phục. Snapshot cuối board khoảng6.55GiB MemAvailable,49C,chatserviceinactive theo yêu cầu tiếp quản.
+
+Đã gọi APIautomation_update mode delete cho lịchb44da5c5-551a-4ce6-b7f9-6e62ffce54ca nhưng API không trả kết quả. Fallback: kiểm đúngID/chat/repo, chuyển duy nhất tệpautomation.toml ra khỏi thư mục lịch sang bản lưu tại `.runtime/completed_automations/20261209_b44da5c5-551a-4ce6-b7f9-6e62ffce54ca.toml` ởworkspacecha; hash bản lưu khớp và đường dẫn activeconfig không còn. Không sửa DB hoặc lịch khác. Trạng thái APIứngdụng chưa được xác nhận. Nếu một callback cũ còn được gửi, chỉ xử lý kết thúc lịch này qua APIkhi hoạt động lại; không khởi chạy thí nghiệm/report mới. M3/M4 mới là kế hoạch, không tự nhận đã thực hiện.
+
+Các mục đangchạy/bướctới bên dưới là lịch sử trước khi hoàn tất toàn đợt.
+
 ## Trạng thái mới nhất: M1/M2 kỹ thuật PASS
 
 CPU8core hoàn tất cảQ4/Q8, mỗi1warmup+5measured,exit0,đủ0-7cputime/affinitytừnglượt,clockmax1.2GHz,nhiệt63.769/66.538C. Hostsession46786 đã kếtthúc/thu kếtquả; không chạy lại. Frequencyprofile đãrestore vàsysfsđộc lập khớpbefore. Audit/raw/summary/bảng4cấu hình/workbook ởresults/m1_completion_20261209/. Excel16 nativeverifypass,source/deloyedhasheskhớp. Xem milestone_acceptance.json vàdocs/m1_m2_technical_acceptance_20261209.md; đây là technicalscope512,không phảiM3/M4/chấtlượng/toànđềtài. Bước tới: review/test/commit/pushm1branch,tíchhợpmain,sauđó mớiviếtplan/nộidungbáocáo,slidesmộtlần theo yêu cầu. Các trạngtháiđangchạy dướiđây là lịch sử.
