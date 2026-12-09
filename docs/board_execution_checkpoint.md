@@ -1,5 +1,7 @@
 # Phiên thực nghiệm sau khi tiếp quản board — 09/12/2026
 
+> Cập nhật phạm vi 09/12: người dùng đã bỏ W4A16, cho phép định dạng khác và giữ nguyên driver. Xem [quyết định hiện hành](m2_scope_decision_20261209.md). Các nhận định W4A16 còn là blocker bên dưới là lịch sử trước quyết định; G128 hiện init lỗi IOVA, G256 là ứng viên tiếp theo.
+
 ## Trạng thái cuối của lượt thực nghiệm
 
 CPU đã hoàn tất 1 warm-up + 5 lượt/config Q4_K_M và Q8_0, raw logs và summary đã push. NPU conversion đã COMPLETED; swap dự phòng WSL đã swapoff và xóa. NPU board v2 hoàn tất 1+5 lượt, child exit0, đủ 256/128 tokens; lỗi validator hardcode renderD129 được đối chiếu sysfs: observed card1 và renderD129 cùng driver RKNPU/fdab0000.npu. Original configuration được giữ nguyên; device_adjudication kiểm lại toàn bộ tiêu chí và source hashes, summary COMPLETED. Không còn process thí nghiệm CPU/NPU đang chạy tại thời điểm kết thúc lượt. Service edge-slm-chat vẫn inactive theo yêu cầu, không bị disable. Không chạy lại các job đã xong; đọc summaries trước khi lập thí nghiệm mới. Báo cáo/slides mới ở nhánh feat/report-measured-m1-m2. Các mục "đang chạy" bên dưới là checkpoint lịch sử của lượt này, không phải trạng thái hiện tại.

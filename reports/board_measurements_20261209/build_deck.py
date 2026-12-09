@@ -132,16 +132,26 @@ else:
         ['Chất lượng 60 câu','Chưa chạy','Chưa chạy'],
     ],[4.0,3.8,3.8],row_h=1,size=21)
 
-s=d.slide('W4A16 vẫn là blocker của milestone 2','SDK 1.3.1 không liệt kê W4A16 cho RK3588; không đổi tên cấu hình thay thế',
-          'Nguồn: Rockchip RKLLM SDK EN 1.3.1, trang 19–20',
-          'W8A8_G128/G256/G512 được SDK liệt kê cho RK3588 nhưng không phải W4A16. Đề xuất chỉnh phạm vi cần được duyệt; không tự công nhận đủ hai artifact theo đề cương cũ.',
-          'Compatibility and acceptance decision table')
-d.table(s,['Phương án','Tình trạng','Vai trò'],[
-    ['W8A8','RK3588 hỗ trợ','Pipeline NPU chính'],
-    ['W4A16','RK3588 không hỗ trợ','Giữ blocker nghiệm thu'],
-    ['Grouped W8A8','Ứng viên SDK hỗ trợ','Thí nghiệm bổ sung đề xuất'],
-],[3.1,4.2,4.3],row_h=1,size=21)
-s.notes_slide.notes_text_frame.text+='\nhttps://github.com/airockchip/rknn-llm/blob/release-v1.3.1/doc/Rockchip_RKLLM_SDK_EN_1.3.1.pdf'
+s=d.slide('M2 chuyển sang định dạng chạy được trên board','Quyết định 09/12: bỏ W4A16, giữ nguyên driver; kiểm chứng biến thể RKLLM khác',
+          'Nguồn: docs/m2_scope_decision_20261209.md; yêu cầu người dùng trong chat',
+          'Phạm vi đã được người dùng đổi. W4A16 không còn là blocker nghiệm thu hiện tại. Tuy nhiên không xem conversion hoặc SDK hỗ trợ là bằng chứng model chạy được; cấu hình thứ hai phải đạt protocol trên board.',
+          'Approved scope and acceptance table')
+d.table(s,['Định dạng','Bằng chứng hiện tại','Vai trò M2'],[
+    ['W8A8 thường','5 lượt đo hợp lệ','Đối chứng đã có'],
+    ['W8A8_G128','Conversion đạt; init lỗi','Bằng chứng giới hạn'],
+    ['W8A8_G256','Pipeline chuyển đổi đã khởi chạy','Ứng viên cần kiểm chứng'],
+],[3.1,4.4,4.1],row_h=1,size=20)
+d.text(s,.8,6.15,11.5,.5,'Tiêu chí biến thể mới: hash + init + 1 warm-up + 5 lượt + guard',20,TEAL)
+
+s=d.slide('G128 chưa vượt qua bước khởi tạo NPU','Conversion exit 0 và hash deploy khớp; board exit 3, chưa sinh token',
+          'Nguồn: results/experiment_w8a8_g128_20261209/board_init_failed/',
+          'Đọc lỗi kernel rồi chỉ vào ranh giới init. Không có TTFT hay throughput G128. Lỗi IOVA không đủ để kết luận thiếu RAM hệ thống; không sửa driver. Chuyển sang G256, giữ source/calibration/context và hybrid_rate để thử một yếu tố.',
+          'Annotated kernel evidence and next candidate')
+d.box(s,.8,2.6,11.5,1.6)
+d.text(s,1.0,2.85,11.0,1.0,'failed to allocate IOVA: -12\ndma map 3085697024 fail',25,RED)
+d.text(s,.85,4.7,5.5,1.3,'Đã xác minh\nArtifact 4,098 GB; card1 / RKNPU',22,TEAL)
+d.text(s,6.8,4.7,5.5,1.3,'Chưa có phép đo\n0 lượt, chưa có tốc độ',22,RED)
+d.text(s,.85,6.3,11.5,.4,'Bước tiếp: G256, cùng source / calibration / context2048 / hybrid_rate0',19)
 
 s=d.slide('Thí nghiệm tiếp theo cần tách từng yếu tố','Ưu tiên kiểm chứng nguyên nhân và chất lượng trước khi chọn cấu hình cuối',
           'Nguồn: thiết kế đề xuất dựa trên kết quả phiên đo; chưa có kết quả các phép thử này',
@@ -156,19 +166,20 @@ d.text(s,.8,6.15,11.5,.5,'Chưa có kết luận chất lượng, năng lượng
 
 s=d.slide('Bàn giao bằng raw logs và tiêu chí rõ ràng','Phần đã đo có thể tái kiểm; các giới hạn còn lại giữ minh bạch',
           'Nguồn: bảng task và báo cáo phương pháp đi kèm; Git branches pipeline và báo cáo',
-          'Kết thúc bằng phần đã có: source pin, CPU measurements, calibration và trạng thái NPU. Không gọi toàn bộ đề cương hoàn tất khi W4A16 và đánh giá chất lượng còn thiếu.',
+          'Kết thúc bằng phần đã có: source pin, CPU measurements, calibration và trạng thái NPU. W4A16 đã bỏ khỏi phạm vi. M2 cần biến thể thứ hai chạy thực thành công; M1 cần xử lý giới hạn nhiệt/số luồng và dự toán RAM. Bộ chất lượng 60 câu thuộc M3.',
           'Milestone evidence handoff table',45)
 d.table(s,['Hạng mục','Bằng chứng hiện có','Bước tiếp'],[
     ['CPU 3B','2 GGUF; 5 lượt/config; raw TTFT','Review cấu hình và memory model'],
-    ['NPU W8A8','5 lượt đạt' if npu else 'Source và pipeline đã khóa','Quality / review phạm vi M2'],
+    ['NPU W8A8','5 lượt đạt' if npu else 'Source và pipeline đã khóa','Kiểm chứng biến thể nhóm trên board'],
     ['Báo cáo','Slides editable; ledger; script','Đối chiếu task và người phụ trách'],
 ],[2.6,4.9,4.1],row_h=1,size=20)
-d.text(s,.8,6.15,11.4,.5,'M1 có bộ số liệu CPU; M2 cần xử lý tiêu chí W4A16 không khả thi',21,RED)
+d.text(s,.8,6.15,11.4,.5,'M1: giới hạn nhiệt / RAM; M2: xác minh biến thể thứ hai chạy thành công',21,RED)
 
 HERE.mkdir(parents=True,exist_ok=True)
 d.prs.save(HERE/'SLM_M1_M2_Board_Results_20261209.pptx')
 (HERE/'storyboard.json').write_text(json.dumps(d.story,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 ledger={'measured_cpu':{q:{k:v for k,v in row.items() if k!='configuration'} for q,row in cpu.items()},
+        'm2_scope_decision':'docs/m2_scope_decision_20261209.md','g128_board_status':'INIT_FAILED','g128_measured_runs':0,
         'npu_summary_available':npu is not None,'measured_npu':npu,'source_model_revision':'aa8e72537993ba99e69dfaafa59ed015b17504d1',
         'sources':['results/board_baseline_20261209/cpu_summary.json','results/board_baseline_20261209/gguf_rebuilt_manifest.json',
                    'results/board_baseline_20261209/hf_verified.json','results/board_baseline_20261209/resident_memory_probe.json',
@@ -181,7 +192,9 @@ ledger={'measured_cpu':{q:{k:v for k,v in row.items() if k!='configuration'} for
                                  'CPU loopback request-to-token and NPU call-to-callback scopes differ',
                                  'Thermal trips may influence frequency; no clock-frequency trace'],
         'external_media':[],'audience':'Nhóm nghiên cứu báo cáo kỹ thuật với giảng viên hướng dẫn'}
-ledger['sources'].extend(['results/board_baseline_20261209/thermal_policy.json',
+ledger['sources'].extend(['docs/m2_scope_decision_20261209.md',
+                         'results/experiment_w8a8_g128_20261209/board_init_failed/configuration.json',
+                         'results/experiment_w8a8_g128_20261209/board_init_failed/kernel_allocation.txt','results/board_baseline_20261209/thermal_policy.json',
                          'results/npu_pinned_20261209/npu_baseline_v2/device_adjudication.json',
                          'https://docs.google.com/document/d/1eQ5kiUGckMUm1CKcXKvRExY3z1ymAbZcZOwwp8W0BuQ/edit',
                          'https://docs.google.com/spreadsheets/d/14dfPCgszUc5OLg9uEnSHKUJufZ4IZte3gsSTCzoZH0Y/edit#gid=201'])

@@ -1,5 +1,7 @@
 # Đề cương Nghiên cứu: Triển khai và Lượng tử hóa SLM Ngoại tuyến trên Thiết bị Biên
 
+> Cập nhật phạm vi 09/12: người dùng đã bỏ W4A16, cho phép định dạng khác và giữ nguyên driver. Xem [quyết định hiện hành](m2_scope_decision_20261209.md). Các nhận định W4A16 còn là blocker bên dưới là lịch sử trước quyết định; G128 hiện init lỗi IOVA, G256 là ứng viên tiếp theo.
+
 ## 1. Bài toán và Mục tiêu
 Triển khai các mô hình ngôn ngữ nhỏ (3B tham số) hoàn toàn ngoại tuyến trên thiết bị biên giới hạn bộ nhớ **Orange Pi 5 (8GB LPDDR4X RAM, Rockchip RK3588S)** mà vẫn đảm bảo:
 - Không xảy ra lỗi tràn bộ nhớ (OOM) dưới ngưỡng an toàn **6.5 GiB** (bao gồm OS, runtime, model weights và KV Cache).

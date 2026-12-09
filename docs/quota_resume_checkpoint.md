@@ -1,5 +1,7 @@
 # Tiếp tục khi quota / tài nguyên sẵn sàng
 
+> Cập nhật phạm vi 09/12: người dùng đã bỏ W4A16, cho phép định dạng khác và giữ nguyên driver. Xem [quyết định hiện hành](m2_scope_decision_20261209.md). Các nhận định W4A16 còn là blocker bên dưới là lịch sử trước quyết định; G128 hiện init lỗi IOVA, G256 là ứng viên tiếp theo.
+
 ## Lịch đã tạo trên host
 
 Automation heartbeat `b44da5c5-551a-4ce6-b7f9-6e62ffce54ca`, ACTIVE, mỗi giờ trong chat hiện tại. Đã xác minh bằng automation view và file cấu hình local. Đây là lịch thử lại, không phải sự kiện phát hiện chính xác lúc quota hồi; lượt chạy còn phụ thuộc Codex Desktop và dịch vụ scheduler. Không dùng reset credits hay mua quota.

@@ -66,20 +66,26 @@ TTFT CPU có transport loopback, NPU tính từ lời gọi RKLLM tới callback
 
 Nguồn: Nguồn: cpu_summary.json; npu_summary.json; raw token/callback events; thời lượng 50 giây.
 
-## Slide 12 — W4A16 vẫn là blocker của milestone 2
+## Slide 12 — M2 chuyển sang định dạng chạy được trên board
 
-W8A8_G128/G256/G512 được SDK liệt kê cho RK3588 nhưng không phải W4A16. Đề xuất chỉnh phạm vi cần được duyệt; không tự công nhận đủ hai artifact theo đề cương cũ.
+Phạm vi đã được người dùng đổi. W4A16 không còn là blocker nghiệm thu hiện tại. Tuy nhiên không xem conversion hoặc SDK hỗ trợ là bằng chứng model chạy được; cấu hình thứ hai phải đạt protocol trên board.
 
-Nguồn: Nguồn: Rockchip RKLLM SDK EN 1.3.1, trang 19–20; thời lượng 50 giây.
+Nguồn: Nguồn: docs/m2_scope_decision_20261209.md; yêu cầu người dùng trong chat; thời lượng 50 giây.
 
-## Slide 13 — Thí nghiệm tiếp theo cần tách từng yếu tố
+## Slide 13 — G128 chưa vượt qua bước khởi tạo NPU
+
+Đọc lỗi kernel rồi chỉ vào ranh giới init. Không có TTFT hay throughput G128. Lỗi IOVA không đủ để kết luận thiếu RAM hệ thống; không sửa driver. Chuyển sang G256, giữ source/calibration/context và hybrid_rate để thử một yếu tố.
+
+Nguồn: Nguồn: results/experiment_w8a8_g128_20261209/board_init_failed/; thời lượng 50 giây.
+
+## Slide 14 — Thí nghiệm tiếp theo cần tách từng yếu tố
 
 Nêu đây là kế hoạch, chưa phải kết luận. Tách kiểm soát tản nhiệt và số luồng, kiểm tra no-repack, rồi đánh giá 60 câu độc lập và độ nhạy calibration.
 
 Nguồn: Nguồn: thiết kế đề xuất dựa trên kết quả phiên đo; chưa có kết quả các phép thử này; thời lượng 50 giây.
 
-## Slide 14 — Bàn giao bằng raw logs và tiêu chí rõ ràng
+## Slide 15 — Bàn giao bằng raw logs và tiêu chí rõ ràng
 
-Kết thúc bằng phần đã có: source pin, CPU measurements, calibration và trạng thái NPU. Không gọi toàn bộ đề cương hoàn tất khi W4A16 và đánh giá chất lượng còn thiếu.
+Kết thúc bằng phần đã có: source pin, CPU measurements, calibration và trạng thái NPU. W4A16 đã bỏ khỏi phạm vi. M2 cần biến thể thứ hai chạy thực thành công; M1 cần xử lý giới hạn nhiệt/số luồng và dự toán RAM. Bộ chất lượng 60 câu thuộc M3.
 
 Nguồn: Nguồn: bảng task và báo cáo phương pháp đi kèm; Git branches pipeline và báo cáo; thời lượng 45 giây.

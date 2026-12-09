@@ -63,6 +63,9 @@
       }
     }
   },
+  "m2_scope_decision": "docs/m2_scope_decision_20261209.md",
+  "g128_board_status": "INIT_FAILED",
+  "g128_measured_runs": 0,
   "npu_summary_available": true,
   "measured_npu": {
     "status": "COMPLETED",
@@ -173,6 +176,9 @@
     "results/board_baseline_20261209/resident_memory_probe.json",
     "results/npu_pinned_20261209/npu_summary.json",
     "https://github.com/airockchip/rknn-llm/blob/release-v1.3.1/doc/Rockchip_RKLLM_SDK_EN_1.3.1.pdf",
+    "docs/m2_scope_decision_20261209.md",
+    "results/experiment_w8a8_g128_20261209/board_init_failed/configuration.json",
+    "results/experiment_w8a8_g128_20261209/board_init_failed/kernel_allocation.txt",
     "results/board_baseline_20261209/thermal_policy.json",
     "results/npu_pinned_20261209/npu_baseline_v2/device_adjudication.json",
     "https://docs.google.com/document/d/1eQ5kiUGckMUm1CKcXKvRExY3z1ymAbZcZOwwp8W0BuQ/edit",
