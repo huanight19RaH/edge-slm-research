@@ -1,6 +1,6 @@
 # edge-slm-research
 
-> Cập nhật 09/12/2026: [Báo cáo tiến độ M1–M2](docs/m1_m2_progress_20261209.md) và [slides tiếp nối V0](reports/m1_m2_20261209/README.md). Đã tích hợp P1 của Phúc. RKLLM SDK 1.3.1 **không hỗ trợ W4A16 trên RK3588**; đây là nhánh nghiên cứu bị chặn trong kế hoạch gốc. W8A8_G128 là ứng viên đối chứng bổ sung, chưa phải thay đổi phạm vi đã duyệt. Chưa có benchmark CPU/NPU 3B đủ để nghiệm thu M1/M2.
+> Cập nhật 09/12/2026: đã có [CPU Q4/Q8 3B, 5 lượt/config](results/board_baseline_20261209/cpu_summary.json) và [NPU W8A8 3B, 5 lượt](results/npu_pinned_20261209/npu_summary.json), dùng source/hash đã kiểm chứng. CPU chạy T2/TB1 do điều kiện nhiệt, NPU có 3 cores và helper CPU [4,5,6,7]; đây là so sánh cấu hình triển khai, chưa cô lập hiệu ứng backend hoặc đánh giá chất lượng. [Báo cáo và slides số đo mới](https://github.com/huanight19RaH/edge-slm-research/tree/feat/report-measured-m1-m2) được lưu trên nhánh báo cáo riêng. RKLLM SDK 1.3.1 **không hỗ trợ W4A16 trên RK3588**; M2 vẫn thiếu cấu hình này theo đề cương gốc. Grouped W8A8 là ứng viên nghiên cứu bổ sung, chưa phải thay đổi tiêu chí nghiệm thu đã duyệt.
 
 **Triển khai và Lượng tử hóa Mô hình Ngôn ngữ Nhỏ (SLM) Ngoại tuyến trên Thiết bị Biên Giới hạn Bộ nhớ**
 
@@ -24,7 +24,7 @@ Repository nghiên cứu khoa học và kỹ thuật triển khai các mô hình
 
 ### Định dạng lượng tử hóa đối chứng
 - **CPU Baseline (`llama.cpp`):** GGUF `Q8_0`, `Q4_K_M`
-- **NPU Acceleration (`RKLLM`):** `W8A8`, `W4A16`
+- **NPU Acceleration (`RKLLM`):** `W8A8` đã kiểm chứng; `W4A16` bị chặn trên RK3588/SDK1.3.1.
 
 ### Tham số khảo sát
 - **Context Length (KV Cache):** `512`, `1024`, `2048`, `4096` tokens
@@ -69,7 +69,7 @@ edge-slm-research/
 - **Milestone 1 — Memory Budget, ZRAM & CPU Baseline:**
   Tính toán phân bổ bộ nhớ dưới ngưỡng an toàn 6.5 GiB, cấu hình ZRAM 4 GB trên Orange Pi 5, chạy mốc chuẩn CPU với `llama.cpp` (`Q8_0` và `Q4_K_M`). Xem chi tiết tại [docs/milestone_1_setup.md](docs/milestone_1_setup.md).
 - **Milestone 2 — Biên dịch & Chạy thử nghiệm NPU RKLLM:**
-  Biên dịch và hiệu chuẩn mô hình trên máy Host x86 sang định dạng RKLLM (`W8A8`, `W4A16`), triển khai và chạy xác minh trên NPU RK3588S.
+  Biên dịch và hiệu chuẩn `W8A8`, triển khai và chạy xác minh trên NPU RK3588S. Giữ `W4A16` là blocker của ma trận ban đầu; không tự thay bằng grouped W8A8 trong nghiệm thu.
 - **Milestone 3 — Khảo sát KV Cache & Đánh giá chất lượng:**
   Đo đạc tác động của ngữ cảnh (`512`, `1024`, `2048`, `4096` tokens) lên Peak RAM và độ trễ; chấm điểm chất lượng mô hình trên bộ 60 câu hỏi phân tầng.
 - **Milestone 4 — Tối ưu hóa Prefill/Decode & Đóng gói Demo:**
