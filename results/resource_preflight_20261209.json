@@ -1,0 +1,94 @@
+{
+  "status": "WAIT",
+  "launch_authorized": false,
+  "reasons": [
+    "MemAvailable is below planned additional memory",
+    "Current system use plus planned increment exceeds conservative budget",
+    "Competing workload candidate PID 1868 (python3)"
+  ],
+  "unknown": [],
+  "additional_bytes_assumption": 4294967296,
+  "budget_bytes": 6500000000,
+  "budget_policy": "conservative 6.5 GB SI pending team unit reconciliation",
+  "next_step": "Wait if busy/unknown; otherwise establish exclusive board use and recheck immediately before inference",
+  "snapshot": {
+    "timestamp_utc": "2026-12-08T23:40:31.536594+00:00",
+    "architecture": "aarch64",
+    "memtotal_bytes": 8314740736,
+    "memavailable_bytes": 3109085184,
+    "thermal_c": 45.307,
+    "process_scan_complete": true,
+    "processes": [
+      {
+        "pid": 1868,
+        "name": "python3",
+        "rss_bytes": 3494146048,
+        "cpu_percent": 0.0
+      },
+      {
+        "pid": 2457,
+        "name": "gnome-shell",
+        "rss_bytes": 379654144,
+        "cpu_percent": 0.0
+      },
+      {
+        "pid": 3528,
+        "name": "gnome-software",
+        "rss_bytes": 113754112,
+        "cpu_percent": 0.0
+      },
+      {
+        "pid": 743053,
+        "name": "python",
+        "rss_bytes": 103460864,
+        "cpu_percent": 0.97
+      },
+      {
+        "pid": 2465,
+        "name": "Xtigervnc",
+        "rss_bytes": 99000320,
+        "cpu_percent": 0.0
+      },
+      {
+        "pid": 311215,
+        "name": "dockerd",
+        "rss_bytes": 90210304,
+        "cpu_percent": 0.0
+      },
+      {
+        "pid": 2532,
+        "name": "xfdesktop",
+        "rss_bytes": 86728704,
+        "cpu_percent": 0.0
+      },
+      {
+        "pid": 4473,
+        "name": "mutter-x11-fram",
+        "rss_bytes": 82694144,
+        "cpu_percent": 0.0
+      },
+      {
+        "pid": 2529,
+        "name": "xfwm4",
+        "rss_bytes": 79310848,
+        "cpu_percent": 0.0
+      },
+      {
+        "pid": 2528,
+        "name": "xfce4-terminal",
+        "rss_bytes": 69742592,
+        "cpu_percent": 0.0
+      },
+      {
+        "pid": 2531,
+        "name": "xfce4-panel",
+        "rss_bytes": 67878912,
+        "cpu_percent": 0.0
+      }
+    ],
+    "cpu_sample_seconds": 1.033473657007562,
+    "cpu_percent_unit": "percent of one CPU core",
+    "process_count_scanned": 302,
+    "process_output_filter": "RSS >=64 MiB, CPU >=10% of one core, or known workload name; all processes evaluated before filtering"
+  }
+}
