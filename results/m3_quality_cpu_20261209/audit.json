@@ -1,0 +1,615 @@
+{
+  "status": "RAW_COLLECTION_AUDITED_UNSCORED",
+  "mode": "full",
+  "archive_sha256": "3f0c022b3eb9412e6e23e4577b460f116e28c50ad66a411b001b04c273299e51",
+  "items": [
+    {
+      "id": "eval_001",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 118,
+      "emitted_token_ids": 118,
+      "token_count_delta": 0,
+      "answer_characters": 388
+    },
+    {
+      "id": "eval_002",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 149,
+      "emitted_token_ids": 149,
+      "token_count_delta": 0,
+      "answer_characters": 519
+    },
+    {
+      "id": "eval_003",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "limit",
+      "native_tokens_predicted": 256,
+      "emitted_token_ids": 256,
+      "token_count_delta": 0,
+      "answer_characters": 663
+    },
+    {
+      "id": "eval_004",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 174,
+      "emitted_token_ids": 174,
+      "token_count_delta": 0,
+      "answer_characters": 645
+    },
+    {
+      "id": "eval_005",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "limit",
+      "native_tokens_predicted": 256,
+      "emitted_token_ids": 256,
+      "token_count_delta": 0,
+      "answer_characters": 825
+    },
+    {
+      "id": "eval_006",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 249,
+      "emitted_token_ids": 249,
+      "token_count_delta": 0,
+      "answer_characters": 817
+    },
+    {
+      "id": "eval_007",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 232,
+      "emitted_token_ids": 232,
+      "token_count_delta": 0,
+      "answer_characters": 718
+    },
+    {
+      "id": "eval_008",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "limit",
+      "native_tokens_predicted": 256,
+      "emitted_token_ids": 256,
+      "token_count_delta": 0,
+      "answer_characters": 762
+    },
+    {
+      "id": "eval_009",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "limit",
+      "native_tokens_predicted": 256,
+      "emitted_token_ids": 256,
+      "token_count_delta": 0,
+      "answer_characters": 791
+    },
+    {
+      "id": "eval_010",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "limit",
+      "native_tokens_predicted": 256,
+      "emitted_token_ids": 256,
+      "token_count_delta": 0,
+      "answer_characters": 755
+    },
+    {
+      "id": "eval_011",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 90,
+      "emitted_token_ids": 90,
+      "token_count_delta": 0,
+      "answer_characters": 471
+    },
+    {
+      "id": "eval_012",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 47,
+      "emitted_token_ids": 47,
+      "token_count_delta": 0,
+      "answer_characters": 299
+    },
+    {
+      "id": "eval_013",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 80,
+      "emitted_token_ids": 80,
+      "token_count_delta": 0,
+      "answer_characters": 415
+    },
+    {
+      "id": "eval_014",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 54,
+      "emitted_token_ids": 54,
+      "token_count_delta": 0,
+      "answer_characters": 268
+    },
+    {
+      "id": "eval_015",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "limit",
+      "native_tokens_predicted": 128,
+      "emitted_token_ids": 128,
+      "token_count_delta": 0,
+      "answer_characters": 603
+    },
+    {
+      "id": "eval_016",
+      "category": "knowledge_qa",
+      "language": "vi",
+      "stop_type": "eos",
+      "native_tokens_predicted": 115,
+      "emitted_token_ids": 115,
+      "token_count_delta": 0,
+      "answer_characters": 343
+    },
+    {
+      "id": "eval_017",
+      "category": "knowledge_qa",
+      "language": "vi",
+      "stop_type": "eos",
+      "native_tokens_predicted": 87,
+      "emitted_token_ids": 87,
+      "token_count_delta": 0,
+      "answer_characters": 300
+    },
+    {
+      "id": "eval_018",
+      "category": "knowledge_qa",
+      "language": "vi",
+      "stop_type": "limit",
+      "native_tokens_predicted": 128,
+      "emitted_token_ids": 128,
+      "token_count_delta": 0,
+      "answer_characters": 387
+    },
+    {
+      "id": "eval_019",
+      "category": "knowledge_qa",
+      "language": "vi",
+      "stop_type": "eos",
+      "native_tokens_predicted": 74,
+      "emitted_token_ids": 74,
+      "token_count_delta": 0,
+      "answer_characters": 279
+    },
+    {
+      "id": "eval_020",
+      "category": "knowledge_qa",
+      "language": "vi",
+      "stop_type": "eos",
+      "native_tokens_predicted": 61,
+      "emitted_token_ids": 61,
+      "token_count_delta": 0,
+      "answer_characters": 186
+    },
+    {
+      "id": "eval_021",
+      "category": "knowledge_qa",
+      "language": "vi",
+      "stop_type": "eos",
+      "native_tokens_predicted": 13,
+      "emitted_token_ids": 13,
+      "token_count_delta": 0,
+      "answer_characters": 49
+    },
+    {
+      "id": "eval_022",
+      "category": "knowledge_qa",
+      "language": "vi",
+      "stop_type": "eos",
+      "native_tokens_predicted": 20,
+      "emitted_token_ids": 20,
+      "token_count_delta": 0,
+      "answer_characters": 56
+    },
+    {
+      "id": "eval_023",
+      "category": "knowledge_qa",
+      "language": "vi",
+      "stop_type": "eos",
+      "native_tokens_predicted": 12,
+      "emitted_token_ids": 12,
+      "token_count_delta": 0,
+      "answer_characters": 40
+    },
+    {
+      "id": "eval_024",
+      "category": "knowledge_qa",
+      "language": "vi",
+      "stop_type": "eos",
+      "native_tokens_predicted": 17,
+      "emitted_token_ids": 17,
+      "token_count_delta": 0,
+      "answer_characters": 45
+    },
+    {
+      "id": "eval_025",
+      "category": "knowledge_qa",
+      "language": "vi",
+      "stop_type": "eos",
+      "native_tokens_predicted": 25,
+      "emitted_token_ids": 25,
+      "token_count_delta": 0,
+      "answer_characters": 69
+    },
+    {
+      "id": "eval_026",
+      "category": "knowledge_qa",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 54,
+      "emitted_token_ids": 54,
+      "token_count_delta": 0,
+      "answer_characters": 280
+    },
+    {
+      "id": "eval_027",
+      "category": "knowledge_qa",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 86,
+      "emitted_token_ids": 86,
+      "token_count_delta": 0,
+      "answer_characters": 458
+    },
+    {
+      "id": "eval_028",
+      "category": "knowledge_qa",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 48,
+      "emitted_token_ids": 48,
+      "token_count_delta": 0,
+      "answer_characters": 170
+    },
+    {
+      "id": "eval_029",
+      "category": "knowledge_qa",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 34,
+      "emitted_token_ids": 34,
+      "token_count_delta": 0,
+      "answer_characters": 151
+    },
+    {
+      "id": "eval_030",
+      "category": "knowledge_qa",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 60,
+      "emitted_token_ids": 60,
+      "token_count_delta": 0,
+      "answer_characters": 340
+    },
+    {
+      "id": "eval_031",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 96,
+      "emitted_token_ids": 96,
+      "token_count_delta": 0,
+      "answer_characters": 428
+    },
+    {
+      "id": "eval_032",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 71,
+      "emitted_token_ids": 71,
+      "token_count_delta": 0,
+      "answer_characters": 352
+    },
+    {
+      "id": "eval_033",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 64,
+      "emitted_token_ids": 64,
+      "token_count_delta": 0,
+      "answer_characters": 284
+    },
+    {
+      "id": "eval_034",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 66,
+      "emitted_token_ids": 66,
+      "token_count_delta": 0,
+      "answer_characters": 288
+    },
+    {
+      "id": "eval_035",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 53,
+      "emitted_token_ids": 53,
+      "token_count_delta": 0,
+      "answer_characters": 225
+    },
+    {
+      "id": "eval_036",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 84,
+      "emitted_token_ids": 84,
+      "token_count_delta": 0,
+      "answer_characters": 348
+    },
+    {
+      "id": "eval_037",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "limit",
+      "native_tokens_predicted": 128,
+      "emitted_token_ids": 128,
+      "token_count_delta": 0,
+      "answer_characters": 476
+    },
+    {
+      "id": "eval_038",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 51,
+      "emitted_token_ids": 51,
+      "token_count_delta": 0,
+      "answer_characters": 246
+    },
+    {
+      "id": "eval_039",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 90,
+      "emitted_token_ids": 90,
+      "token_count_delta": 0,
+      "answer_characters": 314
+    },
+    {
+      "id": "eval_040",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 67,
+      "emitted_token_ids": 67,
+      "token_count_delta": 0,
+      "answer_characters": 313
+    },
+    {
+      "id": "eval_041",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 77,
+      "emitted_token_ids": 77,
+      "token_count_delta": 0,
+      "answer_characters": 284
+    },
+    {
+      "id": "eval_042",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 72,
+      "emitted_token_ids": 72,
+      "token_count_delta": 0,
+      "answer_characters": 316
+    },
+    {
+      "id": "eval_043",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 74,
+      "emitted_token_ids": 74,
+      "token_count_delta": 0,
+      "answer_characters": 348
+    },
+    {
+      "id": "eval_044",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 85,
+      "emitted_token_ids": 85,
+      "token_count_delta": 0,
+      "answer_characters": 409
+    },
+    {
+      "id": "eval_045",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 66,
+      "emitted_token_ids": 66,
+      "token_count_delta": 0,
+      "answer_characters": 310
+    },
+    {
+      "id": "eval_046",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 143,
+      "emitted_token_ids": 143,
+      "token_count_delta": 0,
+      "answer_characters": 687
+    },
+    {
+      "id": "eval_047",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "limit",
+      "native_tokens_predicted": 256,
+      "emitted_token_ids": 256,
+      "token_count_delta": 0,
+      "answer_characters": 1007
+    },
+    {
+      "id": "eval_048",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 31,
+      "emitted_token_ids": 31,
+      "token_count_delta": 0,
+      "answer_characters": 145
+    },
+    {
+      "id": "eval_049",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 8,
+      "emitted_token_ids": 8,
+      "token_count_delta": 0,
+      "answer_characters": 38
+    },
+    {
+      "id": "eval_050",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 95,
+      "emitted_token_ids": 95,
+      "token_count_delta": 0,
+      "answer_characters": 379
+    },
+    {
+      "id": "eval_051",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 137,
+      "emitted_token_ids": 137,
+      "token_count_delta": 0,
+      "answer_characters": 501
+    },
+    {
+      "id": "eval_052",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 240,
+      "emitted_token_ids": 240,
+      "token_count_delta": 0,
+      "answer_characters": 878
+    },
+    {
+      "id": "eval_053",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 30,
+      "emitted_token_ids": 30,
+      "token_count_delta": 0,
+      "answer_characters": 142
+    },
+    {
+      "id": "eval_054",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "limit",
+      "native_tokens_predicted": 256,
+      "emitted_token_ids": 256,
+      "token_count_delta": 0,
+      "answer_characters": 1204
+    },
+    {
+      "id": "eval_055",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 110,
+      "emitted_token_ids": 110,
+      "token_count_delta": 0,
+      "answer_characters": 484
+    },
+    {
+      "id": "eval_056",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "limit",
+      "native_tokens_predicted": 256,
+      "emitted_token_ids": 256,
+      "token_count_delta": 0,
+      "answer_characters": 1344
+    },
+    {
+      "id": "eval_057",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "limit",
+      "native_tokens_predicted": 256,
+      "emitted_token_ids": 256,
+      "token_count_delta": 0,
+      "answer_characters": 1250
+    },
+    {
+      "id": "eval_058",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "limit",
+      "native_tokens_predicted": 256,
+      "emitted_token_ids": 256,
+      "token_count_delta": 0,
+      "answer_characters": 1075
+    },
+    {
+      "id": "eval_059",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 13,
+      "emitted_token_ids": 13,
+      "token_count_delta": 0,
+      "answer_characters": 59
+    },
+    {
+      "id": "eval_060",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 38,
+      "emitted_token_ids": 38,
+      "token_count_delta": 0,
+      "answer_characters": 166
+    }
+  ],
+  "quality_scores": null,
+  "max_system_used_bytes": 5245251584,
+  "max_thermal_c": 62.846,
+  "limits": [
+    "Internal reproducibility audit, not independent scientific review.",
+    "Full60 raw collection completed; no task quality scores established.",
+    "Raw natural EOS/limit outcomes preserved; correctness and faithfulness not judged."
+  ]
+}

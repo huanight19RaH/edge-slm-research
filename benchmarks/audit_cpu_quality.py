@@ -63,7 +63,8 @@ def audit(archive,expected_sha):
             'max_system_used_bytes':max(x['system_used_bytes'] for x in telemetry),
             'max_thermal_c':max(x['thermal_c'] for x in telemetry),
             'limits':['Internal reproducibility audit, not independent scientific review.',
-                      'Pilot subset is not the full60 benchmark and establishes no quality score.',
+                      ('Full60 raw collection completed; no task quality scores established.' if receipt['mode']=='full'
+                       else 'Pilot subset is not the full60 benchmark and establishes no quality score.'),
                       'Raw natural EOS/limit outcomes preserved; correctness and faithfulness not judged.']}
 
 
