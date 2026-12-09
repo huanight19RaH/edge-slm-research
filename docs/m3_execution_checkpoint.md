@@ -1,5 +1,13 @@
 # M3 execution checkpoint — 09/12/2026
 
+## Cập nhật 12:20 UTC / 19:20 giờ Việt Nam
+
+- CPU sweep COMPLETED đủ4input×2GGUF, 48lượt gồm40measured. Không chạy lại. Đã thu archive3169319bytes SHA256 `3aecd74417d8d7bb77f79813d3e2e48b96c1af199965fb0ce446e4808681429d`, giữ181rawfiles. Commit `98ab7d1` đã push kèm `benchmarks/audit_cpu_context_sweep.py`, rawarchive, audit/summary/README ở `results/m3_cpu_context_20261209/`. Audit xác minh counts/token-events/TTFT/cores/guard/cache/truncation/frequencyrestore; đây là kiểm tra tái lập nội bộ, chưa externalreview.
+- CPU input4096 TTFTmean Q4=315.765s/Q8=210.144s; intertokenTPS2.1749/1.9907. Actualserver n_ctx_slot=768/1280/2304/4352 thay vì requested640/1152/2176/4224; giữ cả hai. RSS không đồng nhất system-used, Q8RSSphi tuyến; không fit thành KV cô lập. Maxwholecase system4.4244GiB dưới6.5GB SI.
+- Đã đọc độc lập sysfs khi CPUjob hết/no server trướcqualitypilot: policy0min=max1800000;policy4/6min408000max2256000. Không cójobCPUcontextcònactive; hostsession89818 đãexit/collected.
+- QualityCPU pilot4IDs đã deploy/launch lúc12:13UTC, parent951569/server951668, output `/home/orangepi/slm_codex_runs/20261209/m3_quality_cpu_pilot_v1`, code `.../m3_quality_code/benchmarks`, inputs`.../m3_inputs/quality_inputs.jsonl`, warmup`.../performance_prompt.json`256tokens/hashbeba4b8e…. Đến12:20 đangRUNNING, đãxong001/016/031, còn046. Actualraw đãthấyEOS/nativecountdelta0/no truncation/cache0/temperature0/seed42/repeat1.1/ignoreEOSfalse; warmupstoplimit96. Chưa nhậnpilotcompleted/restoration khiprocesscònactive. Đọcactualreceipt; không launchtrùng. Khi4IDđủ/pilotCOMPLETED/cleanuprestored, auditrawrồi mới full60freshout.
+- Trong qualitypilot/full đang chạy: không compile/transferlargeNPU/chạyjobkhác trênboard. Cả2graph4608conversion đã xong; NPUcontextinference vẫn chưa có. Tiếp tục NPUvariable-contextcompile/pilot/sweep khi boardrảnh. Không cập nhật slides.
+
 ## Cập nhật 11:20 UTC / 18:20 giờ Việt Nam
 
 - G256 context4608 đã COMPLETED exit0. Artifact3929814660bytes, SHA256 `d835f26adfb27ffe162fb0fdc66220a76a915faede51fd991c738a9ce55f02df`, đã đọc hash file thực và đối chiếu manifest/size. Raw receipt/log/manifest và artifact verification ở `results/m3_npu_graphs_20261209/w8a8_g256_ctx4608/`. Không chạy lại conversion. Host peakRSS15736717312bytes, minavailable33562624bytes, maxswap3724201984bytes: dùng gần hết RAM/swap mặc định nhưng job hoàn tất, không có thay đổi cấu hình swap. Chưa có NPU inference cho cả hai graph4608.
