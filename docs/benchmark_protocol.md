@@ -32,7 +32,7 @@ Trần hiện hành **6.500.000.000 bytes = 6.053596735 GiB**, áp dụng cho he
 
 Guard generation CPU/NPU lấy mẫu khoảng50ms, dừng khi nhiệt≥80°C hoặc vượt ngân sách. CPU kiểm RAM khi nạp; NPU có dữ liệu all-phase. PeakCPU tổng hợp hiện chỉ thuộc cửa sổ generation. Cần ghi đúng cửa sổ đo, không gọi đó là peak cả vòng đời.
 
-CPU làm nguội dưới55°C trước mỗi lượt. NPU bắt đầu khi board rảnh và mát, thực hiện batch native1+5 liên tiếp. Hai chu kỳ nhiệt khác nhau; DVFS/nhiệt/thứ tự không random là giới hạn của đối chiếu này. Không tăng guard để nhận pass.
+CPU và NPU đều có cổng làm nguội dưới55°C trước từng lượt; mã C++ NPU gọi cool() trong vòng lặp. Clock profile, diễn biến nhiệt và thứ tự không random vẫn là giới hạn của đối chiếu này. Không tăng guard để nhận pass.
 
 ZRAM hiện có lzo-rle,disksize4157370368bytes,priority5. Giữ dữ liệu đang dùng. CPU có snapshot trước/sau và swap trước nạp, chưa có trace ZRAM vật lý liên tục đủ từng lượt. Dung lượng disksize không phải RAM thêm.
 

@@ -1,0 +1,70 @@
+{
+  "correction": "Both CPU and NPU gate each run below55C. Earlier batch-without-gate wording was incorrect; numerical results unchanged.",
+  "source": "runtime/rkllm/src/token_event_benchmark.cpp:cool() and per-run loop",
+  "telemetry_check": {
+    "W8": [
+      {
+        "run": 0,
+        "nearest_sample_distance_ms": 24.739013671875,
+        "temperature_near_run_start_c": 53.615
+      },
+      {
+        "run": 1,
+        "nearest_sample_distance_ms": 20.8603515625,
+        "temperature_near_run_start_c": 54.538
+      },
+      {
+        "run": 2,
+        "nearest_sample_distance_ms": 10.2685546875,
+        "temperature_near_run_start_c": 54.538
+      },
+      {
+        "run": 3,
+        "nearest_sample_distance_ms": 8.00390625,
+        "temperature_near_run_start_c": 55.461
+      },
+      {
+        "run": 4,
+        "nearest_sample_distance_ms": 0.26123046875,
+        "temperature_near_run_start_c": 54.538
+      },
+      {
+        "run": 5,
+        "nearest_sample_distance_ms": 7.6337890625,
+        "temperature_near_run_start_c": 54.538
+      }
+    ],
+    "G256": [
+      {
+        "run": 0,
+        "nearest_sample_distance_ms": 23.917724609375,
+        "temperature_near_run_start_c": 52.692
+      },
+      {
+        "run": 1,
+        "nearest_sample_distance_ms": 13.126708984375,
+        "temperature_near_run_start_c": 55.461
+      },
+      {
+        "run": 2,
+        "nearest_sample_distance_ms": 3.6005859375,
+        "temperature_near_run_start_c": 54.538
+      },
+      {
+        "run": 3,
+        "nearest_sample_distance_ms": 14.900390625,
+        "temperature_near_run_start_c": 54.538
+      },
+      {
+        "run": 4,
+        "nearest_sample_distance_ms": 0.475830078125,
+        "temperature_near_run_start_c": 54.538
+      },
+      {
+        "run": 5,
+        "nearest_sample_distance_ms": 8.146484375,
+        "temperature_near_run_start_c": 55.461
+      }
+    ]
+  }
+}

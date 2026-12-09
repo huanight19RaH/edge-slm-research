@@ -23,7 +23,7 @@ CPU chạy T8/TB8, ghim nghiêm ngặt vào lõi 0–7, giới hạn tối đa 1
 
 NPU dùng ba lõi, helper CPU 4–7 với chính sách xung gốc. G256 chậm hơn và có RSS cao hơn W8A8 thường trong phép thử này; chưa có kết luận về chất lượng. Không quy toàn bộ khác biệt cho riêng backend hoặc riêng quantization.
 
-TTFT CPU tính từ request HTTP loopback đến token event; NPU tính từ lời gọi rkllm_run đến callback. Cả hai loại trừ nạp model. Intertoken throughput dùng 127 khoảng thời gian giữa 128 token. CPU có cổng làm nguội trước mỗi lượt, trong khi NPU thực hiện batch native liên tiếp; nhiệt và DVFS chưa được cô lập hoàn toàn.
+TTFT CPU tính từ request HTTP loopback đến token event; NPU tính từ lời gọi rkllm_run đến callback. Cả hai loại trừ nạp model. Intertoken throughput dùng 127 khoảng thời gian giữa 128 token. CPU và NPU đều có cổng làm nguội dưới55°C trước từng lượt. Clock profile, diễn biến nhiệt và DVFS chưa được cô lập hoàn toàn.
 
 ## Đối chiếu task
 
