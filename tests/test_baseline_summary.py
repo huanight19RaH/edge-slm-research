@@ -1,5 +1,5 @@
 import pytest
-from benchmarks.summarize_streaming_baseline import summarize
+from benchmarks.summarize_streaming_baseline import summarize, intertoken_rate
 
 
 def record(t,warmup=False):
@@ -17,3 +17,8 @@ def test_warmup_excluded_and_inclusive_iqr():
     result=summarize([record(9999,True)]+[record(t) for t in [100,200,300,400,500]])
     assert result['n']==5
     assert result['ttft_ms']=={'median':300,'q1':200,'q3':400,'iqr':200}
+
+
+def test_intertoken_rate_uses_127_intervals_for_128_events():
+    events=[{'arrival_ms':i*10,'payload':{'tokens':[i]}} for i in range(128)]
+    assert intertoken_rate(events)==100
