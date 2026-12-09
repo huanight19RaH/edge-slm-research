@@ -1,5 +1,13 @@
 # W8A8_G256 — checkpoint 09/12/2026
 
+## Trạng thái mới nhất: board COMPLETED
+
+G256 đã đủ1warm-up+5measured, runnerexit0, statusCOMPLETED,128callback tokens/256input từnglượt, card1driverRKNPU, nativeW8A8_G256/runtime1.3.1/driver0.9.8. Hostsession38179 kết thúc và đã thu kết quả; không chạy lại. Rawlogs/callbacks/telemetry/configuration, summary và comparison ở `results/experiment_w8a8_g256_20261209/`. Summarizer tái kiểm counts/timing/device/alignedtelemetry;23tests đạt.
+
+MedianTTFT3.243714332s, intertoken4.4826152364tok/s, peakRSS3.3350563GiB, peaksystem4.6056137GiB, peaktemp64.692C. NormalW8A8 trước đó1.69868s/6.96912tok/s/3.10262GiBRSS. G256 chạy được nhưng chậm hơn và RSS cao hơn trong protocol này; chưa có điểm chất lượng, không kết luận G256 chất lượng hơn/kém. Không random thứ tự và chưa kiểm soát DVFS/nhiệt đầy đủ.
+
+Ưu tiên tiếp theo M1: đủ8cores ổn định + clock/affinity, hiệu chỉnh memorybudget/units và ZRAM, đối chiếu tiêu chí model của proposal/worksheet. Hai cấu hình NPU Qwen(W8 thường/G256) đã có bằng chứng thực; chưa tự công nhận toànM2 nếu đề cương bắt buộc thêmLlama3.2. Không sửa slides theo yêu cầu người dùng. Các trạng thái RUNNING và hướng dẫn deploy bên dưới là lịch sử đã được thay thế.
+
 ## Cập nhật 09/12 03:12UTC — conversion hoàn tất
 
 Conversion COMPLETED exit0, hostsession69102 đã thu kết quả. Artifact3922047132bytes, SHA256a50ef33529e21aa96a2ab1d0d575d4fe70a1753467024170c19a5e00074caf7e. Đã hash lại fileWSL, transferboard và hashboard khớp. Receipts/rawlog/manifest trong `results/experiment_w8a8_g256_20261209/converted/`. Không chạy lại conversion. Không có swap tạm để cleanup.
