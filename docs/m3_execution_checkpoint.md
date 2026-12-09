@@ -1,5 +1,13 @@
 # M3 execution checkpoint — 09/12/2026
 
+## Cập nhật 17:26 UTC09/12 / 00:26 ngày10/12 Việt Nam
+
+Q4pilot đãPILOT_COMPLETED/4IDs,rawreplayauditđạt,3EOS/1lengthlimit(nativecountsdelta0), exactinput/sampling/cache0/no truncation. Wholelifepeak system3325640704bytes/temp57.307C. Storedprofile+independentactualsysfsrestoređạt/processhết trướcfulljob. ArchiveSHA `28c87d3806c4800146496b45e592d4850263cb07f5de77c4e7156f148c624da9`/audit ở qualitybranch `results/m3_quality_q4_pilot_20261209/`,commit `42f4d20` đãpush. Khôngrerunpilot/không dùngpilotanswerthayfull.
+
+Đã launch Q4FULL60 mới,parent1127749,output `/home/orangepi/slm_codex_runs/20261209/m3_quality_q4_full_v1`,launcherfilecùngtên.launcher.txt,codeec41f91/collectorSHA820d92…khôngđổi trong `.../m3_quality_q4_code`. CanonicalreceiptRUNNING/0ID/noerror tại latestcheck. Chờactualcompletion/cleanup+actualfrequencyrestore,thuarchive/hash/auditall60rồimớichấm. KhôngNPU/compile/transferjobtrênboardkhiQ4active. Q8FULL60vàtoànbộCPU/NPUcontexts đãxong,khôngrerun.
+
+Qualitybranch42f4d20 thêm `benchmarks/npu_quality_contract.py` +8tests,selected42testsđạt. CHỈprovisionalpurecontract,CHƯAnativeC++runner/collector/realpilot. HeadercóWAITING1 (trướcđómôtảthiếustatenày);repositoryllm_demo chỉprintNORMALtext. ContractgiữWAITINGbytes/IDsriêng,ghépNORMALbytestrướcUTF8decode,khôngdoubleappendWAITING. EOS151645/151643đãcheckpinnedgeneration_config;RKLLMParamkhôngseedfield. PhảighiobservedEOS/inferredbelowcap/ambiguousatcapvàSDKreasonunavailable,khôngpretendSDKreportedreason/seed42. TiếptụcimplementNPUresidentqualityrunner+guard/rawmetadata/losslesscallback vàactualpilot khi boardrảnh;verifiedscoringvẫnthiếu,khônggọiM3PASS.
+
 ## Cập nhật 16:25 UTC / 23:25 giờ Việt Nam
 
 NPUcontextremaining7 đãCOMPLETED đủ7cases; parent1089381/children đãhết/boardrảnh trướcQ4pilot. ArchiveSHA `d2c9b67f7ab612de6c76757847f5857d45802e6047a9e370e1fe275c12faf8d5`,raw+remaining7audit/combinedsummary ở `results/m3_npu_context_20261209/`,commit `719337f` đãpush. Cộngfirstpilotthành8cases/48runs/40measured, counts/hash/events/RKNPU/guardđạt. W8TTFT512/1024/2048/4096=3.614/7.976/18.245/53.932s;G256=6.708/14.471/32.048/80.141s. TPStại4096=5.009/3.533. Maxsystemwholeprocess4.630GiB/temp70.23C. KhôngchạylạiCPU/NPUcontext. Chưa suy chấtlượngtừspeed,khônggọiKVcôlập.
