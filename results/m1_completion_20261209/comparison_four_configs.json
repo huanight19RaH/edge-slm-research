@@ -1,0 +1,46 @@
+[
+  {
+    "configuration": "CPU Q4_K_M",
+    "measured_n": 5,
+    "ttft_median_s": 16.528152454993688,
+    "intertoken_median_tps": 4.585758055098613,
+    "peak_rss_gib": 3.680133819580078,
+    "peak_system_used_gib": 3.178192138671875,
+    "peak_temp_c": 63.769,
+    "cpu_control": "T8/TB8 strict0-7 cap1.2GHz poll0",
+    "ttft_scope": "loopback HTTP request to token event"
+  },
+  {
+    "configuration": "CPU Q8_0",
+    "measured_n": 5,
+    "ttft_median_s": 10.177555873000529,
+    "intertoken_median_tps": 3.8384206951767936,
+    "peak_rss_gib": 5.155521392822266,
+    "peak_system_used_gib": 4.365814208984375,
+    "peak_temp_c": 66.538,
+    "cpu_control": "T8/TB8 strict0-7 cap1.2GHz poll0",
+    "ttft_scope": "loopback HTTP request to token event"
+  },
+  {
+    "configuration": "NPU W8A8",
+    "measured_n": 5,
+    "ttft_median_s": 1.698682645,
+    "intertoken_median_tps": 6.96911955501,
+    "peak_rss_gib": 3.1026229858398438,
+    "peak_system_used_gib": 4.388790130615234,
+    "peak_temp_c": 66.538,
+    "cpu_control": "3NPU cores; CPUhelpers4-7 restored governor/frequencies",
+    "ttft_scope": "rkllm_run call to token callback"
+  },
+  {
+    "configuration": "NPU W8A8_G256",
+    "measured_n": 5,
+    "ttft_median_s": 3.243714332,
+    "intertoken_median_tps": 4.4826152364,
+    "peak_rss_gib": 3.3350563049316406,
+    "peak_system_used_gib": 4.605613708496094,
+    "peak_temp_c": 64.692,
+    "cpu_control": "3NPU cores; CPUhelpers4-7 restored governor/frequencies",
+    "ttft_scope": "rkllm_run call to token callback"
+  }
+]

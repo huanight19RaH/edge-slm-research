@@ -1,5 +1,7 @@
 # P1-03: Mô hình Ngân sách Bộ nhớ (8GB RAM) & Giả định Kỹ thuật
 
+> Bản dưới là dự toán ban đầu. Hiệu chỉnh09/12 dùng sốđoCPU8 và workbooklive tại [empirical_memory_budget.xlsx](../../results/m1_completion_20261209/empirical_memory_budget.xlsx), [giải thíchnghiệmthu](../../docs/m1_m2_technical_acceptance_20261209.md). Không dùng nhậnđịnh antoàncontextdài bên dưới thay kiểmnghiệmM3.
+
 - **Phụ trách chính:** Phúc (`P1-03`)
 - **Phối hợp:** Nhật (`P1-02`, `P1-04`), Hưng (`P1-06`)
 - **Workbook & Dữ liệu kèm theo:**

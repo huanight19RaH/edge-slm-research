@@ -1,5 +1,9 @@
 # M1 completion checkpoint — 09/12/2026
 
+## Trạng thái mới nhất: M1/M2 kỹ thuật PASS
+
+CPU8core hoàn tất cảQ4/Q8, mỗi1warmup+5measured,exit0,đủ0-7cputime/affinitytừnglượt,clockmax1.2GHz,nhiệt63.769/66.538C. Hostsession46786 đã kếtthúc/thu kếtquả; không chạy lại. Frequencyprofile đãrestore vàsysfsđộc lập khớpbefore. Audit/raw/summary/bảng4cấu hình/workbook ởresults/m1_completion_20261209/. Excel16 nativeverifypass,source/deloyedhasheskhớp. Xem milestone_acceptance.json vàdocs/m1_m2_technical_acceptance_20261209.md; đây là technicalscope512,không phảiM3/M4/chấtlượng/toànđềtài. Bước tới: review/test/commit/pushm1branch,tíchhợpmain,sauđó mớiviếtplan/nộidungbáocáo,slidesmộtlần theo yêu cầu. Các trạngtháiđangchạy dướiđây là lịch sử.
+
 Ưu tiên hoàn thành M1/M2, không sửa slides. G256 board đã COMPLETED và đủ5lượt; main7b5564c đã push. M2 hai cấu hình Qwen W8A8/G256 có đầy đủ bằng chứng. Đề cương Google và worksheet đọc lại trực tiếp: Qwen HOẶC Llama, không bắt buộc cảhai;6.5GB SI là trần ghi trong đề cương. Không trì hoãn vì thiếuLlama hoặcW4 đã bỏ.
 
 ## CPU8core đang chạy

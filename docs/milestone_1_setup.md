@@ -1,45 +1,36 @@
-# Milestone 1: Memory Budget, ZRAM 4GB và CPU Baseline
+# Milestone 1: ngân sách RAM, ZRAM và baseline CPU
 
-## Milestone 1a: Tính toán Memory Budget & Thiết lập ZRAM 4GB trên Orange Pi 5
+## Phạm vi hiện hành
 
-### 1. Phân bổ ngưỡng bộ nhớ an toàn (Safe Budget: 6.5 GiB / 8.0 GiB)
-- **Tổng RAM vật lý:** ~7.7–8.0 GiB khả dụng trên Linux ARM64.
-- **Ngưỡng trần an toàn cho tiến trình nghiên cứu:** **6.5 GiB** (chừa ~1.5 GiB cho kernel, hệ điều hành, dịch vụ hệ thống và bộ đệm I/O để tránh OOM killer).
-- Thành phần tiêu thụ chính khi chạy SLM:
-  1. Trọng số mô hình (Model weights: ~1.8–3.4 GB tùy `Q4_K_M` / `Q8_0` / `W4A16` / `W8A8`).
-  2. Bộ đệm ngữ cảnh (KV Cache theo `512` -> `4096` tokens).
-  3. Scratchpad / Compute buffers của runtime (`llama.cpp` hoặc `librkllmrt.so`).
+Đề cương Google ghi Qwen2.5-3B-Instruct **hoặc** Llama3.2-3B-Instruct. Nhóm đã khóa Qwen revision aa8e72537993ba99e69dfaafa59ed015b17504d1; không bắt buộc làm cả hai model. M1 cần hai GGUF Q4_K_M/Q8_0, ngân sách weights + KV + OS/runtime và số đo CPU8lõi. Chất lượng60câu/context sweep thuộcM3.
 
-### 2. Hướng dẫn kiểm tra và cấu hình ZRAM 4GB (LZ4)
-Thực hiện trên Orange Pi 5 (TV3 phụ trách xác minh):
+## Ngưỡng và đại lượng
 
+- Trần đề cương:6500000000bytes=6.5GB SI=6.053596735GiB. Các runner resident CPU/NPU hiện dùng đúng trần này cho heuristic hệ thống MemTotal−MemAvailable, không phải riêng RSS.
+- MemTotal thực8314740736bytes, cần phân biệt RAM lắp đặt, RAM Linux thấy và MemAvailable.
+- RSS, file artifact và systemused là ba đại lượng khác nhau. Không cộng RSS vào systemused. ZRAMdisksize không được cộng thành RAM vật lý.
+- KV theo configQwen/FP16:2×36layers×2KVheads×128dim×2bytes=36864bytes/token;512tokens18MiB. Đây là lượng payload lý thuyết; runtime/alignment và cache type phải kiểm qua log.
+- OS0.55GiB và runtime0.45GiB trong workbook ban đầu là giả định, không dùng để nhận an toàn cho context chưa đo. Mô hình hiệu chỉnh phải ghi riêng OS trước nạp, RSS và PeakSystem; residual fit từ thực nghiệm không phải runtime được cô lập.
+
+## ZRAM đang có trên board
+
+ZRAM0 lzo-rle,disksize4157370368bytes,priority5, có dữ liệu swap đang sử dụng. Kernel liệt kê lzo/lzo-rle/zstd, không cólz4 trong snapshot. Yêu cầu đề cương là cóZRAM, không bắtbuộcLZ4/priority100. Giữ nguyên cấu hình thực đã hoạt động, ghi số liệu và tách logicalswap khỏi physicalcompressedRAM. ZRAM1 là thiết bị khác, không được tính là swap nếu chưa có mountpoint[SWAP].
+
+Chỉ đọc để kiểm tra:
 ```bash
-# Kiểm tra trạng thái RAM và swap hiện tại
-free -h
-zramctl
-
-# Nạp module zram nếu chưa kích hoạt
-sudo modprobe zram
-
-# Cấu hình zram0 dung lượng 4GB với thuật toán nén lz4
-sudo swapoff /dev/zram0 2>/dev/null || true
-echo lz4 | sudo tee /sys/block/zram0/comp_algorithm
-echo 4G | sudo tee /sys/block/zram0/disksize
-sudo mkswap /dev/zram0
-sudo swapon -p 100 /dev/zram0
-
-# Xác nhận lại cấu hình
-zramctl
-swapon --show
+free -b
+zramctl --bytes
+cat /proc/swaps
+cat /sys/block/zram0/mm_stat
 ```
+Không swapoff/reset ZRAM đang chứa dữ liệu để ép khớp hướng dẫn cũ.
 
----
+## Baseline CPU
 
-## Milestone 1b: CPU Baseline với `llama.cpp` (GGUF Q8_0 & Q4_K_M)
+Hai GGUF đã tạo từ cùng nguồn kiểm chứng, hash sau transfer. BaselineT2/TB1 cũ hợp lệ cho cấu hình đó nhưng chưa đủ yêu cầu8lõi. Hai warmupT4 trước chạmguard80C, không tính thành baseline.
 
-### Mục tiêu
-Thiết lập đường cơ sở (baseline) trên CPU 8 nhân ARM Cortex-A76/A55 trước khi chuyển sang NPU RK3588S:
-- Mô hình: `Qwen2.5-3B-Instruct` và `Llama-3.2-3B-Instruct`.
-- Định dạng: GGUF `Q8_0` và `Q4_K_M`.
-- Ghi nhận: Peak RAM, TTFT (ms), Decode (Tokens/s) và trạng thái ổn định dưới ngưỡng 6.5 GiB.
-- Lưu toàn bộ log và bảng tổng hợp vào thư mục `results/`.
+Nhánhfeat/m1-completion đang kiểm chứngT8/TB8,strictpin0-7,poll0,max1.2GHz/cụm để phù hợp tản nhiệt. Lưu source/hash, lệnh, frequencybefore/applied/restored, affinity/cputime từngthread vàclock. MỗiGGUF cần1warmup+5lượt,input256/output128/context512,guard80C/6.5GB SI. Không gọi đây là8lõi ởxungtốiđa mặc định. Xem m1_completion_checkpoint.md để biết trạng thái thực.
+
+## Đóng M1
+
+Chỉ đóng sau đủ số đo haiGGUF, xác minh8lõi thamgia,khôngvượtguard,hoànnguyênfrequency và đốichiếu dựtoánthựctế. Log/kernel evidence phải phân biệt OOM thật, guard chủđộng vàSIGKILL khôngrõnguyênnhân. Workbook hiệu chỉnh phải tách số đo512 khỏi dựbáocontextdài chưa kiểm nghiệm.

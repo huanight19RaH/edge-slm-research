@@ -1,0 +1,4 @@
+13233cc9f27b5c894f64411fa1a09440e901b87529acfb5bc442351fcf928f97  /home/orangepi/slm_codex_runs/20261209/llama.cpp/build/bin/llama-server
+e38ea719bd29defbd8e5d11b5e1d799572cea45a
+version: 1.1.0-dev (build 1, commit e38ea71)
+built with GNU 15.2.0 for Linux aarch64

@@ -1,4 +1,6 @@
 # Báo cáo Thiết lập OS và Baseline Hệ thống Orange Pi 5
+
+> Snapshot P0 lịch sử ở phần dưới không phải cấu hình nghiệm thu hiện tại. Hiện dùng desktop (GNOME/XFCE vẫn có process), trần6.5GB SI, ZRAMlzo-rle4157370368bytes/priority5. CPUbaseline8lõi được cap1.2GHz tạm thời rồi hoàn nguyên; NPUW8/G256 đã đo. Các dự toánW4/KV/headless và nhận định an toàn cũ không thay bằng chứng trong [hồ sơ nghiệm thu09/12](m1_m2_technical_acceptance_20261209.md). Không dùng bảng dự toán cũ để kết luận context chưa đo an toàn.
 **Dự án:** NCKH SLM Offline – Team B (Phúc – Nhật – Hưng)  
 **Deliverable Task P0-05:** `device_setup.md + idle baseline log`
 

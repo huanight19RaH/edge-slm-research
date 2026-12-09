@@ -82,3 +82,6 @@ graphify-out/
 
 # Bundled authoring dependencies (local junction)
 node_modules/
+
+# Reproducible authoring scratch outputs; final research artifacts live in results/
+outputs/

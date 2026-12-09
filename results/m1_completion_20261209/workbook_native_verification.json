@@ -1,0 +1,20 @@
+{
+  "status": "PASSED",
+  "source_file_sha256": "e26c5fcbed43d9f23e62c076b00a25e39cb73a2ff500c080745b7d49289ea871",
+  "native_engine": "Microsoft Excel 16.0",
+  "workbook_sheets": 3,
+  "formula_errors": [],
+  "q4_projected_system_gib": 3.178192138671875,
+  "q8_projected_system_gib": 4.440668106079102,
+  "tests": [
+    "Independent arithmetic",
+    "Context512 to1024 sensitivity",
+    "Missing context",
+    "Zero context",
+    "Inclusive threshold boundary",
+    "Over-budget boundary",
+    "Unchanged independent actual",
+    "Restored starting inputs",
+    "All formula cells checked"
+  ]
+}

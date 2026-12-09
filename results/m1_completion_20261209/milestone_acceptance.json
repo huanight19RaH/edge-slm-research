@@ -1,0 +1,40 @@
+{
+  "status": "TECHNICAL_ACCEPTANCE_PASSED",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "scope_basis": "Original proposal and P0-01 select Qwen OR Llama; W4 replaced with supported working format by user on2026-12-09",
+  "M1": {
+    "status": "PASSED_FOR_DEFINED_RESIDENT_CONTEXT512_PROTOCOL",
+    "cpu_cores": 8,
+    "cpu_profile": "T8/TB8 strict0-7, max1.2GHz, poll0; not unrestricted maximum-clock performance",
+    "measured_per_quantization": 5,
+    "frequency_restored": true,
+    "memory_budget_bytes": 6500000000,
+    "zram": "Existing lzo-rle swap active,4157370368bytes; no swap reset",
+    "workbook": "empirical_memory_budget.xlsx",
+    "cpu_evidence": "cpu_8core_audit.json",
+    "native_workbook_validation": "workbook_native_verification.json"
+  },
+  "M2": {
+    "status": "PASSED_FOR_APPROVED_TWO_FORMAT_SCOPE_AT_CONTEXT512",
+    "formats": [
+      "W8A8",
+      "W8A8_G256"
+    ],
+    "measured_per_format": 5,
+    "g128": "Init failed, excluded from successful comparisons",
+    "quality_conclusion": null
+  },
+  "limits": [
+    "One fixed performance prompt, input256/output128/context512, greedy with ignoreEOS for fixed output counts",
+    "CPU frequency capped; NPU helpers use restored clock policy; backend and quantization both change",
+    "CPU HTTP request-to-token and NPU call-to-callback timing scopes differ",
+    "RAM baseline is desktop system before load, not pure headless OS",
+    "Memory residual fitted in-sample at512 includes cache/ZRAM; not isolated runtime scratch",
+    "Swap/ZRAM captured before/after; no complete continuous physical-ZRAM trace for every CPU run",
+    "No quality60-question test, long-context sweep,15-turn stress or energy evaluation; these belong to M3/M4",
+    "No claim of cross-member reproduction; current review is host replay plus native Excel verification",
+    "Google worksheet/proposal left unchanged; task-sheet statuses may be stale"
+  ],
+  "slides": "Held unchanged until technical milestone closure, per user priority"
+}

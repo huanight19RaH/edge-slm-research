@@ -44,7 +44,7 @@ def evaluate(sample, additional_bytes=4*2**30, budget_bytes=6_500_000_000, max_t
     status='WAIT' if reasons else ('INCONCLUSIVE' if unknown else 'ELIGIBLE_FOR_OWNERSHIP_CHECK')
     return {'status':status,'launch_authorized':False,'reasons':reasons,'unknown':unknown,
             'additional_bytes_assumption':additional_bytes,'budget_bytes':budget_bytes,
-            'budget_policy':'conservative 6.5 GB SI pending team unit reconciliation',
+            'budget_policy':'6.5 GB SI per verified proposal, reconciled 2026-12-09',
             'next_step':'Wait if busy/unknown; otherwise establish exclusive board use and recheck immediately before inference'}
 
 

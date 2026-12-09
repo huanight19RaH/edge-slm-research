@@ -1,0 +1,26 @@
+{
+  "workbook": "results\\m1_completion_20261209\\empirical_memory_budget.xlsx",
+  "expected": "Calibri",
+  "pass": true,
+  "checked": {
+    "titleRanges": 0,
+    "theme": 2,
+    "normal": 1,
+    "worksheets": 3,
+    "cells": 551
+  },
+  "titleRanges": {},
+  "gutters": {},
+  "resultBodies": {},
+  "periodHeaders": {},
+  "supportingLabels": {},
+  "neutralHeaders": [],
+  "centerValues": {},
+  "authoredProse": {},
+  "stackedText": {},
+  "decisionFontSizes": {},
+  "violations": {},
+  "examples": {},
+  "coverGeometry": {},
+  "scope": "Saved Latin typography on worksheet cells and standard charts. Title spans are caller-specified; immediate neighbors are checked. Rendering, installed fonts, external templates and non-Latin fallback are outside this check."
+}

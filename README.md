@@ -1,6 +1,6 @@
 # edge-slm-research
 
-> Cập nhật 09/12/2026: đã có [CPU Q4/Q8 3B, 5 lượt/config](results/board_baseline_20261209/cpu_summary.json) và [NPU W8A8 3B, 5 lượt](results/npu_pinned_20261209/npu_summary.json), dùng source/hash đã kiểm chứng. CPU chạy T2/TB1 do điều kiện nhiệt, NPU có 3 cores và helper CPU [4,5,6,7]; đây là so sánh cấu hình triển khai, chưa cô lập hiệu ứng backend hoặc đánh giá chất lượng. [Báo cáo và slides số đo mới](https://github.com/huanight19RaH/edge-slm-research/tree/feat/report-measured-m1-m2) được lưu trên nhánh báo cáo riêng. **Phạm vi M2 đã đổi theo yêu cầu người dùng:** bỏ W4A16, dùng W8A8 thường và một biến thể RKLLM được hỗ trợ, chạy thực được trên board; không sửa driver. G128 đã conversion nhưng lỗi IOVA khi khởi tạo (0 lượt đo); G256 là ứng viên tiếp theo. Xem [quyết định và tiêu chí hiện tại](docs/m2_scope_decision_20261209.md).
+> Cập nhật 09/12/2026: [M1/M2 đã đạt nghiệm thu kỹ thuật theo protocol context512](docs/m1_m2_technical_acceptance_20261209.md): CPU Q4/Q8 đủ8lõi (cap1.2GHz) và NPU W8A8/W8A8_G256, mỗi cấu hình1warm-up+5lượt, cùng source/prompt đã kiểm chứng. [Bảng4cấu hình](results/m1_completion_20261209/comparison_four_configs.csv) và [workbook RAM hiệu chỉnh](results/m1_completion_20261209/empirical_memory_budget.xlsx) có raw evidence/kiểmExcelnative. W4A16 đã bỏ; G128 initlỗi được giữ bằngchứng. Chấtlượng/contextdài/stress thuộcM3/M4, chưa nhận hoànthành toànđềtài. Slides giữ phiênbảntrướcsốđo8lõi và sẽtổnghợp sau giaiđoạnnày.
 
 **Triển khai và Lượng tử hóa Mô hình Ngôn ngữ Nhỏ (SLM) Ngoại tuyến trên Thiết bị Biên Giới hạn Bộ nhớ**
 
@@ -15,7 +15,7 @@ Repository nghiên cứu khoa học và kỹ thuật triển khai các mô hình
 - **SoC:** Rockchip RK3588S
 - **CPU:** 8 nhân ARM (4x Cortex-A76 + 4x Cortex-A55)
 - **NPU:** Rockchip NPU 6 TOPS
-- **Bộ nhớ:** 8 GB LPDDR4X RAM (ngưỡng an toàn Memory Budget: **<= 6.5 GiB**, kết hợp ZRAM 4 GB)
+- **Bộ nhớ:** 8 GB LPDDR4X RAM (ngưỡng an toàn Memory Budget: **<= 6.5 GB SI (6.0536 GiB)**, kết hợp ZRAM 4 GB)
 - **Hệ điều hành:** Linux ARM64 (Ubuntu / Armbian / Debian for RK3588)
 
 ### Mô hình nghiên cứu
@@ -24,7 +24,7 @@ Repository nghiên cứu khoa học và kỹ thuật triển khai các mô hình
 
 ### Định dạng lượng tử hóa đối chứng
 - **CPU Baseline (`llama.cpp`):** GGUF `Q8_0`, `Q4_K_M`
-- **NPU Acceleration (`RKLLM`):** `W8A8` đã kiểm chứng; biến thể nhóm đang kiểm chứng; W4A16 đã bỏ khỏi phạm vi.
+- **NPU Acceleration (`RKLLM`):** `W8A8` đã kiểm chứng; G256 đã chạy và đo thành công; W4A16 đã bỏ khỏi phạm vi.
 
 ### Tham số khảo sát
 - **Context Length (KV Cache):** `512`, `1024`, `2048`, `4096` tokens
@@ -58,7 +58,7 @@ edge-slm-research/
 | :--- | :--- | :--- | :--- |
 | **TV1** | Model & Quantization Formats Engineer | `quantization/` | Chuyển đổi model sang RKLLM (`W8A8`, biến thể nhóm) và GGUF (`Q4_K_M`, `Q8_0`) |
 | **TV2** | NPU Runtime Engineer | `runtime/` | Triển khai RKLLM Runtime, quản lý context length và driver NPU |
-| **TV3** | CPU Baseline & Memory Profiler | `benchmarks/` | Đối chứng CPU qua `llama.cpp`, cấu hình ZRAM, giám sát Peak RAM chống OOM dưới 6.5 GiB |
+| **TV3** | CPU Baseline & Memory Profiler | `benchmarks/` | Đối chứng CPU qua `llama.cpp`, cấu hình ZRAM, giám sát Peak RAM chống OOM dưới 6.5 GB SI (6.0536 GiB) |
 | **TV4** | Evaluation Dataset & Quality Lead | `datasets/` | Xây dựng tập hiệu chuẩn (Calibration) và bộ 60 câu hỏi kiểm thử phân tầng |
 | **TV5** | Latency Benchmark & Demo Lead | `app/`, `experiments/` | Đo TTFT, Tokens/s, xây dựng giao diện Chatbot ngoại tuyến và tổng hợp báo cáo |
 
@@ -67,7 +67,7 @@ edge-slm-research/
 ## 3. Lộ trình nghiên cứu (Milestones 1–4)
 
 - **Milestone 1 — Memory Budget, ZRAM & CPU Baseline:**
-  Tính toán phân bổ bộ nhớ dưới ngưỡng an toàn 6.5 GiB, cấu hình ZRAM 4 GB trên Orange Pi 5, chạy mốc chuẩn CPU với `llama.cpp` (`Q8_0` và `Q4_K_M`). Xem chi tiết tại [docs/milestone_1_setup.md](docs/milestone_1_setup.md).
+  Tính toán phân bổ bộ nhớ dưới ngưỡng an toàn 6.5 GB SI (6.0536 GiB), cấu hình ZRAM 4 GB trên Orange Pi 5, chạy mốc chuẩn CPU với `llama.cpp` (`Q8_0` và `Q4_K_M`). Xem chi tiết tại [docs/milestone_1_setup.md](docs/milestone_1_setup.md).
 - **Milestone 2 — Biên dịch & Chạy thử nghiệm NPU RKLLM:**
   Biên dịch và hiệu chuẩn `W8A8`, triển khai và chạy xác minh trên NPU RK3588S. Theo quyết định 09/12, bỏ W4A16; kiểm chứng thêm một biến thể được hỗ trợ thực thi thành công, giữ nguồn và protocol đối chiếu.
 - **Milestone 3 — Khảo sát KV Cache & Đánh giá chất lượng:**

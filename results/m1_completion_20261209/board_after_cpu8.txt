@@ -1,0 +1,64 @@
+Wed Dec  9 04:52:12 AM UTC 2026
+               total        used        free      shared  buff/cache   available
+Mem:      8314740736  1285271552  3438764032    59437056  3735302144  7029469184
+Swap:     4157366272   662700032  3494666240
+NAME       ALGORITHM   DISKSIZE      DATA     COMPR     TOTAL STREAMS MOUNTPOINT
+/dev/zram1 zstd       209715200         0         0         0       8 
+/dev/zram0 lzo-rle   4157370368 661438464 208677917 220102656       8 [SWAP]
+661438464 208677917 220102656 4157370368 327503872    21487     1095    10889    56390
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	4059928		647168		5
+# configuration values for the orangepi-zram-config service
+#
+# enable the orangepi-zram-config service?
+ENABLED=true
+
+# Zram swap enabled by default, unless set to disabled
+# SWAP=false
+
+# percentage of zram used as swap compared to physically available DRAM.
+# Huge overcommitment (300) is possible and sometimes desirable. See
+# https://forum.armbian.com/topic/5565-zram-vs-swap/?do=findComment&comment=61082
+# and don't forget to adjust $MEM_LIMIT_PERCENTAGE below too.
+# ZRAM_PERCENTAGE=50
+
+# percentage of DRAM available to zram. If this amount is exceeded the zram
+# devices used for swap simply behave as if the device is full. You need to
+# adjust/increase this value only if you want to work with massive memory
+# overcommitment (ZRAM_PERCENTAGE exceeding 150 for example)
+# MEM_LIMIT_PERCENTAGE=50
+
+# create how many zram devices max for swap
+# ZRAM_MAX_DEVICES=4
+
+# Which algorithm for zram based swapping. Seems lzo is best choice on ARM:
+# https://forum.armbian.com/topic/8161-swap-on-sbc/?do=findComment&comment=61668
+# SWAP_ALGORITHM=lzo
+
+# Which algorithm to choose for zram based ramlog partition
+# RAMLOG_ALGORITHM=zstd
+
+# Which algorithm to choose for zram based /tmp
+# TMP_ALGORITHM=zstd
+
+# Size for zram based /tmp, total memory / 2 by default
+# TMP_SIZE=500M
+
+# If defined a separate partition will be used as zram backing device. Be CAREFUL
+# which partition you assign and read starting from CONFIG_ZRAM_WRITEBACK in
+# https://www.kernel.org/doc/Documentation/blockdev/zram.txt
+# ZRAM_BACKING_DEV=/dev/nvme0n2
+/sys/devices/system/cpu/cpufreq/policy0
+1800000
+1800000
+ondemand
+/sys/devices/system/cpu/cpufreq/policy4
+408000
+2256000
+ondemand
+/sys/devices/system/cpu/cpufreq/policy6
+408000
+2256000
+ondemand
+inactive
+841202 bash -c date -u; free -b; zramctl --bytes; cat /sys/block/zram0/mm_stat; cat /proc/swaps; cat /etc/default/orangepi-zram-config; for c in /sys/devices/system/cpu/cpufreq/policy*; do echo "$c"; cat "$c/scaling_min_freq" "$c/scaling_max_freq" "$c/scaling_governor"; done; systemctl is-active edge-slm-chat.service; pgrep -af "llama-server|token_event_benchmark|streaming_cpu_baseline" || true
