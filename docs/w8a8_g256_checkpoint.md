@@ -1,5 +1,13 @@
 # W8A8_G256 — checkpoint 09/12/2026
 
+## Cập nhật 09/12 03:12UTC — conversion hoàn tất
+
+Conversion COMPLETED exit0, hostsession69102 đã thu kết quả. Artifact3922047132bytes, SHA256a50ef33529e21aa96a2ab1d0d575d4fe70a1753467024170c19a5e00074caf7e. Đã hash lại fileWSL, transferboard và hashboard khớp. Receipts/rawlog/manifest trong `results/experiment_w8a8_g256_20261209/converted/`. Không chạy lại conversion. Không có swap tạm để cleanup.
+
+Đã kiểm board rảnh, temp48.076C, chatserviceinactive; khởi chạy wrapper driver-aware cùngbinary/prompt tại `npu_g256_v1`, hostsession38179. Tiến trình guard đang xác minh hash rồi chạy 1+5 lượt. Đọc actual configuration/runtime/runs trước quyết định; không chạy trùng và không nhận inference thành công khi chưa đủ bằng chứng.
+
+M1 phát hiện quan trọng: policy0(littlecores) scaling_min_freq=scaling_max_freq=1800000kHz dù governorondemand, trong khi policy4/6 min408000,max2256000. Không kết luận nguyên nhân nhiệt từ snapshot này; cần lưu cấu hình và thử frequency cap/loweringmin có kiểm soát, hoàn nguyên sau thử. Không tìm thấy quạt qua lần liệt kê hwmon sơ bộ, chưa chứng minh không có quạt. Ưu tiênM1/M2, chưa sửa slide.
+
 ## Ưu tiên mới nhất của người dùng
 
 Tạm dừng sửa/build/render slides. Ưu tiên giải quyết và kiểm chứng M1/M2 trước; sau đó mới tổng hợp plan và nội dung lên slides. PR#6 giữ nguyên trong giai đoạn này. Việc cập nhật slide ngay sau G256 trong checkpoint cũ dưới đây đã bị thay thế. Automation đã cập nhật cả ưu tiên này và công việc M1; không kết thúc chỉ vì G256 xong khi M1 vẫn còn việc khả thi.
