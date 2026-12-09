@@ -1,5 +1,32 @@
 # M3 raw quality collection — implementation checkpoint
 
+## Actual board pilot completed 09/12/2026, about 12:21 UTC
+
+The four registered pilot IDs (one per category, including Vietnamese QA) completed
+with natural EOS, zero emitted-ID/native-count discrepancies, exact prompt counts,
+no truncation and no prompt-cache reuse. Native generation settings confirm
+temperature0 / seed42 / repeat1.1 / ignoreEOSfalse / registered per-item limits.
+Raw replay audit passes. Whole-lifecycle peak system-used4669067264bytes,
+temperature61C; the frequency profile and an independent post-job sysfs read
+confirm restoration. No correctness or faithfulness scores have been assigned.
+
+Preserved pilot archive and audit: `results/m3_quality_pilot_20261209/`.
+Archive SHA256 `5107891ab69b99aeacfef3b2a0715c0ec364fc1dd4cb3528de49c536472aa1fe`.
+`benchmarks/audit_cpu_quality.py` reproduces the raw-stream checks without
+extracting or modifying the archive. Deployed code hashes match host source in
+`results/m3_quality_preparation_20261209/deployed_source.json`.
+
+After accepting this collection pilot, the fresh full60 run was launched at
+`/home/orangepi/slm_codex_runs/20261209/m3_quality_cpu_full_v1`. Check actual
+`receipt.json`, owned processes and launcher log; do not start a duplicate or
+compile/transfer/benchmark NPU while this board workload is active. When finished,
+collect a separate immutable archive, verify all60 IDs and restoration, then score
+only verified metrics. Preserve partial failures and investigate before any new
+attempt. The pilot's four answers are not substituted into the full60 run.
+
+The paragraphs below retain the implementation and pilot protocol history;
+the actual board status above supersedes their former not-yet-deployed wording.
+
 Branch: `feat/m3-quality-collection`. No quality model execution or scoring has
 been performed on this branch. The board is reserved for the context sweep.
 

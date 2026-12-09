@@ -1,0 +1,14 @@
+{
+  "source_commit": "f53513f",
+  "board_code": "/home/orangepi/slm_codex_runs/20261209/m3_quality_code/benchmarks",
+  "files_sha256": {
+    "collect_cpu_quality.py": "57cf73cddf665a86d248fc09ceb5d5ea7a6da0ac64c61763e323889ed3002f04",
+    "quality_collection_contract.py": "12102616e6bd1618c8f29cae79e450124767c54ad1114d1c1365aa6ad64cbb43",
+    "streaming_cpu_baseline.py": "71aeab65a54e12dc8abaf86de19283d8b37d47618a946011dfdd604ad9199fba",
+    "cpu_frequency_guard.py": "5138d5880cede6f0b16ec11a632d0d7369ace4d65ea11f9773cb738c145f2e62"
+  },
+  "input_sha256": "180a8698b57f230305c2323b7817dd68d8e871b2981faa36981bb357404585d3",
+  "pilot_pid": 951569,
+  "pilot_output": "/home/orangepi/slm_codex_runs/20261209/m3_quality_cpu_pilot_v1",
+  "status": "DEPLOYED_PILOT_LAUNCHED_NOT_FULL_COLLECTION"
+}
