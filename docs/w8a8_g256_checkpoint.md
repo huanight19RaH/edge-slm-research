@@ -1,5 +1,11 @@
 # W8A8_G256 — checkpoint 09/12/2026
 
+## Ưu tiên mới nhất của người dùng
+
+Tạm dừng sửa/build/render slides. Ưu tiên giải quyết và kiểm chứng M1/M2 trước; sau đó mới tổng hợp plan và nội dung lên slides. PR#6 giữ nguyên trong giai đoạn này. Việc cập nhật slide ngay sau G256 trong checkpoint cũ dưới đây đã bị thay thế. Automation đã cập nhật cả ưu tiên này và công việc M1; không kết thúc chỉ vì G256 xong khi M1 vẫn còn việc khả thi.
+
+Kiểm tra M1 lúc 09/12 02:28UTC: board có ZRAM0 lzo-rle,4157370368bytes,priority5; algorithms khả dụng lzo/lzo-rle/zstd, chưa cólz4; không reset ZRAM đang dùng để khớp tài liệu. Governor ondemand trên3policies, các coolingdevice được đọc là GPU/cpufreq, chưa xác nhận quạt điều khiển được. Cần tìm điều kiện8CPU ổn định dướiguard80C và clock/affinity evidence; đồng thời thống nhất budget6500000000bytes với docs/config đang6.5GiB, hiệu chỉnh dự toán bằng số đo thực và đối chiếu đủmodel theo đề cương. Không tự thu hẹp tiêu chí hoặc coi giới hạn là hoàn tất.
+
 ## Trạng thái mới nhất
 
 RUNNING conversion trong WSL. Nhánh `feat/experiment-w8a8-g256`, worktree `C:/Users/ADMIN/.codex/worktrees/slm-w8a8-g256/edge-slm-research`. Wrapper đã mở rộng G256; 23 tests đạt. Commit c49dd9f đã push. Host session69102 chỉ là tham chiếu; receipt/process thực là nguồn trạng thái. Không khởi chạy trùng.
