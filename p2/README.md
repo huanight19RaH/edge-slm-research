@@ -24,7 +24,8 @@ p2/
     ├── p2_03_rkllm_3b_manifest.json           # P2-03: Manifest tổng hợp 3B (W8A8, W8A8_G256, W8A8_G128) + trạng thái board
     ├── p2_03_w4a16_blocker.json               # P2-03: Bằng chứng có cấu trúc về giới hạn phần cứng/SDK đối với W4A16 trên RK3588S
     ├── p2_03_w4a16_guardrail.txt              # P2-03: Log chạy thực tế guardrail từ setup/quantization/convert_rkllm.py
-    └── p2_quantization_results.md             # P2-01 & P2-03: Bảng tổng hợp kết quả sau khi lượng tử hóa (kích thước, SHA256, NPU board)
+    ├── p2_quantization_results.md             # P2-01 & P2-03: Bảng tổng hợp kết quả sau khi lượng tử hóa (kích thước, SHA256, NPU board)
+    └── nhat_runtime_results.md                # Tổng hợp kết quả đo CPU/NPU thực tế trên Orange Pi 5 của Nhật (M1/M2)
 ```
 
 ## Tóm tắt kết quả các Task của Phúc (P2)
