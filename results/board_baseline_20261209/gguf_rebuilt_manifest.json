@@ -1,0 +1,45 @@
+{
+  "pinned_llamacpp_tag": "b12776",
+  "timestamp_utc": "2026-12-09T00:10:30.902422+00:00",
+  "hf_dir": "C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\hf_model",
+  "artifacts": {
+    "F16": {
+      "path": "C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\gguf\\qwen2.5-3b-instruct-f16.gguf",
+      "bytes": 6178316832,
+      "gib": 5.754,
+      "sha256": "bdb7182366d195b937d41cd6aee4d7343eb47a4d7c29a0805c93e8a4f1ebc0b1",
+      "command": "C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\venv\\Scripts\\python.exe C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\llama.cpp\\convert_hf_to_gguf.py C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\hf_model --outfile C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\gguf\\qwen2.5-3b-instruct-f16.gguf --outtype f16"
+    },
+    "Q8_0": {
+      "path": "C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\gguf\\qwen2.5-3b-instruct-Q8_0.gguf",
+      "bytes": 3285475872,
+      "gib": 3.0598,
+      "sha256": "0c3a409bf4b3dc0c0c0b93aa774584effe716d398047fd8fa1a0fd53ddd1a3c2",
+      "command": "C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\bin\\llama-quantize.exe C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\gguf\\qwen2.5-3b-instruct-f16.gguf C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\gguf\\qwen2.5-3b-instruct-Q8_0.gguf Q8_0"
+    },
+    "Q4_K_M": {
+      "path": "C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\gguf\\qwen2.5-3b-instruct-Q4_K_M.gguf",
+      "bytes": 1929902624,
+      "gib": 1.7974,
+      "sha256": "ae06d8ef12ad18a927cfa1667110f3311a8833518a937158ce16c26324808885",
+      "command": "C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\bin\\llama-quantize.exe C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\gguf\\qwen2.5-3b-instruct-f16.gguf C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\gguf\\qwen2.5-3b-instruct-Q4_K_M.gguf Q4_K_M"
+    }
+  },
+  "convert_log_tail": [
+    "Writing:  81%|████████▏ | 5.03G/6.17G [00:07<00:01, 708Mbyte/s]",
+    "Writing:  83%|████████▎ | 5.14G/6.17G [00:07<00:01, 715Mbyte/s]",
+    "Writing:  85%|████████▍ | 5.23G/6.17G [00:07<00:01, 722Mbyte/s]",
+    "Writing:  86%|████████▋ | 5.34G/6.17G [00:08<00:01, 703Mbyte/s]",
+    "Writing:  88%|████████▊ | 5.45G/6.17G [00:08<00:01, 701Mbyte/s]",
+    "Writing:  90%|████████▉ | 5.54G/6.17G [00:08<00:00, 712Mbyte/s]",
+    "Writing:  91%|█████████▏| 5.65G/6.17G [00:08<00:00, 721Mbyte/s]",
+    "Writing:  93%|█████████▎| 5.75G/6.17G [00:08<00:00, 714Mbyte/s]",
+    "Writing:  95%|█████████▍| 5.85G/6.17G [00:08<00:00, 718Mbyte/s]",
+    "Writing:  96%|█████████▋| 5.95G/6.17G [00:09<00:00, 563Mbyte/s]",
+    "Writing:  97%|█████████▋| 6.02G/6.17G [00:09<00:00, 520Mbyte/s]",
+    "Writing:  99%|█████████▉| 6.11G/6.17G [00:09<00:00, 472Mbyte/s]",
+    "Writing: 100%|█████████▉| 6.16G/6.17G [00:09<00:00, 454Mbyte/s]",
+    "Writing: 100%|██████████| 6.17G/6.17G [00:09<00:00, 644Mbyte/s]",
+    "INFO:hf-to-gguf:Model successfully exported to C:\\Users\\ADMIN\\_Project\\SLM_edge_device\\.runtime\\pinned_20261209\\gguf\\qwen2.5-3b-instruct-f16.gguf"
+  ]
+}

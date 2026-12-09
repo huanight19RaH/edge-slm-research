@@ -1,0 +1,16 @@
+[
+  {
+    "quantization": "Q4_K_M",
+    "path": "/home/orangepi/slm_codex_runs/20261209/models/qwen2.5-3b-instruct-Q4_K_M.gguf",
+    "sha256": "ae06d8ef12ad18a927cfa1667110f3311a8833518a937158ce16c26324808885",
+    "bytes": 1929902624,
+    "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+  },
+  {
+    "quantization": "Q8_0",
+    "path": "/home/orangepi/slm_codex_runs/20261209/models/qwen2.5-3b-instruct-Q8_0.gguf",
+    "sha256": "0c3a409bf4b3dc0c0c0b93aa774584effe716d398047fd8fa1a0fd53ddd1a3c2",
+    "bytes": 3285475872,
+    "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+  }
+]
