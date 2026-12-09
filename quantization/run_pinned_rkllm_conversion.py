@@ -16,13 +16,14 @@ def sha(path):
     with Path(path).open('rb') as stream: return hashlib.file_digest(stream,'sha256').hexdigest()
 
 
-def build_command(root,model_dir,out,dataset,dtype):
+def build_command(root,model_dir,out,dataset,dtype,max_context=2048):
     if dtype not in ('w8a8','w8a8_g128','w8a8_g256'):
         raise ValueError('Unsupported experiment dtype')
+    if max_context<128 or max_context>32768 or max_context%128: raise ValueError('Invalid compile context')
     return [sys.executable,str(root/'setup/quantization/convert_rkllm.py'),
             '--model-dir',str(model_dir.resolve()),'--out-dir',str(out),
             '--platform','rk3588','--dtype',dtype,'--algorithm','normal',
-            '--optimization-level','0','--num-npu-core','3','--max-context','2048',
+            '--optimization-level','0','--num-npu-core','3','--max-context',str(max_context),
             '--hybrid-rate','0','--dataset',str(dataset),'--device','cpu','--load-dtype','float16']
 
 
@@ -31,6 +32,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--model-dir',required=True); p.add_argument('--out-dir',required=True)
     p.add_argument('--dtype',choices=['w8a8','w8a8_g128','w8a8_g256'],default='w8a8')
+    p.add_argument('--max-context',type=int,default=2048)
     p.add_argument('--allow-local-swap',action='store_true',
                    help='Allow documented host-only swap while retaining emergency headroom')
     a=p.parse_args()
@@ -50,9 +52,9 @@ def main():
     if sha(dataset)!=calibration['sha256']: raise ValueError('Calibration hash mismatch')
     out=Path(a.out_dir); out.mkdir(parents=True,exist_ok=True)
     if (out/'run_receipt.json').exists(): raise ValueError('Use a fresh output directory')
-    command=build_command(root,Path(a.model_dir),out,dataset,a.dtype)
+    command=build_command(root,Path(a.model_dir),out,dataset,a.dtype,a.max_context)
     receipt={'source_revision':source['revision'],'source_file_hashes':verified,
-             'quantized_dtype':a.dtype,'hybrid_rate':0,
+             'quantized_dtype':a.dtype,'hybrid_rate':0,'compiled_max_context':a.max_context,
              'calibration_sha256':calibration['sha256'],'calibration_status':calibration['status'],
              'toolkit_actual_version':version,'command':command,
              'torch_actual_version':importlib.metadata.version('torch'),

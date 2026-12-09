@@ -1,0 +1,49 @@
+{
+  "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "tokenizer_files_verified": {
+    "config.json": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+  },
+  "context_cases": [
+    {
+      "input_tokens": 512,
+      "context_tokens": 640,
+      "file": "input_512.json",
+      "sha256": "a14d50098d7a0a53636ed17fbc487f6a5f5dd7e67682ad60d28f5e7f88ae6117"
+    },
+    {
+      "input_tokens": 1024,
+      "context_tokens": 1152,
+      "file": "input_1024.json",
+      "sha256": "8bdf3d6ff6d123755d80feeeb34d479db26921327fa97053353a0a46a11e202e"
+    },
+    {
+      "input_tokens": 2048,
+      "context_tokens": 2176,
+      "file": "input_2048.json",
+      "sha256": "569e21b5e7ae4861187e51bf32981c8abe5dcb0c64161566981b224a4cf4db58"
+    },
+    {
+      "input_tokens": 4096,
+      "context_tokens": 4224,
+      "file": "input_4096.json",
+      "sha256": "e5afe88f6189523ed1527b17d77d1cc9afd448237fa744f8c0ba30315c516852"
+    }
+  ],
+  "context_semantics": "Input token bins include ChatML; runtime context additionally reserves128 output tokens",
+  "quality_dataset_sha256": "ff0328f5fa38f37a3dc806e53dc7dacdfabf1cecdd87306fd5bb08685525be2c",
+  "quality_input_sha256": "180a8698b57f230305c2323b7817dd68d8e871b2981faa36981bb357404585d3",
+  "quality_items": 60,
+  "category_counts": {
+    "logic_reasoning": 15,
+    "knowledge_qa": 15,
+    "summarization": 15,
+    "instruction_following": 15
+  },
+  "max_quality_input_tokens": 320,
+  "max_quality_requested_total": 448,
+  "quality_status": "PREPARED_NOT_EXECUTED_OR_SCORED"
+}
