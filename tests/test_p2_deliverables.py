@@ -90,11 +90,13 @@ def test_p2_03_w4a16_blocker_and_3b_manifest_consistency() -> None:
 
     # Cross-check SHA256s in p2 manifest against underlying converted manifests and checksums.sha256
     checksum_text = (REPO_ROOT / "p2" / "results" / "checksums.sha256").read_text(encoding="utf-8")
+    results_md = (REPO_ROOT / "p2" / "results" / "p2_quantization_results.md").read_text(encoding="utf-8")
     for dtype, entry in artifacts.items():
         raw_manifest = json.loads((REPO_ROOT / entry["evidence_manifest"]).read_text(encoding="utf-8"))
         assert entry["sha256"] == raw_manifest["sha256"]
         assert entry["bytes"] == raw_manifest["bytes"]
         assert entry["sha256"] in checksum_text
+        assert entry["sha256"] in results_md
 
     # Verify build_convert_command rejects w4a16 and keeps rk3588 pinned parameters for w8a8/w8a8_g256
     cmd = build_convert_command(

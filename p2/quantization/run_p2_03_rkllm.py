@@ -374,7 +374,84 @@ def reconcile_3b_manifest(
 
     checksum_path = repo_root / "p2" / "results" / "checksums.sha256"
     checksum_path.write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
+
+    write_results_markdown(repo_root, consolidated, cal_p2)
     return consolidated
+
+
+def write_results_markdown(
+    repo_root: Path,
+    consolidated: dict[str, Any],
+    cal_p2: dict[str, Any],
+) -> Path:
+    artifacts = consolidated["rkllm_3b_artifacts"]
+    w8 = artifacts["w8a8"]
+    g256 = artifacts["w8a8_g256"]
+    g128 = artifacts["w8a8_g128"]
+    blocker = consolidated["w4a16_blocker"]
+
+    md_lines = [
+        "# Kết quả Lượng tử hóa Phase 2 (`P2-01` & `P2-03`) — `Qwen/Qwen2.5-3B-Instruct`",
+        "",
+        f"- **Model gốc:** `{consolidated['source_model']['repo_id']}` (revision `{consolidated['source_model']['revision']}`)",
+        f"- **Toolchain:** `rkllm-toolkit=={consolidated['toolchain']['rkllm_toolkit_version']}` (`target_platform=\"rk3588\"`, `num_npu_core=3`, `max_context=2048`, `optimization_level=0`, `algorithm=\"normal\"`)",
+        f"- **Phụ trách:** Phúc (`P2-01`, `P2-03`)",
+        "",
+        "---",
+        "",
+        "## 1. Kết quả Bộ Calibration (`P2-01`)",
+        "",
+        f"- **Tệp dataset:** [`calibration_p2_v1.json`](../datasets/calibration_p2_v1.json) (`{cal_p2['sample_count']}` mẫu, `{cal_p2['dataset_bytes']:,}` bytes)",
+        f"- **SHA256:** `{cal_p2['dataset_sha256']}`",
+        f"- **Phân bổ:** `{cal_p2['distribution']['by_language']['vi']}` tiếng Việt + `{cal_p2['distribution']['by_language']['en']}` tiếng Anh; `16` mẫu/nhóm trên `4` nhóm tác vụ; `{cal_p2['distribution']['domain_count']}` lĩnh vực (`CC0-1.0`)",
+        (
+            f"- **Độ dài token (`Qwen2Tokenizer`):** input `{cal_p2['token_statistics']['input_tokens']['min']}`–`{cal_p2['token_statistics']['input_tokens']['max']}` "
+            f"(median `{cal_p2['token_statistics']['input_tokens']['median']}`, tổng `{cal_p2['token_statistics']['input_tokens']['total']:,}`); "
+            f"target `{cal_p2['token_statistics']['target_tokens']['min']}`–`{cal_p2['token_statistics']['target_tokens']['max']}` "
+            f"(median `{cal_p2['token_statistics']['target_tokens']['median']}`, tổng `{cal_p2['token_statistics']['target_tokens']['total']:,}`)"
+        ),
+        f"- **Kiểm tra tách biệt 60 câu đánh giá:** `{cal_p2['evaluation_disjointness_audit']['status']}` (`overlap_count = {cal_p2['evaluation_disjointness_audit']['overlap_count']}` trên cả `evaluation_dataset.jsonl` và `evaluation_dataset_en.jsonl`)",
+        "",
+        "---",
+        "",
+        "## 2. Kết quả Lượng tử hóa RKLLM `3B` (`P2-03`)",
+        "",
+        "| Định dạng (`dtype`) | Trạng thái Convert (Host x86_64) | Dung lượng (`bytes` / `GiB` / `GB`) | SHA256 | Thời gian & Peak Host RAM | Trạng thái trên Orange Pi 5 (`RK3588S`) |",
+        "| :--- | :---: | :---: | :--- | :---: | :--- |",
+        (
+            f"| **`w8a8`** | `{w8['conversion_status']}` | `{w8['bytes']:,}` (`{w8['gib']:.4f} GiB` / `{w8['gb_si']:.4f} GB`) | `{w8['sha256']}` | "
+            f"`{w8['conversion_duration_s']} s` · `{w8['host_peak_rss_gib']} GiB` RSS (`{w8['host_peak_swap_gib']} GiB` swap) | "
+            f"**Đạt (5 lượt):** TTFT `{w8['board_summary']['ttft_median_s']} s`, decode `{w8['board_summary']['intertoken_median_tps']} tok/s`, "
+            f"Peak RSS `{w8['board_summary']['peak_rss_gib']} GiB`, Peak Sys `{w8['board_summary']['peak_system_used_gib']} GiB` |"
+        ),
+        (
+            f"| **`w8a8_g256`** | `{g256['conversion_status']}` | `{g256['bytes']:,}` (`{g256['gib']:.4f} GiB` / `{g256['gb_si']:.4f} GB`) | `{g256['sha256']}` | "
+            f"`{g256['conversion_duration_s']} s` · `{g256['host_peak_rss_gib']} GiB` RSS (`{g256['host_peak_swap_gib']} GiB` swap) | "
+            f"**Đạt (5 lượt):** TTFT `{g256['board_summary']['ttft_median_s']} s`, decode `{g256['board_summary']['intertoken_median_tps']} tok/s`, "
+            f"Peak RSS `{g256['board_summary']['peak_rss_gib']} GiB`, Peak Sys `{g256['board_summary']['peak_system_used_gib']} GiB` |"
+        ),
+        (
+            f"| **`w8a8_g128`** | `{g128['conversion_status']}` | `{g128['bytes']:,}` (`{g128['gib']:.4f} GiB` / `{g128['gb_si']:.4f} GB`) | `{g128['sha256']}` | "
+            f"`{g128['conversion_duration_s']} s` · `{g128['host_peak_rss_gib']} GiB` RSS (`{g128['host_peak_swap_gib']} GiB` swap) | "
+            f"**Thất bại `rkllm_init` (`exit 3`, 0 lượt):** kernel báo `failed to allocate IOVA: -12`, `dma map 3085697024 fail` |"
+        ),
+        (
+            f"| **`w4a16`** | `BLOCKED (exit {blocker.get('guardrail_exit_code')})` | `—` | `—` | `—` | "
+            "**Không hỗ trợ trên RK3588S** (RKLLM SDK v1.3.1 tr. 19 chỉ hỗ trợ `w4a16` trên RK3576 / RV1126B / RK3562) |"
+        ),
+        "",
+        "---",
+        "",
+        "## 3. Tóm tắt Kết luận Kỹ thuật",
+        "",
+        "1. **Hai cấu hình NPU khả dụng trên Orange Pi 5:** `w8a8` (`3.4920 GiB`) và `w8a8_g256` (`3.6527 GiB`), đều giữ Peak System RAM dưới trần `6.5 GB SI` (`6.0536 GiB`) ở `context=512` (`4.3888 GiB` và `4.6056 GiB`).",
+        "2. **Blocker `W4A16` đã có bằng chứng đầy đủ:** Guardrail chặn với `exit_code=3` ([`p2_03_w4a16_guardrail.txt`](./p2_03_w4a16_guardrail.txt), [`p2_03_w4a16_blocker.json`](./p2_03_w4a16_blocker.json)) và được nhóm duyệt thay bằng `w8a8` + `w8a8_g256` ([`docs/m2_scope_decision_20261209.md`](../../docs/m2_scope_decision_20261209.md)).",
+        "3. **Toàn bộ tệp kiểm tra toàn vẹn:** [`checksums.sha256`](./checksums.sha256) và [`p2_03_rkllm_3b_manifest.json`](./p2_03_rkllm_3b_manifest.json).",
+    ]
+
+    md_path = repo_root / "p2" / "results" / "p2_quantization_results.md"
+    md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+    return md_path
 
 
 def main() -> int:
