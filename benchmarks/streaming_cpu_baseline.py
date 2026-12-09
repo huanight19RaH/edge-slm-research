@@ -4,6 +4,7 @@ Execute on the board only. Launches/terminates only its own server child, never
 unrelated services. Uses a shared advisory lock and a conservative memory guard.
 """
 import argparse
+from contextlib import nullcontext
 import datetime
 import hashlib
 import json
@@ -66,6 +67,9 @@ def run_configuration(args,model,output):
     command=[args.server,'--model',model['path'],'--ctx-size','512','--threads',str(args.threads),
              '--threads-batch',str(args.threads_batch),'--batch-size','256','--ubatch-size','128',
              '--n-gpu-layers','0','--parallel','1','--host','127.0.0.1','--port',str(args.port)]
+    if args.cpu_strict:
+        command.extend(['--cpu-mask','ff','--cpu-strict','1','--cpu-mask-batch','ff','--cpu-strict-batch','1'])
+    if args.poll is not None: command.extend(['--poll',str(args.poll),'--poll-batch',str(args.poll)])
     records=[]
     meta={'model':model,'command':command,'prompt':prompt,'warmup_runs':1,'measured_runs':args.repeats,
           'kind':'resident_model_uncached_prompt_loopback_sse_token_event',
@@ -101,6 +105,7 @@ def run_configuration(args,model,output):
                 wait_cool()
                 event_stop=threading.Event()
                 samples=[]
+                cpu_samples=[]
                 failures=[]
                 def sample():
                     while not event_stop.is_set():
@@ -111,6 +116,13 @@ def run_configuration(args,model,output):
                         samples.append({'t':time.perf_counter(),'rss_bytes':rss,
                                         'system_used_bytes':vm.total-vm.available,
                                         'memavailable_bytes':vm.available,'thermal_c':temp})
+                        if args.cpu_strict and len(samples)%10==1:
+                            from benchmarks.cpu_observation import observe
+                            try: cpu_samples.append(observe(proc.pid))
+                            except (FileNotFoundError,ProcessLookupError): pass
+                            except Exception as error:
+                                # Observation failures must not stop the resource-guard thread.
+                                failures.append('cpu_observation_error: '+repr(error))
                         if vm.total-vm.available>6_500_000_000 or temp>=80:
                             failures.append('memory_or_80C_guard')
                             write_atomic(output/f'guard-failure-{index:02}.json',
@@ -134,6 +146,7 @@ def run_configuration(args,model,output):
                 finally:
                     event_stop.set(); monitor.join(timeout=5)
                     write_atomic(output/f'telemetry-{index:02}.json',samples)
+                    if args.cpu_strict: write_atomic(output/f'cpu-observations-{index:02}.json',cpu_samples)
                 if failures: raise RuntimeError(str(failures))
                 timings=result['final'].get('timings',{})
                 if result['final'].get('truncated'): raise ValueError('Prompt truncated')
@@ -145,6 +158,12 @@ def run_configuration(args,model,output):
                         'peak_system_used_bytes':max(s['system_used_bytes'] for s in samples),
                         'peak_thermal_c':max(s['thermal_c'] for s in samples),
                         'status':'ok','source_event_file':f'events-{index:02}.jsonl'}
+                if args.cpu_strict:
+                    from benchmarks.cpu_observation import active_pinned_cores
+                    record['active_pinned_cores']=active_pinned_cores(cpu_samples)
+                    if record['active_pinned_cores']!=list(range(8)):
+                        write_atomic(output/f'core-evidence-failure-{index:02}.json',record)
+                        raise ValueError('Not all eight strictly pinned cores had positive CPU time')
                 records.append(record); write_atomic(output/'results.json',records)
                 print(json.dumps({'model':model['quantization'],**record}),flush=True)
         finally:
@@ -161,16 +180,28 @@ def main():
     p.add_argument('--repeats',type=int,default=5); p.add_argument('--port',type=int,default=18081)
     p.add_argument('--threads',type=int,default=4)
     p.add_argument('--threads-batch',type=int,default=2)
+    p.add_argument('--cpu-strict',action='store_true',help='Pin eight workers to cores 0-7 and verify CPU time')
+    p.add_argument('--frequency-cap-khz',type=int)
+    p.add_argument('--poll',type=int,choices=[0,1])
     a=p.parse_args()
+    if a.frequency_cap_khz:
+        import signal
+        def interrupted(signum,frame): raise SystemExit(128+signum)
+        signal.signal(signal.SIGTERM,interrupted)
     if a.repeats<5: p.error('At least five measured repeats required')
+    if a.cpu_strict and (a.threads!=8 or a.threads_batch!=8): p.error('Strict eight-core protocol requires T8/TB8')
     out=Path(a.out); out.mkdir(parents=True,exist_ok=True)
     with open('/tmp/slm-research-benchmark.lock','w') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        for model in json.loads(Path(a.models).read_text()):
-            with Path(model['path']).open('rb') as source:
-                actual=hashlib.file_digest(source,'sha256').hexdigest()
-            if actual!=model['sha256']: raise ValueError('Board model checksum mismatch')
-            run_configuration(a,model,out/model['quantization'])
+        from benchmarks.cpu_frequency_guard import frequency_cap
+        profile=(frequency_cap(a.frequency_cap_khz,audit=lambda receipt:write_atomic(out/'frequency_profile.json',receipt))
+                 if a.frequency_cap_khz else nullcontext())
+        with profile:
+            for model in json.loads(Path(a.models).read_text()):
+                with Path(model['path']).open('rb') as source:
+                    actual=hashlib.file_digest(source,'sha256').hexdigest()
+                if actual!=model['sha256']: raise ValueError('Board model checksum mismatch')
+                run_configuration(a,model,out/model['quantization'])
 
 
 if __name__=='__main__': main()
