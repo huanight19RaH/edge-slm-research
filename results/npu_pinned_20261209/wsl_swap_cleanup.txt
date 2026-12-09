@@ -1,0 +1,8 @@
+Filename				Type		Size		Used		Priority
+/dev/sdc                                partition	4194304		22040		-2
+/home/qnhat/.local/share/slm-edge-runs/20261209/conversion.swap file		16777212	0		-3
+Filename				Type		Size		Used		Priority
+/dev/sdc                                partition	4194304		19216		-2
+               total        used        free      shared  buff/cache   available
+Mem:     16432394240   744710144 11871846400    18579456  4087615488 15687684096
+Swap:     4294967296    19677184  4275290112
