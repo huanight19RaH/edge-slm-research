@@ -1,5 +1,13 @@
 # M3 execution checkpoint — 09/12/2026
 
+## Cập nhật 16:25 UTC / 23:25 giờ Việt Nam
+
+NPUcontextremaining7 đãCOMPLETED đủ7cases; parent1089381/children đãhết/boardrảnh trướcQ4pilot. ArchiveSHA `d2c9b67f7ab612de6c76757847f5857d45802e6047a9e370e1fe275c12faf8d5`,raw+remaining7audit/combinedsummary ở `results/m3_npu_context_20261209/`,commit `719337f` đãpush. Cộngfirstpilotthành8cases/48runs/40measured, counts/hash/events/RKNPU/guardđạt. W8TTFT512/1024/2048/4096=3.614/7.976/18.245/53.932s;G256=6.708/14.471/32.048/80.141s. TPStại4096=5.009/3.533. Maxsystemwholeprocess4.630GiB/temp70.23C. KhôngchạylạiCPU/NPUcontext. Chưa suy chấtlượngtừspeed,khônggọiKVcôlập.
+
+Đãlaunch Q4qualitypilot4IDs lúc16:21UTC,parent1105487, boardcode `.../m3_quality_q4_code/benchmarks` riêng,sourceec41f91, out `/home/orangepi/slm_codex_runs/20261209/m3_quality_q4_pilot_v1`, launcherfilecùngtên.launcher.txt. Qualitybranchcommit `6cde785` đãpushlaunch/sourcehashreceiptvàplan. CollectorSHA820d92cb7ea1109c9aeea3928b15ebd3128bc973d9f951c57460b3dc2238e7da đãđốichiếuboard. Lúc16:24:37receiptRUNNING/0ID,warmupđãxong,eval001đangsinh~185tokens,temp54.538C,khôngerror. Chưa nhậnpilotcompleted. KHÔNGlaunchtrùng/chạyNPU/compiletransfertrênboardkhiQ4active. Khi4IDđủ/pilotCOMPLETED/cleanuprestored, thuarchive/hash/replay `benchmarks/audit_cpu_quality.py` trênQUALITYbranch (supportsQ4),rồifreshfull60 `--quantization Q4_K_M`, giữnguyên60IDs10VI50EN/limits/naturalEOS vàguard. FullQ8đãxong/khôngrerun.
+
+NPUquality chưa córunner. ĐãđọcheaderRKLLM1.3.1: Resultchỉtext/token_id/perf,callbackstatesNORMAL/FINISH/ERROR,khôngfinish_reasonfield. Cầnresidentrunnerrawbytes/text/tokenIDs/states,phânbiệtEOSobserved/inferredbelowcap/ambiguousEOSvslimitatcap,khônginventexactstopreason. UTF8fragmentsnênlosslesshexrồighépkhibảncuốikiểmUTF8. Cầnactualpilotđểxácminh,khôngchỉnhdriver; đây làthiếutoolimplementation/observabilitychứchưakếtluậnhardwareblocker. Verifiedscoringnumeric/choice/EM-F1/ROUGE/IFEval vàsubjectivefaithfulnessreview cònthiếu. KhônggọiM3PASS;khônglàmslidestrunggian.
+
 ## Cập nhật 15:22 UTC / 22:22 giờ Việt Nam
 
 NPU W8 P512/C640/O128 đã COMPLETED đủ1+5,exit0/countsđúng/RKNPUcard1. MedianTTFT3.6136s/intertoken6.0668tps; wholeprocesspeakRSS3.1272GiB/system4.3690GiB/temp66.538C. ArchiveSHA `1e24be79bc959ce21d26fa70a43e34b9a864ca76ff19898b3e343dd9d06f73c9`,raw+audit+README ở `results/m3_npu_context_20261209/`; `benchmarks/audit_npu_context.py` tái lập rawcallbackcounts/timing/guard/hash. SDKgenerate127 vàcallback128 làhai countersgiữnguyên, khôngsửacho khớp. Pilotnày giữnguyêncho sweep, khôngchạylại.
