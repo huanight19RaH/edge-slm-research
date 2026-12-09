@@ -1,0 +1,30 @@
+{
+  "status": "COMPLETE_NPU_CASES_RAW_AUDITED",
+  "archive_sha256": "1e24be79bc959ce21d26fa70a43e34b9a864ca76ff19898b3e343dd9d06f73c9",
+  "cases": [
+    {
+      "model": "W8A8",
+      "input_tokens": 512,
+      "requested_context_tokens": 640,
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_median_s": 3.613596615,
+      "intertoken_median_tps": 6.06678150945,
+      "peak_rss_gib_all": 3.1271896362304688,
+      "peak_system_gib_all": 4.369014739990234,
+      "peak_thermal_c_all": 66.538,
+      "peak_swap_used_bytes_all": 808714240,
+      "native_generate_tokens": [
+        127
+      ]
+    }
+  ],
+  "limits": [
+    "Internal raw replay audit, not external scientific review.",
+    "Fixed synthetic prompt/output128 with ignoreEOS; no quality score.",
+    "Vendor generate count127 is distinct from128 token callbacks; do not rewrite either.",
+    "NPU call-to-callback TTFT differs from CPU HTTP request-to-event scope.",
+    "Whole-native-process peaks include load/cooldown/warmup, not per-run peaks.",
+    "RSS/system/ZRAM accounting is not isolated KV memory."
+  ]
+}

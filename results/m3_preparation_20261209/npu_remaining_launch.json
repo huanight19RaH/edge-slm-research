@@ -1,0 +1,15 @@
+{
+  "pid": 1089381,
+  "command": [
+    "python3",
+    "-m",
+    "benchmarks.run_npu_context_sequence",
+    "--base",
+    "/home/orangepi/slm_codex_runs/20261209",
+    "--out",
+    "/home/orangepi/slm_codex_runs/20261209/m3_npu_context_remaining_v1"
+  ],
+  "sequence_source_sha256": "b80a2eda3d44dcd6be3d1a377c34245cb5e754258a04775d9448c23e8db41c0b",
+  "board_sequence_source": "/home/orangepi/slm_codex_runs/20261209/m3_npu_code/benchmarks/run_npu_context_sequence.py",
+  "cancellation": "SIGTERM/SIGINT requests stop after guarded child completes; wrapper never killed by coordinator"
+}

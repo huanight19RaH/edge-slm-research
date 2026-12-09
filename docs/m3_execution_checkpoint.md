@@ -1,5 +1,13 @@
 # M3 execution checkpoint — 09/12/2026
 
+## Cập nhật 15:22 UTC / 22:22 giờ Việt Nam
+
+NPU W8 P512/C640/O128 đã COMPLETED đủ1+5,exit0/countsđúng/RKNPUcard1. MedianTTFT3.6136s/intertoken6.0668tps; wholeprocesspeakRSS3.1272GiB/system4.3690GiB/temp66.538C. ArchiveSHA `1e24be79bc959ce21d26fa70a43e34b9a864ca76ff19898b3e343dd9d06f73c9`,raw+audit+README ở `results/m3_npu_context_20261209/`; `benchmarks/audit_npu_context.py` tái lập rawcallbackcounts/timing/guard/hash. SDKgenerate127 vàcallback128 làhai countersgiữnguyên, khôngsửacho khớp. Pilotnày giữnguyêncho sweep, khôngchạylại.
+
+Đã launchremaining7cases lúc15:19UTC,parentPID1089381, code `/home/orangepi/slm_codex_runs/20261209/m3_npu_code/benchmarks/run_npu_context_sequence.py`, output `/home/orangepi/slm_codex_runs/20261209/m3_npu_context_remaining_v1`, canonical `sequence_receipt.json`,launcherfilecùngtên.launcher.txt. Đang W8 P1024/C1152; thứtự tiếpW8P2048/P4096 rồiG256P512/P1024/P2048/P4096. Mỗi1+5, freshchildout,khôngparallel. Parentlock `/tmp/slm-m3-npu-context.lock`,childsharedlockcũ. Coordinator khôngkillwrapper: SIGTERM/SIGINT chỉyêucầudừngsaucasehiện tạiđãhoàn tất;2testsmới/16selectedregressionđạt. Wrapper/nativecũ/hashkhôngđổi. Launch/sourcehashreceipt `results/m3_preparation_20261209/npu_remaining_launch.json`.
+
+Khônglaunchtrùng/compile/transfer/chạyquality trênboardkhi sequenceactive. Đọcprocess/native vàactualreceipt trướcjobmới. Nếufail/partial giữraw/kiểmcleanup, khôngoverwrite; lựa chọnfreshsubset `--cases W8A8:2048 ...` chỉsaukhiđiềutrarõvàkhôngcònworkload. Khi sequenceCOMPLETED,thuarchive/audit7case, ghépfirstpilotthành8caseđủ rồimớitổnghợpNPUcurve. Full60Q8đãrawauditednhưngchưascore;Q4qualityvàNPUquality cònthiếu, khônggọiM3PASS.
+
 ## Cập nhật 14:23 UTC / 21:23 giờ Việt Nam
 
 - FULL60 Q8 CPU đã RAW_COLLECTION_COMPLETED_UNSCORED, đủ60IDs, rawreplayaudit đạt. Commitquality `55e399c` lưu archiveSHA `3f0c022b3eb9412e6e23e4577b460f116e28c50ad66a411b001b04c273299e51`/audit/README ở `results/m3_quality_cpu_20261209/`. 47EOS/13lengthlimit, nativecounts=emittedIDs cả60, cache0/no truncation/đúngsampling. Peakwholelife system5245251584bytes=4.885GiB,temp62.846C. Actualsysfs/profile restoređạt, process962165/962264 đãhết. Không chạy lạiQ8/pilot. Chưa cóqualityscores;13lengthstops giữtrongchấm, khôngloạiđểlàmđẹpđiểm.
