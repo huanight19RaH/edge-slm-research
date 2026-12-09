@@ -1,5 +1,7 @@
 # M3 execution checkpoint — 09/12/2026
 
+Lịch M3 đang ACTIVE: cbe294bb-5b61-43bc-a258-921daa3a5a9f, mỗi giờ trong chat hiện tại; đã kiểm tra config persisted và targetchat. Lịch M1/M2 cũ b44da5c5… đã được API xác nhận deleted ở lượt mới này; không dùng lại lịch cũ hoặc tạo lịch trùng. Xem automation_receipt.json.
+
 ## Người dùng đã yêu cầu tiếp tục sau M1/M2
 
 Tiếp tục M3, không chạy lại baseline M1/M2 và không sửa slides theo từng kết quả trung gian. Branch `feat/m3-context-quality`, worktree `C:/Users/ADMIN/.codex/worktrees/slm-m3-context/edge-slm-research`, commit82b0c58 đã push.34tests đạt. M1/M2 và báo cáo16trang/PR7 giữ nguyên; sửa mô tả cooldown bằng erratum419fea6: cảCPU/NPU có gate<55C từnglượt. Raw metrics không đổi. Các snapshot ngay saugate có thể >55C do lấy mẫu sau khi compute bắt đầu; không dùng nearestsample để suy chính xác thời điểm gate.

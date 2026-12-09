@@ -1,0 +1,45 @@
+{
+  "status": "RUNNING",
+  "pid": 901555,
+  "timestamp_utc": "2026-12-09T09:00:05.317348+00:00",
+  "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "cases": [
+    {
+      "input_tokens": 512,
+      "context_tokens": 640,
+      "file": "input_512.json",
+      "sha256": "a14d50098d7a0a53636ed17fbc487f6a5f5dd7e67682ad60d28f5e7f88ae6117",
+      "status": "RUNNING",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "benchmarks.streaming_cpu_baseline",
+        "--server",
+        "/home/orangepi/slm_codex_runs/20261209/llama.cpp/build/bin/llama-server",
+        "--models",
+        "/home/orangepi/slm_codex_runs/20261209/board_models.json",
+        "--prompt",
+        "/home/orangepi/slm_codex_runs/20261209/m3_inputs/input_512.json",
+        "--out",
+        "/home/orangepi/slm_codex_runs/20261209/m3_cpu_context_v1/input_512",
+        "--threads",
+        "8",
+        "--threads-batch",
+        "8",
+        "--cpu-strict",
+        "--frequency-cap-khz",
+        "1200000",
+        "--poll",
+        "0",
+        "--input-tokens",
+        "512",
+        "--context-tokens",
+        "640",
+        "--request-timeout-sec",
+        "1800"
+      ],
+      "child_pid": 901558
+    }
+  ],
+  "limits": "Input bins, not total-context bins;128output reserved"
+}

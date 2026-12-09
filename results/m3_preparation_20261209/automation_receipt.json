@@ -1,0 +1,8 @@
+{
+  "automation_id": "cbe294bb-5b61-43bc-a258-921daa3a5a9f",
+  "status": "ACTIVE",
+  "rrule": "RRULE:FREQ=HOURLY;INTERVAL=1",
+  "target_thread_id": "01a256fe-7dca-7dd3-858d-519716ca5708",
+  "old_automation_id": "b44da5c5-551a-4ce6-b7f9-6e62ffce54ca",
+  "old_delete_api_acknowledged": true
+}
