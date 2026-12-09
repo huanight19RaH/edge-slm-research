@@ -1,0 +1,126 @@
+{
+  "status": "COMPLETE_NPU_CASES_RAW_AUDITED",
+  "archive_sha256": "d2c9b67f7ab612de6c76757847f5857d45802e6047a9e370e1fe275c12faf8d5",
+  "cases": [
+    {
+      "model": "G256",
+      "input_tokens": 4096,
+      "requested_context_tokens": 4224,
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_median_s": 80.140867528,
+      "intertoken_median_tps": 3.53319100386,
+      "peak_rss_gib_all": 3.487529754638672,
+      "peak_system_gib_all": 4.629589080810547,
+      "peak_thermal_c_all": 68.384,
+      "peak_swap_used_bytes_all": 951844864,
+      "native_generate_tokens": [
+        127
+      ]
+    },
+    {
+      "model": "W8A8",
+      "input_tokens": 2048,
+      "requested_context_tokens": 2176,
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_median_s": 18.245136783000003,
+      "intertoken_median_tps": 5.80812917068,
+      "peak_rss_gib_all": 3.181060791015625,
+      "peak_system_gib_all": 4.380561828613281,
+      "peak_thermal_c_all": 68.384,
+      "peak_swap_used_bytes_all": 848035840,
+      "native_generate_tokens": [
+        127
+      ]
+    },
+    {
+      "model": "W8A8",
+      "input_tokens": 4096,
+      "requested_context_tokens": 4224,
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_median_s": 53.931798373,
+      "intertoken_median_tps": 5.00882451192,
+      "peak_rss_gib_all": 3.25860595703125,
+      "peak_system_gib_all": 4.472846984863281,
+      "peak_thermal_c_all": 70.23,
+      "peak_swap_used_bytes_all": 880279552,
+      "native_generate_tokens": [
+        127
+      ]
+    },
+    {
+      "model": "G256",
+      "input_tokens": 2048,
+      "requested_context_tokens": 2176,
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_median_s": 32.047666944,
+      "intertoken_median_tps": 3.72005715611,
+      "peak_rss_gib_all": 3.4128265380859375,
+      "peak_system_gib_all": 4.560359954833984,
+      "peak_thermal_c_all": 66.538,
+      "peak_swap_used_bytes_all": 934019072,
+      "native_generate_tokens": [
+        127
+      ]
+    },
+    {
+      "model": "W8A8",
+      "input_tokens": 1024,
+      "requested_context_tokens": 1152,
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_median_s": 7.976216182999999,
+      "intertoken_median_tps": 6.09126659797,
+      "peak_rss_gib_all": 3.144428253173828,
+      "peak_system_gib_all": 4.363552093505859,
+      "peak_thermal_c_all": 66.538,
+      "peak_swap_used_bytes_all": 830734336,
+      "native_generate_tokens": [
+        127
+      ]
+    },
+    {
+      "model": "G256",
+      "input_tokens": 512,
+      "requested_context_tokens": 640,
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_median_s": 6.708490329,
+      "intertoken_median_tps": 4.07420324047,
+      "peak_rss_gib_all": 3.360523223876953,
+      "peak_system_gib_all": 4.575706481933594,
+      "peak_thermal_c_all": 65.615,
+      "peak_swap_used_bytes_all": 889192448,
+      "native_generate_tokens": [
+        127
+      ]
+    },
+    {
+      "model": "G256",
+      "input_tokens": 1024,
+      "requested_context_tokens": 1152,
+      "measured_runs": 5,
+      "warmup_runs": 1,
+      "ttft_median_s": 14.471127558000001,
+      "intertoken_median_tps": 3.78498821548,
+      "peak_rss_gib_all": 3.377655029296875,
+      "peak_system_gib_all": 4.552978515625,
+      "peak_thermal_c_all": 66.538,
+      "peak_swap_used_bytes_all": 904921088,
+      "native_generate_tokens": [
+        127
+      ]
+    }
+  ],
+  "limits": [
+    "Internal raw replay audit, not external scientific review.",
+    "Fixed synthetic prompt/output128 with ignoreEOS; no quality score.",
+    "Vendor generate count127 is distinct from128 token callbacks; do not rewrite either.",
+    "NPU call-to-callback TTFT differs from CPU HTTP request-to-event scope.",
+    "Whole-native-process peaks include load/cooldown/warmup, not per-run peaks.",
+    "RSS/system/ZRAM accounting is not isolated KV memory."
+  ]
+}

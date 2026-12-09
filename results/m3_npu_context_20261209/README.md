@@ -1,4 +1,29 @@
-# NPU context evidence — partial sweep, 09/12/2026
+# NPU context evidence — completed sweep, 09/12/2026
+
+All eight model/input cases are now complete and raw-audited: two formats × four
+input bins, each one warmup and five measured runs (48 total,40 measured).
+The first pilot is preserved in its own archive; the other seven cases are in
+`m3_npu_context_remaining_v1.completed.tar.gz`, SHA256
+`d2c9b67f7ab612de6c76757847f5857d45802e6047a9e370e1fe275c12faf8d5`.
+`remaining7_audit.json` verifies their events/counts/hashes/guards/driver use.
+`summary.json` and `summary.csv` combine all eight without rerunning the pilot.
+
+| Input tokens | W8 median TTFT(s) | G256 median TTFT(s) | W8 tokens/s | G256 tokens/s |
+|---:|---:|---:|---:|---:|
+|512|3.614|6.708|6.067|4.074|
+|1024|7.976|14.471|6.091|3.785|
+|2048|18.245|32.048|5.808|3.720|
+|4096|53.932|80.141|5.009|3.533|
+
+W8 starts responding sooner and generates faster than G256 on all four synthetic
+inputs. At input4096, even W8 waits about54seconds for the first token. This is a
+performance result, not proof that one format has better task quality.
+Maximum whole-process system-used memory across cases was4.630GiB, below6.5GB SI;
+maximum temperature70.23C, below80C. CPU/NPU timing scopes and CPU frequency
+controls differ, so these figures alone do not isolate acceleration due to NPU.
+
+The paragraphs below preserve the first-case protocol and coordinator design;
+their former running/partial status is superseded by this completion record.
 
 W8A8 input512/context640/output128 completed one warmup and five measured runs
 using the separately compiled M3 ARM binary and the context4608 graph.
