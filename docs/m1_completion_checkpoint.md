@@ -1,0 +1,13 @@
+# M1 completion checkpoint — 09/12/2026
+
+Ưu tiên hoàn thành M1/M2, không sửa slides. G256 board đã COMPLETED và đủ5lượt; main7b5564c đã push. M2 hai cấu hình Qwen W8A8/G256 có đầy đủ bằng chứng. Đề cương Google và worksheet đọc lại trực tiếp: Qwen HOẶC Llama, không bắt buộc cảhai;6.5GB SI là trần ghi trong đề cương. Không trì hoãn vì thiếuLlama hoặcW4 đã bỏ.
+
+## CPU8core đang chạy
+
+Worktree C:/Users/ADMIN/.codex/worktrees/slm-m1-completion/edge-slm-research, branchfeat/m1-completion, commit99e2c49.29tests đạt, gồm rollbackpartialfailure vàpinnedCPUevidence. Board code dưới `/home/orangepi/slm_codex_runs/20261209/m1_8core_code/benchmarks/`, chạy python3 -m benchmarks.streaming_cpu_baseline. Hostsession46786; output `/home/orangepi/slm_codex_runs/20261209/cpu_8core_cap1200_v1`. Không chạy trùng. Dùng cùngsource/model/prompt256/output128/context512,1warmup+5measured mỗiQ4/Q8. T8/TB8,strictaffinity0-7,poll0, cap1200000kHz trên3policies,governorondemand giữ nguyên. Guard6500000000bytes/80C. Đây là baseline8core được giới hạn xung để phù hợp tản nhiệt, không phải mặc địnhmaxclock.
+
+WarmupQ4 đạt,44.10s,TTFT16.57s,temp60.076C vàactive_pinned_cores đủ0-7. Chưa nhận5lượt trước khi kết thúc cảhai. Rawcpu-observations mỗi0.5s lưu threadcpu_ticks/singletonaffinity/lastcpu vàcurrentpolicyfreq. Cores chỉ được nhận khi cputime tăng với affinitysingleton khôngđổi. Nhiệt/RAMguard50ms giữ nguyên. Frequency_profile.json lưubefore/applied/restored. Cấu hình gốc policy0min=max1800000,policy4/6min408000,max2256000; phải xác nhậnrestore saujob. Board smoke cố ýraise lỗi đã khôi phục đúng cả3policies, receipt `results/m1_completion_20261209/m1_frequency_smoke.json`. Nếu SSHjob/bất thường,SIGKILL hoặcboardreboot, đọcprocess/receiptvàsysfs, khôi phụcmin/max từbefore khi jobkhôngcònchạy; không chỉtinfinally.
+
+## Còn xử lý
+
+ThuCPUcompletion/raw và tái kiểmcounts/8core/clock/nguồn; tổnghợpCPUsummaryvàcomparison4configs. Hiệu chỉnhworkbookmemorybudget theo actual, không cộngRSSvớisystemused hay dùngfilesize nhưpeakRAM. Phầnresidualhệthốngfit theoactual không phảiisolate runtime. Đồng bộdocs/configguard6.5GB SI=6.053596735GiB;ZRAMlzo-rle~4.157GB/priority5 cósẵn đápứngZRAM, khôngresetdataswap để épLZ4 khôngcómodule. Cáccontext512+khảo sátchấtlượngM3khôngphảithiếuM1/M2. Giữ nguyênslides đếnkhi milestonesđượcđóng hoặcgiớihạnđãđượcgiảiquyếtrõ.

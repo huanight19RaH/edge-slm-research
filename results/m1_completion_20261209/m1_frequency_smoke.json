@@ -1,0 +1,33 @@
+{
+  "cap_khz": 1200000,
+  "before": {
+    "policy0": {
+      "scaling_min_freq": 1800000,
+      "scaling_max_freq": 1800000
+    },
+    "policy4": {
+      "scaling_min_freq": 408000,
+      "scaling_max_freq": 2256000
+    },
+    "policy6": {
+      "scaling_min_freq": 408000,
+      "scaling_max_freq": 2256000
+    }
+  },
+  "restored": true,
+  "restore_errors": [],
+  "applied": {
+    "policy0": {
+      "scaling_min_freq": 1200000,
+      "scaling_max_freq": 1200000
+    },
+    "policy4": {
+      "scaling_min_freq": 408000,
+      "scaling_max_freq": 1200000
+    },
+    "policy6": {
+      "scaling_min_freq": 408000,
+      "scaling_max_freq": 1200000
+    }
+  }
+}
