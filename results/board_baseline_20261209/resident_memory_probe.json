@@ -1,0 +1,32 @@
+{
+  "timestamp_utc": "2026-12-09T00:28:35.028927+00:00",
+  "kind": "smaps_rollup_attribution_snapshot_not_peak",
+  "records": [
+    {
+      "pid": 763876,
+      "memory": {
+        "Rss_bytes": 3957112832,
+        "Pss_bytes": 3952622592,
+        "Pss_Dirty_bytes": 2029584384,
+        "Pss_Anon_bytes": 2029584384,
+        "Pss_File_bytes": 1923038208,
+        "Pss_Shmem_bytes": 0,
+        "Shared_Clean_bytes": 5062656,
+        "Shared_Dirty_bytes": 0,
+        "Private_Clean_bytes": 1922465792,
+        "Private_Dirty_bytes": 2029584384,
+        "Referenced_bytes": 3956858880,
+        "Anonymous_bytes": 2029584384,
+        "LazyFree_bytes": 0,
+        "AnonHugePages_bytes": 0,
+        "ShmemPmdMapped_bytes": 0,
+        "FilePmdMapped_bytes": 0,
+        "Shared_Hugetlb_bytes": 0,
+        "Private_Hugetlb_bytes": 0,
+        "Swap_bytes": 0,
+        "SwapPss_bytes": 0,
+        "Locked_bytes": 0
+      }
+    }
+  ]
+}

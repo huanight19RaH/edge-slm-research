@@ -1,0 +1,9 @@
+{"arrival_ms": 9414.7139560082, "payload": {"index": 0, "content": "Certainly", "tokens": [95456], "stop": false, "id_slot": -1, "tokens_predicted": 1, "tokens_evaluated": 256}}
+{"arrival_ms": 9512.557709007524, "payload": {"index": 0, "content": "!", "tokens": [0], "stop": false, "id_slot": -1, "tokens_predicted": 2, "tokens_evaluated": 256}}
+{"arrival_ms": 9608.955981995678, "payload": {"index": 0, "content": " Let", "tokens": [6771], "stop": false, "id_slot": -1, "tokens_predicted": 3, "tokens_evaluated": 256}}
+{"arrival_ms": 9705.211632011924, "payload": {"index": 0, "content": "'s", "tokens": [594], "stop": false, "id_slot": -1, "tokens_predicted": 4, "tokens_evaluated": 256}}
+{"arrival_ms": 9801.676403993042, "payload": {"index": 0, "content": " break", "tokens": [1438], "stop": false, "id_slot": -1, "tokens_predicted": 5, "tokens_evaluated": 256}}
+{"arrival_ms": 9898.554170009447, "payload": {"index": 0, "content": " down", "tokens": [1495], "stop": false, "id_slot": -1, "tokens_predicted": 6, "tokens_evaluated": 256}}
+{"arrival_ms": 9994.792904006317, "payload": {"index": 0, "content": " the", "tokens": [279], "stop": false, "id_slot": -1, "tokens_predicted": 7, "tokens_evaluated": 256}}
+{"arrival_ms": 10091.249217017321, "payload": {"index": 0, "content": " concepts", "tokens": [18940], "stop": false, "id_slot": -1, "tokens_predicted": 8, "tokens_evaluated": 256}}
+{"arrival_ms": 10188.199899013853, "payload": {"index": 0, "content": " of", "tokens": [315], "stop": false, "id_slot": -1, "tokens_predicted": 9, "tokens_evaluated": 256}}
