@@ -64,7 +64,7 @@
   },
   "device_adjudication": {
     "status": "COMPLETED_AFTER_DRIVER_MAPPING_AUDIT",
-    "timestamp_utc": "2026-12-09T00:56:10.045996+00:00",
+    "timestamp_utc": "2026-12-09T00:58:05.580124+00:00",
     "original_status": "INCOMPLETE",
     "drivers": {
       "/dev/dri/card0": "rockchip-drm",
@@ -82,7 +82,7 @@
       "runs.jsonl": "e92dcf8c3f0cd5c056ebda40d60ae80adeee3c9845cb12849bd8eab1191f2a34",
       "runtime.txt": "03d152cc5bd0032d4568e074862864869995fc403f0cc1a105575a04e21ae67b",
       "telemetry.jsonl": "da103f17dc3a2acd288232a6e82fb4a8564362f158118505ab29f1e887721bd4",
-      "drm_device_mapping.json": "ef8a9cbb2027b6e226f5107184ff3becaf48e2b1c084044213dcbed65d63191a",
+      "drm_device_mapping.json": "4dae41388fb2f5ea806240cb61f984ed9d949e5ce0f84c7ba05bdd4996178b87",
       "token_ids.txt": "971106c484edf8475bde593421668cec5dd52a5b0b74b07c502b3146d7a014f9",
       "events-0.jsonl": "a6ed95523c05432ae26ed97dc1a529623651387ce52843125bc6387bcd85e749",
       "events-1.jsonl": "921ea5cef59200ed26a5249dc185e55f36180c0da986c25bda3bc27356a4fdbb",

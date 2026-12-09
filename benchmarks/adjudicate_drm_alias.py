@@ -55,7 +55,7 @@ def main():
              'observed_devices':config['observed_drm_devices'],
              'reason':'Observed card1 and expected renderD129 resolve to the same fdab0000.npu / RKNPU driver; all inference, exit and resource criteria pass',
              'configuration_preserved':True,'source_file_sha256':hashes}
-    (root/'device_adjudication.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
+    (root/'device_adjudication.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(receipt['status'])
 
 

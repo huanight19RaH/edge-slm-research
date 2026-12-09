@@ -59,7 +59,7 @@ def main():
                             'CPU measurement includes loopback HTTP; backend and quantization both change',
                             'Peak per-run metrics exclude initialization; all-phase values provided separately']}
     out=Path(a.out); out.parent.mkdir(parents=True,exist_ok=True)
-    out.write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
+    out.write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(json.dumps({k:v for k,v in summary.items() if k!='configuration'},indent=2))
 
 
