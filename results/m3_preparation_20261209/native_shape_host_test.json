@@ -1,0 +1,73 @@
+{
+  "scope": "Host-only shape parser, not NPU execution",
+  "cases": [
+    {
+      "args": [],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "Need model tokens output [input context output_tokens]"
+    },
+    {
+      "args": [
+        "m",
+        "t",
+        "o"
+      ],
+      "exit": 0,
+      "stdout": "256,512,128",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "m",
+        "t",
+        "o",
+        "4096",
+        "4224",
+        "128"
+      ],
+      "exit": 0,
+      "stdout": "4096,4224,128",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "m",
+        "t",
+        "o",
+        "4096",
+        "4096",
+        "128"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "Input plus output exceeds runtime context"
+    },
+    {
+      "args": [
+        "m",
+        "t",
+        "o",
+        "0",
+        "512",
+        "128"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "Invalid token count"
+    },
+    {
+      "args": [
+        "m",
+        "t",
+        "o",
+        "512junk",
+        "640",
+        "128"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "Invalid token count"
+    }
+  ]
+}
