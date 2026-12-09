@@ -1,0 +1,56 @@
+{
+  "status": "RAW_COLLECTION_AUDITED_UNSCORED",
+  "mode": "pilot",
+  "quantization": "Q4_K_M",
+  "archive_sha256": "28c87d3806c4800146496b45e592d4850263cb07f5de77c4e7156f148c624da9",
+  "items": [
+    {
+      "id": "eval_001",
+      "category": "logic_reasoning",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 189,
+      "emitted_token_ids": 189,
+      "token_count_delta": 0,
+      "answer_characters": 616
+    },
+    {
+      "id": "eval_016",
+      "category": "knowledge_qa",
+      "language": "vi",
+      "stop_type": "limit",
+      "native_tokens_predicted": 128,
+      "emitted_token_ids": 128,
+      "token_count_delta": 0,
+      "answer_characters": 377
+    },
+    {
+      "id": "eval_031",
+      "category": "summarization",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 97,
+      "emitted_token_ids": 97,
+      "token_count_delta": 0,
+      "answer_characters": 428
+    },
+    {
+      "id": "eval_046",
+      "category": "instruction_following",
+      "language": "en",
+      "stop_type": "eos",
+      "native_tokens_predicted": 122,
+      "emitted_token_ids": 122,
+      "token_count_delta": 0,
+      "answer_characters": 555
+    }
+  ],
+  "quality_scores": null,
+  "max_system_used_bytes": 3325640704,
+  "max_thermal_c": 57.307,
+  "limits": [
+    "Internal reproducibility audit, not independent scientific review.",
+    "Pilot subset is not the full60 benchmark and establishes no quality score.",
+    "Raw natural EOS/limit outcomes preserved; correctness and faithfulness not judged."
+  ]
+}

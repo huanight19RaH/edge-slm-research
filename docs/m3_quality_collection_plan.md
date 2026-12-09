@@ -1,5 +1,32 @@
 # M3 raw quality collection — implementation checkpoint
 
+## 10/12/2026, 00:25 Việt Nam — Q4 pilot accepted; full60 running
+
+Actual Q4 pilot completed all four IDs and replay audit passed. Three EOS stops,
+one length-limit stop (Vietnamese QA), zero native/ID count discrepancies, exact
+inputs/settings/no truncation/cache0. Whole-lifecycle peak system3325640704bytes,
+temperature57.307C. Frequencyprofile and independent live sysfs read confirmed
+restoration, and no pilot/server process remained before launching the next job.
+Archive/audit at `results/m3_quality_q4_pilot_20261209/`, SHA256
+`28c87d3806c4800146496b45e592d4850263cb07f5de77c4e7156f148c624da9`.
+
+Fresh Q4 full60 run launched at17:23UTC09/12, parent1127749, output
+`/home/orangepi/slm_codex_runs/20261209/m3_quality_q4_full_v1`.
+Sourceec41f91 unchanged in separate `m3_quality_q4_code`, same60 registered inputs,
+naturalEOS/per-item limits and guard. Do not rerun or substitute pilot answers.
+Read actual receipt/process before any new board work. No quality scores yet.
+
+`benchmarks/npu_quality_contract.py` and eight tests now specify lossless raw
+NORMAL-byte concatenation, separate WAITING bytes/IDs, native-counter preservation,
+observed/inferred/ambiguous stop labels and failure rejection. Selected42tests
+pass on host. This is a provisional contract, not a native NPU runner or device
+validation. The pinned header includes WAITING1 for incomplete UTF8; the repository
+demo prints NORMAL text only. Do not append WAITING fragments blindly and duplicate
+the following NORMAL text. Actual SDK pilot must establish behavior.
+EOS IDs151645/151643 were checked in the pinned generation_config.json; no seed
+field was found in RKLLMParam. Future NPU collector must record greedy settings
+and seed unavailability honestly, not claim the CPU's seed42 was set on RKLLM.
+
 ## Q4 actual pilot launched; NPU quality stop-reason observability
 
 After the NPU context sweep completed, Q4 pilot was launched on09/12/2026 at
@@ -12,7 +39,7 @@ per-item caps, naturalEOS/greedy/repeat1.1. Check actualreceipt before any new j
 When completed, archive/replay-audit and verify restoration before fresh Q4full60.
 
 Inspection of the pinned RKLLM1.3.1 public header finds only callback states
-(NORMAL/FINISH/ERROR), token_id/text and performance counters; `RKLLMResult`
+(NORMAL/WAITING/FINISH/ERROR), token_id/text and performance counters; `RKLLMResult`
 does not expose a separate finish_reason field. A native resident-quality runner
 must retain raw callback states/text bytes/token IDs and distinguish observed EOS
 IDs, inferred EOS below the cap, and ambiguous EOS-versus-limit at the cap.

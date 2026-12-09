@@ -1,0 +1,20 @@
+{
+  "pid": 1127749,
+  "command": [
+    "python3",
+    "-m",
+    "benchmarks.collect_cpu_quality",
+    "--server",
+    "/home/orangepi/slm_codex_runs/20261209/llama.cpp/build/bin/llama-server",
+    "--models",
+    "/home/orangepi/slm_codex_runs/20261209/board_models.json",
+    "--inputs",
+    "/home/orangepi/slm_codex_runs/20261209/m3_inputs/quality_inputs.jsonl",
+    "--warmup",
+    "/home/orangepi/slm_codex_runs/20261209/performance_prompt.json",
+    "--out",
+    "/home/orangepi/slm_codex_runs/20261209/m3_quality_q4_full_v1",
+    "--quantization",
+    "Q4_K_M"
+  ]
+}
