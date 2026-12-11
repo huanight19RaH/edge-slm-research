@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-12-09T01:04:18.374749+00:00",
+  "pytest": "20 passed",
+  "raw_cpu": "12 completed runs including 2 warmups; token counts and event timing replay verified",
+  "raw_npu": "6 completed runs including warmup; exit0; 128 callbacks and 256 prefill tokens each; exact driver-mapped evidence adjudication verified from fresh checkout",
+  "source_hashes": "10 HF files verified; model transfer hashes verified; adjudicated raw files match Git blobs",
+  "pptx_slides": 14,
+  "pdf_pages": 14,
+  "native_editable_charts": 5,
+  "renderer": "Microsoft PowerPoint 16",
+  "geometry_issues": 0,
+  "visual_qa": "all-slide montage plus full-resolution cross-backend table",
+  "limits": [
+    "One performance prompt, warm resident models",
+    "CPU T2/TB1 vs NPU 3 cores plus helper CPUs",
+    "No language quality or energy evaluation",
+    "W4A16 unsupported on RK3588 SDK1.3.1"
+  ]
+}

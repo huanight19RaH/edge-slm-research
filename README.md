@@ -93,3 +93,7 @@ pip install -r requirements.txt
 - **Không commit trọng số mô hình** (`.gguf`, `.rkllm`, `.safetensors`, `.bin`, `.pt`) lên Git. Lưu trữ trọng số tại thư mục cục bộ được cấu hình trong `.gitignore`.
 - Mỗi thành viên làm việc trên nhánh riêng theo quy ước `feat/tv<so>-<ten-tinh-nang>` (ví dụ: `feat/tv1-rkllm-grouped`, `feat/tv3-zram-profiler`) và tạo Pull Request vào `main`.
 - Mọi kết quả đo đạc tổng hợp lưu dưới dạng `.csv` hoặc `.json` có cấu trúc rõ ràng trong `results/` kèm metadata phần cứng và cấu hình chạy từ `configs/`.
+
+## Báo cáo tổng hợp M1/M2 sau nghiệm thu
+
+[Bản tổng hợp16trang, plan và nội dung báo cáo](reports/m1_m2_final_20261209/README.md) dùng số đo CPU8 mới và hai NPU đã kiểm chứng. Bản này được tạo sau khi hồ sơ kỹ thuật M1/M2 hoàn tất; M3/M4 vẫn là kế hoạch.

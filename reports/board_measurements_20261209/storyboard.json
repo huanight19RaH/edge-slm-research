@@ -1,0 +1,152 @@
+[
+  {
+    "slide": 1,
+    "takeaway": "SLM ngoại tuyến: kết quả trên Orange Pi 5",
+    "headline": "SLM ngoại tuyến: kết quả trên Orange Pi 5",
+    "visual_artifact": "Typographic cover",
+    "annotations": "Milestone 1–2 | Phúc — Nhật — Hưng | 09/12/2026",
+    "speaker_notes": "Giới thiệu đây là dữ liệu 3B mới trên thiết bị, tiếp nối báo cáo setup V0. Phân biệt phần đã đo với giới hạn chưa thể nghiệm thu.",
+    "source": "Nguồn: đề cương NCKH; phép đo trực tiếp trên board và manifest đã xác minh",
+    "timing_seconds": 35
+  },
+  {
+    "slide": 2,
+    "takeaway": "CPU: Q4 giảm RAM, Q8 giảm TTFT",
+    "headline": "CPU: Q4 giảm RAM, Q8 giảm TTFT",
+    "visual_artifact": "Native editable result table",
+    "annotations": "Một prompt cố định, model resident, bỏ warm-up; không suy rộng sang mọi tác vụ",
+    "speaker_notes": "Chỉ vào cột TTFT rồi Peak RSS. Chọn cấu hình theo ưu tiên thực tế: RAM, độ trễ đầu tiên và tốc độ decode không có cùng thứ hạng.",
+    "source": "Nguồn: results/board_baseline_20261209/cpu_summary.json; raw events và telemetry kèm theo",
+    "timing_seconds": 50
+  },
+  {
+    "slide": 3,
+    "takeaway": "Nguồn model và runtime đã được khóa",
+    "headline": "Nguồn model và runtime đã được khóa",
+    "visual_artifact": "Editable provenance chain",
+    "annotations": "10 tệp nguồn hash thực tế khớp manifest; tạo lại GGUF và hash sau khi chuyển board",
+    "speaker_notes": "Theo chuỗi nguồn đến phép đo. Hai GGUF cũ trên board khác manifest nên không dùng làm baseline mới. Artifact tạo lại có receipt riêng, không nhận là byte-identical với file Phúc.",
+    "source": "Nguồn: hf_verified.json; gguf_rebuilt_manifest.json; configuration.json từng cấu hình",
+    "timing_seconds": 50
+  },
+  {
+    "slide": 4,
+    "takeaway": "Dung lượng nhỏ hơn không đồng nghĩa nhanh hơn",
+    "headline": "Dung lượng nhỏ hơn không đồng nghĩa nhanh hơn",
+    "visual_artifact": "Editable artifact-size chart",
+    "annotations": "GiB của tệp GGUF đã tạo lại; không dùng dung lượng tệp thay cho Peak RAM",
+    "speaker_notes": "Chỉ vào Q4 nhỏ hơn Q8 nhưng TTFT ở bảng trước lại dài hơn. Chưa cô lập được nguyên nhân kernel; đây là quan sát của phiên đo, không kết luận tổng quát về mọi quantization.",
+    "source": "Nguồn: gguf_rebuilt_manifest.json; cpu_summary.json",
+    "timing_seconds": 50
+  },
+  {
+    "slide": 5,
+    "takeaway": "TTFT được đo từ sự kiện token đầu",
+    "headline": "TTFT được đo từ sự kiện token đầu",
+    "visual_artifact": "Native TTFT chart",
+    "annotations": "Trục giây bắt đầu từ request; model đã resident, prompt cache tắt",
+    "speaker_notes": "Giải thích không lấy prefill_ms thay cho TTFT. Trong phép đo này hai giá trị gần nhau vì model resident, nhưng hai đại lượng vẫn có phạm vi đo khác nhau.",
+    "source": "Nguồn: results/board_baseline_20261209/cpu_summary.json; raw events và telemetry kèm theo",
+    "timing_seconds": 50
+  },
+  {
+    "slide": 6,
+    "takeaway": "Q4 decode nhanh hơn một chút trong phiên đo",
+    "headline": "Q4 decode nhanh hơn một chút trong phiên đo",
+    "visual_artifact": "Native decode-speed chart",
+    "annotations": "Báo median và IQR; cùng 128 token sinh, greedy, bỏ warm-up",
+    "speaker_notes": "Độ khác biệt chỉ áp dụng cấu hình và prompt này. Token throughput từ timing native được giữ cùng raw token events; không gọi đây là điểm chất lượng ngôn ngữ.",
+    "source": "Nguồn: results/board_baseline_20261209/cpu_summary.json; raw events và telemetry kèm theo",
+    "timing_seconds": 50
+  },
+  {
+    "slide": 7,
+    "takeaway": "Tách dung lượng tệp, RSS và RAM hệ thống",
+    "headline": "Tách dung lượng tệp, RSS và RAM hệ thống",
+    "visual_artifact": "Native grouped memory chart",
+    "annotations": "Ba đại lượng khác nhau; các cột không cộng chồng và không thay thế cho nhau",
+    "speaker_notes": "RSS gồm cả các trang file đang resident; MemTotal trừ MemAvailable là heuristic bộ nhớ hệ thống, có tính reclaimability của page cache. Không cộng RSS vào system used.",
+    "source": "Nguồn: results/board_baseline_20261209/cpu_summary.json; raw events và telemetry kèm theo",
+    "timing_seconds": 50
+  },
+  {
+    "slide": 8,
+    "takeaway": "Tản nhiệt đã thay đổi cấu hình thí nghiệm",
+    "headline": "Tản nhiệt đã thay đổi cấu hình thí nghiệm",
+    "visual_artifact": "Thermal evidence and protocol adaptation",
+    "annotations": "Hai warm-up 4 luồng decode dừng tại guard 80°C; giữ nguyên các log thất bại",
+    "speaker_notes": "Không gọi 80 độ là giới hạn tuyệt đối của chip. Kernel có passive trips 75 và 85 độ, critical 115 độ. Phiên đã đạt vẫn có thể chạm passive trip; chưa đo tần số để xác lập mức throttling.",
+    "source": "Nguồn: cpu_baseline_v1/v2; telemetry v3; thermal trips đọc trực tiếp từ kernel",
+    "timing_seconds": 50
+  },
+  {
+    "slide": 9,
+    "takeaway": "Overhead cần đo lại theo đúng runtime",
+    "headline": "Overhead cần đo lại theo đúng runtime",
+    "visual_artifact": "Native memory-attribution chart",
+    "annotations": "Snapshot Q4 resident: anonymous và file-backed đều đáng kể",
+    "speaker_notes": "Nhấn mạnh snapshot này chỉ phân loại anonymous/file-backed. Chưa quy toàn bộ anonymous cho repack hoặc workspace. Cần thí nghiệm riêng trước khi kết luận nguyên nhân.",
+    "source": "Nguồn: resident_memory_probe.json, smaps_rollup; snapshot, không phải Peak",
+    "timing_seconds": 50
+  },
+  {
+    "slide": 10,
+    "takeaway": "NPU dùng cùng nguồn model và calibration",
+    "headline": "NPU dùng cùng nguồn model và calibration",
+    "visual_artifact": "Editable NPU verification pipeline",
+    "annotations": "W8A8, RKLLM Toolkit 1.3.1; chuyển đổi và chạy board là hai bước nghiệm thu riêng",
+    "speaker_notes": "Nêu pin source, calibration và runtime hash. Chỉ công nhận thực thi khi callback, token count, device evidence và raw log hợp lệ. Nếu thiếu summary hoàn tất thì trang này chỉ báo trạng thái chuẩn bị.",
+    "source": "Nguồn: results/npu_pinned_20261209; calibration_pilot_manifest.json",
+    "timing_seconds": 50
+  },
+  {
+    "slide": 11,
+    "takeaway": "Đối chiếu CPU và NPU trên cùng token IDs",
+    "headline": "Đối chiếu CPU và NPU trên cùng token IDs",
+    "visual_artifact": "Cross-backend comparison table",
+    "annotations": "Cùng 256 token vào / 128 token ra; cả backend và quantization đều thay đổi",
+    "speaker_notes": "TTFT CPU có transport loopback, NPU tính từ lời gọi RKLLM tới callback. CPU T2/TB1, NPU 3 cores với helper CPU [4,5,6,7]. Thông lượng ở bảng dùng 127 intertoken intervals cho 128 token. Không quy toàn bộ chênh lệch cho NPU.",
+    "source": "Nguồn: cpu_summary.json; npu_summary.json; raw token/callback events",
+    "timing_seconds": 50
+  },
+  {
+    "slide": 12,
+    "takeaway": "M2 chuyển sang định dạng chạy được trên board",
+    "headline": "M2 chuyển sang định dạng chạy được trên board",
+    "visual_artifact": "Approved scope and acceptance table",
+    "annotations": "Quyết định 09/12: bỏ W4A16, giữ nguyên driver; kiểm chứng biến thể RKLLM khác",
+    "speaker_notes": "Phạm vi đã được người dùng đổi. W4A16 không còn là blocker nghiệm thu hiện tại. Tuy nhiên không xem conversion hoặc SDK hỗ trợ là bằng chứng model chạy được; cấu hình thứ hai phải đạt protocol trên board.",
+    "source": "Nguồn: docs/m2_scope_decision_20261209.md; yêu cầu người dùng trong chat",
+    "timing_seconds": 50
+  },
+  {
+    "slide": 13,
+    "takeaway": "G128 chưa vượt qua bước khởi tạo NPU",
+    "headline": "G128 chưa vượt qua bước khởi tạo NPU",
+    "visual_artifact": "Annotated kernel evidence and next candidate",
+    "annotations": "Conversion exit 0 và hash deploy khớp; board exit 3, chưa sinh token",
+    "speaker_notes": "Đọc lỗi kernel rồi chỉ vào ranh giới init. Không có TTFT hay throughput G128. Lỗi IOVA không đủ để kết luận thiếu RAM hệ thống; không sửa driver. Chuyển sang G256, giữ source/calibration/context và hybrid_rate để thử một yếu tố.",
+    "source": "Nguồn: results/experiment_w8a8_g128_20261209/board_init_failed/",
+    "timing_seconds": 50
+  },
+  {
+    "slide": 14,
+    "takeaway": "Thí nghiệm tiếp theo cần tách từng yếu tố",
+    "headline": "Thí nghiệm tiếp theo cần tách từng yếu tố",
+    "visual_artifact": "Experiment design matrix",
+    "annotations": "Ưu tiên kiểm chứng nguyên nhân và chất lượng trước khi chọn cấu hình cuối",
+    "speaker_notes": "Nêu đây là kế hoạch, chưa phải kết luận. Tách kiểm soát tản nhiệt và số luồng, kiểm tra no-repack, rồi đánh giá 60 câu độc lập và độ nhạy calibration.",
+    "source": "Nguồn: thiết kế đề xuất dựa trên kết quả phiên đo; chưa có kết quả các phép thử này",
+    "timing_seconds": 50
+  },
+  {
+    "slide": 15,
+    "takeaway": "Bàn giao bằng raw logs và tiêu chí rõ ràng",
+    "headline": "Bàn giao bằng raw logs và tiêu chí rõ ràng",
+    "visual_artifact": "Milestone evidence handoff table",
+    "annotations": "Phần đã đo có thể tái kiểm; các giới hạn còn lại giữ minh bạch",
+    "speaker_notes": "Kết thúc bằng phần đã có: source pin, CPU measurements, calibration và trạng thái NPU. W4A16 đã bỏ khỏi phạm vi. M2 cần biến thể thứ hai chạy thực thành công; M1 cần xử lý giới hạn nhiệt/số luồng và dự toán RAM. Bộ chất lượng 60 câu thuộc M3.",
+    "source": "Nguồn: bảng task và báo cáo phương pháp đi kèm; Git branches pipeline và báo cáo",
+    "timing_seconds": 45
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "evidence_commit": "993877e",
+  "slides": 16,
+  "native_charts": 6,
+  "notes": 16,
+  "pdf_pages": 16,
+  "renderer": "Microsoft PowerPoint 16",
+  "geometry_issues": 0,
+  "visual_review": "All16 slides in montage; changed overflow callouts reviewed at full resolution; true data and zero-based axes",
+  "external_media": [],
+  "files": {
+    "SLM_M1_M2_Final_20261209.pptx": "29551eb87f4843028a8dd8a426f01639ddee00705493996a6f52517a63f8645c",
+    "SLM_M1_M2_Final_20261209.pdf": "f409d5a34364ca9deda59e698742973cf0620ed480f83632a0ca3e7b51e35603",
+    "claim_ledger.json": "70c334a313037c437829411cc4ab04a652e3706da79e9216d5df94181a3a9e05",
+    "report_plan.md": "628cff2182e3a8a1222d987a3779f4b2d2b43ea05f0a566dfd37a65370230191"
+  }
+}
