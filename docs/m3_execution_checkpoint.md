@@ -1,5 +1,17 @@
 # M3 execution checkpoint — 09/12/2026
 
+## Cập nhật13/12/2026 14:51UTC / 21:51 Việt Nam
+
+Q4FULL60 đã RAW_COLLECTION_COMPLETED_UNSCORED/60IDs/rawreplayauditđạt,50EOS/10limit,countsdelta0all60/cache0/no truncation/settingsđúng. Actualsysfs/profile restore original/processhết. ArchiveSHA `b1e7d9a1d617908c38099c0f871eb26e17646a97c49624d11129e8586b1f8f5e`,audit/README trênQUALITYbranch `results/m3_quality_q4_cpu_20261213/`, đãpush903ab04. Peakwholelife3907403776bytes/58.23C. KhôngrerunCPUQ4/Q8 hoặccontextCPU/NPU;chưacóqualityscores.
+
+NPUresidentquality đãIMPLEMENT/ARMcompile/link/host44tests/syntaxcheckđạt,qualitysourcecommit6d3979b, files `runtime/rkllm/src/quality_resident.cpp`, `benchmarks/collect_npu_quality.py`, `benchmarks/audit_npu_quality.py` (903ab04). Boardcodedir `/home/orangepi/slm_codex_runs/20261209/m3_npu_quality_code`,nativebinary`quality_resident`SHA `dcf326033c9748fdd42ee6c0de0e216fac58393a53abd89a5d5503a467998410`,runtimehashf25e…khớp. GiữM1/performancebinaries/codegiữnguyên. NaturalEOS/topk1/temp0/repeat1.1/runtime512/peritemlimits,clearKV/initresident,rawhex/IDs/allstates,counters/stopobservabilitypreserved,seedunavailableSDK.
+
+W8pilot4IDs đã PILOT_COMPLETED_RAW_PENDING_REVIEW, rawreplayauditvàmanualprotocolreviewđạt:3observedEOS151645,1boundaryambiguousat128,WAITING0,UTF8VIhợp lệ,exactprefillcounts,driverRKNPUcard1. Peak4766781440bytes/63.769C,policybefore/after+actualsysfskhớp/nativeprocesshếttrướcfull. ArchiveSHA `b3846c6e83c023e2a137c697563d8c6129c1bfbf2c408424f82a6d3e607a77d7`,audit+acceptanceREADME trênQUALITYbranch `results/m3_quality_npu_w8_pilot_20261213/`,commit4902750đãpush. Collectionmechanicsaccepted,khôngphảianswercorrectness/qualityscore. RawEOSmarkersgiữ,laternormalizationphảikhairõ.
+
+Đã launch W8 NPUFULL60parent2504263, output `/home/orangepi/slm_codex_runs/20261209/m3_quality_npu_w8_full_v1`,launcherfilecùngtên.launcher.txt. Latest14:51RUNNING/noerror/native_items0(hash/load). Đọcactualreceipt/process; native_results.jsonl đếmitems(include warmup),completed_ids chỉpopulatesaunativeexit. Khônglaunchtrùng/compile/transfer/boardjobkháckhifullactive. JoboriginalW8model`models/pinned-w8a8-3b.rkllm`SHA38fda31f…max2048, khôngdùnggraph4608choquality. Khi fullxongthuarchive/audit60,kiểmpolicy/sysfs/process/rkNPU. Nếunative61rowsđủmàdecode/exportfail,giữraw/điềutra/replaytrước,khoanreruninference.
+
+Bướctới: G256qualitypilot4IDs rồifreshfull60cùngnative/runtime,originalmodel`models/pinned-w8a8-g256-3b.rkllm`SHAa50ef33529e21aa96a2ab1d0d575d4fe70a1753467024170c19a5e00074caf7e. Hostverifiedscoringcóthểlàmtronglúcboardrun;đọclatestplanQUALITYbranch,chưaimplementmetrics/khônginventscore. ChưagọiM3PASS/khônglàmslidestrunggian.
+
 ## Cập nhật 17:26 UTC09/12 / 00:26 ngày10/12 Việt Nam
 
 Q4pilot đãPILOT_COMPLETED/4IDs,rawreplayauditđạt,3EOS/1lengthlimit(nativecountsdelta0), exactinput/sampling/cache0/no truncation. Wholelifepeak system3325640704bytes/temp57.307C. Storedprofile+independentactualsysfsrestoređạt/processhết trướcfulljob. ArchiveSHA `28c87d3806c4800146496b45e592d4850263cb07f5de77c4e7156f148c624da9`/audit ở qualitybranch `results/m3_quality_q4_pilot_20261209/`,commit `42f4d20` đãpush. Khôngrerunpilot/không dùngpilotanswerthayfull.
