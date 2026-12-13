@@ -1,5 +1,38 @@
 # M3 raw quality collection — implementation checkpoint
 
+## 13/12/2026 — Q4full60 audited; resident NPU runner now implemented
+
+Q4full60 completed and its raw replay audit passed. Evidence is in
+`results/m3_quality_q4_cpu_20261213/`, archiveSHA
+`b1e7d9a1d617908c38099c0f871eb26e17646a97c49624d11129e8586b1f8f5e`.
+50EOS/10limit outcomes, native-count deltas0 for all60; peak system3907403776bytes,
+temperature58.23C. Independent sysfs read confirmed original frequencies restored
+and no collector/server remained. Both CPU formats now have full raw answers;
+no task-quality scores are established yet.
+
+Commit6d3979b implements `runtime/rkllm/src/quality_resident.cpp` plus
+`benchmarks/collect_npu_quality.py`. Host selected44tests and full native syntax
+check passed. It was ARMcompiled/linked on the board with the pinned1.3.1 header
+and runtime; separate binary `.../m3_npu_quality_code/quality_resident` SHA
+`dcf326033c9748fdd42ee6c0de0e216fac58393a53abd89a5d5503a467998410`.
+The runner initializes once, clears KV per item, uses explicit pinned tokenIDs
+(no gold), runtime512, topk1/temp0/repeat1.1, naturalEOS and individual output caps.
+Raw callback states/tokenIDs/hexbytes and native counters remain unmodified;
+NORMAL text is decoded only after joining bytes, with WAITING retained separately.
+An owned-process guard covers hash/load/cooldown/inference and cleanup. Seed is
+recorded unavailable in this SDK; exact finish reason remains labeled inference.
+
+W8pilot4IDs launched under parent2498287, fresh output
+`/home/orangepi/slm_codex_runs/20261209/m3_quality_npu_w8_pilot_v1`, code in
+`.../m3_npu_quality_code`, original verified context2048 W8 model hash38fda31f…;
+launch/source/binaryhash evidence in `results/m3_quality_preparation_20261209/npu_w8_pilot_launch.json`.
+Check actualreceipt/native_results/raw callback streams before full collection.
+The receipt's completed_ids is populated during postprocessing after native exit;
+while RUNNING, native_results.jsonl shows finished items (including warmup).
+No NPU pilot acceptance or full collection is claimed from compile/tests alone.
+`benchmarks/audit_npu_quality.py` is ready to replay a completed archive and retain
+stop-reason uncertainty; actual SDK pilot behavior still needs review.
+
 ## 10/12/2026, 00:25 Việt Nam — Q4 pilot accepted; full60 running
 
 Actual Q4 pilot completed all four IDs and replay audit passed. Three EOS stops,

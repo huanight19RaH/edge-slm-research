@@ -1,0 +1,37 @@
+{
+  "pid": 2498287,
+  "command": [
+    "python3",
+    "-m",
+    "benchmarks.collect_npu_quality",
+    "--binary",
+    "/home/orangepi/slm_codex_runs/20261209/m3_npu_quality_code/quality_resident",
+    "--binary-sha",
+    "dcf326033c9748fdd42ee6c0de0e216fac58393a53abd89a5d5503a467998410",
+    "--model",
+    "/home/orangepi/slm_codex_runs/20261209/models/pinned-w8a8-3b.rkllm",
+    "--runtime-lib",
+    "/home/orangepi/TeamB_SLM/runtime/rkllm/lib",
+    "--inputs",
+    "/home/orangepi/slm_codex_runs/20261209/m3_inputs/quality_inputs.jsonl",
+    "--warmup",
+    "/home/orangepi/slm_codex_runs/20261209/performance_prompt.json",
+    "--out",
+    "/home/orangepi/slm_codex_runs/20261209/m3_quality_npu_w8_pilot_v1",
+    "--format",
+    "W8A8",
+    "--pilot-ids",
+    "eval_001",
+    "eval_016",
+    "eval_031",
+    "eval_046"
+  ],
+  "files_sha256": {
+    "runtime/rkllm/src/quality_resident.cpp": "d7e2d00ac505e0f96098bf59651cb113c088a719936811e425c0e138bb976ae1",
+    "benchmarks/collect_npu_quality.py": "21db4524ed4a6a304608862c75cc63184d8a231f520d87fb97c7febbf39d25e7",
+    "benchmarks/npu_quality_contract.py": "5d45b8380e771a3b0a9a5d8829d6be4c073da8a040cfd58a41ba2497d9c4be0e"
+  },
+  "native_binary_sha256": "dcf326033c9748fdd42ee6c0de0e216fac58393a53abd89a5d5503a467998410",
+  "host_selected_tests": 44,
+  "status": "ARM_COMPILED_PILOT_LAUNCHED_NOT_INFERENCE_ACCEPTED"
+}
