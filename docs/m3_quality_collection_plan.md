@@ -1,5 +1,43 @@
 # M3 raw quality collection — implementation checkpoint
 
+## 13/12/2026 14:51UTC — W8 pilot raw mechanics accepted; full60 running
+
+W8 NPU pilot passed raw replay and manual inspection of the four response streams,
+including valid Vietnamese UTF8. Three observed EOS151645, one128-token boundary
+without EOS remains ambiguous; no WAITING events occurred. Systempeak4766781440bytes,
+temperature63.769C, RKNPU and before/after policies verified; separate live sysfs
+read agreed and no native/collector process remained. This accepts collection
+mechanics, not answer correctness. RawarchiveSHA
+`b3846c6e83c023e2a137c697563d8c6129c1bfbf2c408424f82a6d3e607a77d7`,
+audit/acceptance README at `results/m3_quality_npu_w8_pilot_20261213/`.
+
+Fresh W8full60 launched, parent2504263, output
+`/home/orangepi/slm_codex_runs/20261209/m3_quality_npu_w8_full_v1`, same code/binary
+as the pilot. Actual receipt RUNNING with0 native items at the14:51check (hash/load).
+While native is running, use native_results.jsonl for progress; completed_ids is
+populated only during final postprocessing. Do not start another board workload.
+Once complete, preserve archive/hash and replay all60 before scoring. If native
+finished all61 rows but postprocessing fails, investigate/replay preserved raw
+events first; do not rerun inference merely to fix an export/decoder issue.
+
+Next device work: separate G256 pilot4IDs using the original verified
+`models/pinned-w8a8-g256-3b.rkllm`, SHAa50ef33529e21aa96a2ab1d0d575d4fe70a1753467024170c19a5e00074caf7e,
+same binary/runtime and context512/per-item caps, then fresh G256full60 after
+accepting its pilot. Preserve all EOS/limit/uncertain outcomes and review any new
+WAITING behavior rather than inventing native finish reasons.
+
+Scoring can proceed on the host using completed CPU archives while board collection
+runs. Keep raw unchanged and declare any removal of terminal EOS text markers
+consistently across backends. Verify the registered numeric/choice extraction rules,
+official XQuAD/SQuAD EM-F1 normalization, ROUGE-L implementation/configuration and
+official IFEval strict checks before reporting them. Pin code/dependency versions,
+dataset and raw-archive hashes; retain length-limit items in denominators.
+TruthfulQA/faithfulness and local1–10 rubric judgments need explicit methods,
+rationales and provisional labels pending independent review. Do not label a
+custom60-item rubric assessment an official MT-Bench result or combine incompatible
+metrics into an unexplained overall quality percentage. No scoring is implemented
+or established by this plan entry.
+
 ## 13/12/2026 — Q4full60 audited; resident NPU runner now implemented
 
 Q4full60 completed and its raw replay audit passed. Evidence is in
