@@ -1,0 +1,62 @@
+{
+  "status": "NPU_RAW_REPLAY_AUDITED_UNSCORED",
+  "mode": "pilot",
+  "format": "W8A8",
+  "archive_sha256": "b3846c6e83c023e2a137c697563d8c6129c1bfbf2c408424f82a6d3e607a77d7",
+  "items": [
+    {
+      "id": "eval_001",
+      "normal_token_count": 162,
+      "waiting_events": 0,
+      "waiting_token_count": 0,
+      "native_generate_tokens": 161,
+      "stop_reason": "eos_token_observed",
+      "observed_eos_ids": [
+        151645
+      ],
+      "text_characters": 525
+    },
+    {
+      "id": "eval_016",
+      "normal_token_count": 128,
+      "waiting_events": 0,
+      "waiting_token_count": 0,
+      "native_generate_tokens": 127,
+      "stop_reason": "limit_or_eos_at_limit",
+      "observed_eos_ids": [],
+      "text_characters": 331
+    },
+    {
+      "id": "eval_031",
+      "normal_token_count": 90,
+      "waiting_events": 0,
+      "waiting_token_count": 0,
+      "native_generate_tokens": 89,
+      "stop_reason": "eos_token_observed",
+      "observed_eos_ids": [
+        151645
+      ],
+      "text_characters": 378
+    },
+    {
+      "id": "eval_046",
+      "normal_token_count": 123,
+      "waiting_events": 0,
+      "waiting_token_count": 0,
+      "native_generate_tokens": 122,
+      "stop_reason": "eos_token_observed",
+      "observed_eos_ids": [
+        151645
+      ],
+      "text_characters": 604
+    }
+  ],
+  "quality_scores": null,
+  "peak_system_used_bytes": 4766781440,
+  "peak_thermal_c": 63.769,
+  "limits": [
+    "SDK exposes FINISH without exact reason; labels preserve observation/inference distinction.",
+    "NORMAL bytes only form text; WAITING bytes/IDs separately preserved.",
+    "Internal replay audit is not task scoring, independent review or full-M3 acceptance."
+  ]
+}
