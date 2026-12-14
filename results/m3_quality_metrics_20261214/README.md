@@ -1,4 +1,10 @@
-# Preliminary automatic quality metrics — three completed formats,14/12/2026
+# Preliminary automatic quality metrics — four completed formats,14/12/2026
+
+Latest export: [run_v3](run_v3/README.md), all four formats with240 raw answers and
+220 items carrying automatic metrics. Frozen scoring rules unchanged; the prior
+three model summaries match run_v2 exactly. G256 full data and raw audit are now
+complete. The three-format table below preserves run_v2 history; use run_v3 for
+the current comparison. Content and independent-review gates remain open.
 
 `run_v2/` scores all60 retained outputs per format and supplies automatic metrics
 for55 of them. TruthfulQA5 and subjective passage-grounded/rubric reviews remain

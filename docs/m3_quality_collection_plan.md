@@ -1,5 +1,28 @@
 # M3 raw quality collection — implementation checkpoint
 
+## 14/12/2026 — all four full collections exported; current scores run_v3
+
+G256full60 completed,61 native rows including warmup. Immutable archiveSHA
+`727307b12caa9a2605abe5a82040a5e02137f8af9a85286095c958166385dbc3`,
+raw audit/README `results/m3_quality_npu_g256_20261214/`.48observedEOS/12ambiguous
+boundary outcomes, WAITING0, peak5037162496bytes/66.538C. Before/after policies
+and independent live sysfs read agree; no collector/native job remains.
+No pilot substitution or rerun was needed. Do not restart completed collection.
+
+All4×60=240 answers are preserved. New sources_v3 manifest and fresh run_v3 use
+the same frozen scorer/official references. Automatic coverage55/60 per format,
+220items total; original three model summaries match run_v2 exactly. Denominators
+checked: IFEval15prompts/20constraints each. Previous exports remain unchanged.
+G256 strictnumeric0/10 is format/cap-sensitive:0extractable final numbers,
+4missingmarkers/5literalplaceholders/5capped numeric answers; do not claim it is
+pure math failure. See format_diagnostics_v3.json and run_v3/README.md.
+
+M3 remains OPEN for documented content/TruthfulQA/faithfulness review and
+independent-review gates, then final integration/handoff. M1/M2 already technically
+closed in their registered scope; no M4 job or new slide work was started.
+The user requested deletion of the continuation schedule; it remains deleted.
+No new periodic automation or board job is authorized by this status export.
+
 ## 14/12/2026 — W8full audited, G256full running, official automatic metrics available
 
 W8full60 completed and raw replay passed:51 observedEOS,9 ambiguous boundary

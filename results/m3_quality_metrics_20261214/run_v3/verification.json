@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "models": 4,
+  "raw_items": 240,
+  "items_with_automatic_metrics": 220,
+  "prior_three_models_identical_to_run_v2": true,
+  "ifeval_prompt_denominator_per_model": 15,
+  "ifeval_instruction_denominator_per_model": 20,
+  "scorer_changed_for_fourth_format": false
+}
