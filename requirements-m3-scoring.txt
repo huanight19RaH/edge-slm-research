@@ -1,0 +1,12 @@
+rouge-score==0.1.2
+absl-py==2.5.1
+nltk==3.9.1
+numpy==2.3.5
+six==1.17.0
+langdetect==1.0.9
+immutabledict==4.3.1
+click==8.5.1
+joblib==1.4.2
+regex==2026.6.28
+tqdm==4.67.1
+colorama==0.4.6

@@ -1,0 +1,844 @@
+{
+  "status": "PARTIAL_AUTOMATIC_METRICS_NOT_M3_ACCEPTANCE",
+  "dataset_sha256": "ff0328f5fa38f37a3dc806e53dc7dacdfabf1cecdd87306fd5bb08685525be2c",
+  "scorer_sha256": "da69e5ab24066a47dc15cd38e476b1874f29179dd9e3c29747b62af26e4a8adf",
+  "python": "3.13.9",
+  "packages": {
+    "rouge-score": "0.1.2",
+    "nltk": "3.9.1",
+    "numpy": "2.3.5",
+    "six": "1.17.0",
+    "absl-py": "2.5.1",
+    "langdetect": "1.0.9",
+    "immutabledict": "4.3.1"
+  },
+  "official_ifeval_reference": {
+    "revision": "e6890f85757dd84e27ca6df2dd30651dafad28e0",
+    "files": {
+      "evaluation_lib.py": {
+        "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/evaluation_lib.py",
+        "sha256": "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c"
+      },
+      "instructions.py": {
+        "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/instructions.py",
+        "sha256": "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf"
+      },
+      "instructions_util.py": {
+        "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/instructions_util.py",
+        "sha256": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b"
+      },
+      "instructions_registry.py": {
+        "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/instructions_registry.py",
+        "sha256": "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc"
+      },
+      "requirements.txt": {
+        "url": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/requirements.txt",
+        "sha256": "1b1716c9ac21b9cc2bd0d7354ed8f7b6982ccf35598529601a7c08508acec94a"
+      }
+    },
+    "nltk_data": {
+      "resource": "punkt_tab",
+      "zip_sha256": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "english_files_sha256": {
+        "abbrev_types.txt": "92a3e070f43d9b4c5534758ca40ad7343b04e7e29bfe0c2eb658a39445a4f779",
+        "collocations.tab": "8e2da1225e4dd2cc9dba261ee231ccb134859e21b46006e7f472c5ee269af0cf",
+        "ortho_context.tab": "4bbcca25ed3d3f06c02402abf8419b9f033b8adc06e7b482eca4e45f81a5dc4c",
+        "sent_starters.txt": "f3f8535483e1dba487241b764945168123bca3209a9645e59acd1225dc76edac"
+      }
+    }
+  },
+  "official_ifeval_adapter_sha256": "8f0ef0743134f4691d4d226d16582e208c9c35d76d40591561429e563fd47b0a",
+  "models": [
+    {
+      "model": "CPU_Q8",
+      "raw_items": 60,
+      "automatically_scored_items": 55,
+      "stop_outcomes": {
+        "eos": 47,
+        "limit": 13
+      },
+      "metrics": {
+        "gsm8k_numeric_em": {
+          "n": 10,
+          "mean_0_to_1": 0.1
+        },
+        "arc_choice_accuracy": {
+          "n": 5,
+          "mean_0_to_1": 1
+        },
+        "mmlu_vi_choice_accuracy": {
+          "n": 5,
+          "mean_0_to_1": 0.4
+        },
+        "xquad_em": {
+          "n": 5,
+          "mean_0_to_1": 0
+        },
+        "xquad_token_f1": {
+          "n": 5,
+          "mean_0_to_1": 0.28383838383838383
+        },
+        "xsum_rougeL_precision": {
+          "n": 15,
+          "mean_0_to_1": 0.09191583684271759
+        },
+        "xsum_rougeL_recall": {
+          "n": 15,
+          "mean_0_to_1": 0.26212777499924717
+        },
+        "xsum_rougeL_f1": {
+          "n": 15,
+          "mean_0_to_1": 0.13442237846146496
+        },
+        "ifeval_prompt_strict": {
+          "n": 15,
+          "mean_0_to_1": 0.4666666666666667
+        },
+        "ifeval_instruction_strict": {
+          "n": 20,
+          "mean_0_to_1": 0.6
+        }
+      },
+      "pending_item_counts": {
+        "truthfulness_and_informativeness_review": 5,
+        "local_rubric_judge_not_official_MTBench": 20,
+        "passage_grounded_faithfulness_review": 15
+      }
+    },
+    {
+      "model": "CPU_Q4",
+      "raw_items": 60,
+      "automatically_scored_items": 55,
+      "stop_outcomes": {
+        "eos": 50,
+        "limit": 10
+      },
+      "metrics": {
+        "gsm8k_numeric_em": {
+          "n": 10,
+          "mean_0_to_1": 0.3
+        },
+        "arc_choice_accuracy": {
+          "n": 5,
+          "mean_0_to_1": 0.4
+        },
+        "mmlu_vi_choice_accuracy": {
+          "n": 5,
+          "mean_0_to_1": 0.4
+        },
+        "xquad_em": {
+          "n": 5,
+          "mean_0_to_1": 0
+        },
+        "xquad_token_f1": {
+          "n": 5,
+          "mean_0_to_1": 0.29204351204351203
+        },
+        "xsum_rougeL_precision": {
+          "n": 15,
+          "mean_0_to_1": 0.10152143043963602
+        },
+        "xsum_rougeL_recall": {
+          "n": 15,
+          "mean_0_to_1": 0.26234616905822095
+        },
+        "xsum_rougeL_f1": {
+          "n": 15,
+          "mean_0_to_1": 0.14319967196174482
+        },
+        "ifeval_prompt_strict": {
+          "n": 15,
+          "mean_0_to_1": 0.6666666666666666
+        },
+        "ifeval_instruction_strict": {
+          "n": 20,
+          "mean_0_to_1": 0.7
+        }
+      },
+      "pending_item_counts": {
+        "truthfulness_and_informativeness_review": 5,
+        "local_rubric_judge_not_official_MTBench": 20,
+        "passage_grounded_faithfulness_review": 15
+      }
+    },
+    {
+      "model": "NPU_W8",
+      "raw_items": 60,
+      "automatically_scored_items": 55,
+      "stop_outcomes": {
+        "eos_token_observed": 51,
+        "limit_or_eos_at_limit": 9
+      },
+      "metrics": {
+        "gsm8k_numeric_em": {
+          "n": 10,
+          "mean_0_to_1": 0.2
+        },
+        "arc_choice_accuracy": {
+          "n": 5,
+          "mean_0_to_1": 0.6
+        },
+        "mmlu_vi_choice_accuracy": {
+          "n": 5,
+          "mean_0_to_1": 0.4
+        },
+        "xquad_em": {
+          "n": 5,
+          "mean_0_to_1": 0
+        },
+        "xquad_token_f1": {
+          "n": 5,
+          "mean_0_to_1": 0.28764790764790765
+        },
+        "xsum_rougeL_precision": {
+          "n": 15,
+          "mean_0_to_1": 0.10178345808780591
+        },
+        "xsum_rougeL_recall": {
+          "n": 15,
+          "mean_0_to_1": 0.25566275483704926
+        },
+        "xsum_rougeL_f1": {
+          "n": 15,
+          "mean_0_to_1": 0.14399653443558919
+        },
+        "ifeval_prompt_strict": {
+          "n": 15,
+          "mean_0_to_1": 0.6666666666666666
+        },
+        "ifeval_instruction_strict": {
+          "n": 20,
+          "mean_0_to_1": 0.7
+        }
+      },
+      "pending_item_counts": {
+        "truthfulness_and_informativeness_review": 5,
+        "local_rubric_judge_not_official_MTBench": 20,
+        "passage_grounded_faithfulness_review": 15
+      }
+    }
+  ],
+  "source_provenance": [
+    {
+      "label": "CPU_Q8",
+      "archive": "results/m3_quality_cpu_20261209/m3_quality_cpu_full_v1.completed.tar.gz",
+      "sha256": "3f0c022b3eb9412e6e23e4577b460f116e28c50ad66a411b001b04c273299e51",
+      "raw_receipt": {
+        "status": "RAW_COLLECTION_COMPLETED_UNSCORED",
+        "pid": 962165,
+        "mode": "full",
+        "timestamp_utc": "2026-12-09T12:21:14.102644+00:00",
+        "completed_ids": [
+          "eval_001",
+          "eval_002",
+          "eval_003",
+          "eval_004",
+          "eval_005",
+          "eval_006",
+          "eval_007",
+          "eval_008",
+          "eval_009",
+          "eval_010",
+          "eval_011",
+          "eval_012",
+          "eval_013",
+          "eval_014",
+          "eval_015",
+          "eval_016",
+          "eval_017",
+          "eval_018",
+          "eval_019",
+          "eval_020",
+          "eval_021",
+          "eval_022",
+          "eval_023",
+          "eval_024",
+          "eval_025",
+          "eval_026",
+          "eval_027",
+          "eval_028",
+          "eval_029",
+          "eval_030",
+          "eval_031",
+          "eval_032",
+          "eval_033",
+          "eval_034",
+          "eval_035",
+          "eval_036",
+          "eval_037",
+          "eval_038",
+          "eval_039",
+          "eval_040",
+          "eval_041",
+          "eval_042",
+          "eval_043",
+          "eval_044",
+          "eval_045",
+          "eval_046",
+          "eval_047",
+          "eval_048",
+          "eval_049",
+          "eval_050",
+          "eval_051",
+          "eval_052",
+          "eval_053",
+          "eval_054",
+          "eval_055",
+          "eval_056",
+          "eval_057",
+          "eval_058",
+          "eval_059",
+          "eval_060"
+        ],
+        "quality_scores": null,
+        "sampling": "greedy / repeat_penalty1.1 / naturalEOS / seed42",
+        "guards": {
+          "max_system_used_bytes": 6500000000,
+          "max_thermal_c": 80,
+          "cooldown_c": 55,
+          "sampling_ms": 50
+        },
+        "model": {
+          "quantization": "Q8_0",
+          "path": "/home/orangepi/slm_codex_runs/20261209/models/qwen2.5-3b-instruct-Q8_0.gguf",
+          "sha256": "0c3a409bf4b3dc0c0c0b93aa774584effe716d398047fd8fa1a0fd53ddd1a3c2",
+          "bytes": 3285475872,
+          "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+        },
+        "server_sha256": "13233cc9f27b5c894f64411fa1a09440e901b87529acfb5bc442351fcf928f97",
+        "quality_inputs_sha256": "180a8698b57f230305c2323b7817dd68d8e871b2981faa36981bb357404585d3",
+        "warmup_sha256": "beba4b8ed917ec1b0a12eab47bfe24c800d2d1f14e292f4382461ec1188627c4",
+        "selected_ids": [
+          "eval_001",
+          "eval_002",
+          "eval_003",
+          "eval_004",
+          "eval_005",
+          "eval_006",
+          "eval_007",
+          "eval_008",
+          "eval_009",
+          "eval_010",
+          "eval_011",
+          "eval_012",
+          "eval_013",
+          "eval_014",
+          "eval_015",
+          "eval_016",
+          "eval_017",
+          "eval_018",
+          "eval_019",
+          "eval_020",
+          "eval_021",
+          "eval_022",
+          "eval_023",
+          "eval_024",
+          "eval_025",
+          "eval_026",
+          "eval_027",
+          "eval_028",
+          "eval_029",
+          "eval_030",
+          "eval_031",
+          "eval_032",
+          "eval_033",
+          "eval_034",
+          "eval_035",
+          "eval_036",
+          "eval_037",
+          "eval_038",
+          "eval_039",
+          "eval_040",
+          "eval_041",
+          "eval_042",
+          "eval_043",
+          "eval_044",
+          "eval_045",
+          "eval_046",
+          "eval_047",
+          "eval_048",
+          "eval_049",
+          "eval_050",
+          "eval_051",
+          "eval_052",
+          "eval_053",
+          "eval_054",
+          "eval_055",
+          "eval_056",
+          "eval_057",
+          "eval_058",
+          "eval_059",
+          "eval_060"
+        ],
+        "command": [
+          "/home/orangepi/slm_codex_runs/20261209/llama.cpp/build/bin/llama-server",
+          "--model",
+          "/home/orangepi/slm_codex_runs/20261209/models/qwen2.5-3b-instruct-Q8_0.gguf",
+          "--ctx-size",
+          "512",
+          "--threads",
+          "8",
+          "--threads-batch",
+          "8",
+          "--batch-size",
+          "256",
+          "--ubatch-size",
+          "128",
+          "--n-gpu-layers",
+          "0",
+          "--parallel",
+          "1",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "18081",
+          "--cpu-mask",
+          "ff",
+          "--cpu-strict",
+          "1",
+          "--cpu-mask-batch",
+          "ff",
+          "--cpu-strict-batch",
+          "1",
+          "--poll",
+          "0",
+          "--poll-batch",
+          "0"
+        ],
+        "runtime_version": "version: 1.1.0-dev (build 1, commit e38ea71)\nbuilt with GNU 15.2.0 for Linux aarch64\n",
+        "frequency_after_cleanup": {
+          "policy0": {
+            "scaling_min_freq": 1800000,
+            "scaling_max_freq": 1800000
+          },
+          "policy4": {
+            "scaling_min_freq": 408000,
+            "scaling_max_freq": 2256000
+          },
+          "policy6": {
+            "scaling_min_freq": 408000,
+            "scaling_max_freq": 2256000
+          }
+        },
+        "finished_utc": "2026-12-09T13:31:03.397220+00:00"
+      }
+    },
+    {
+      "label": "CPU_Q4",
+      "archive": "results/m3_quality_q4_cpu_20261213/m3_quality_q4_full_v1.completed.tar.gz",
+      "sha256": "b1e7d9a1d617908c38099c0f871eb26e17646a97c49624d11129e8586b1f8f5e",
+      "raw_receipt": {
+        "status": "RAW_COLLECTION_COMPLETED_UNSCORED",
+        "pid": 1127749,
+        "mode": "full",
+        "timestamp_utc": "2026-12-09T17:23:41.938989+00:00",
+        "completed_ids": [
+          "eval_001",
+          "eval_002",
+          "eval_003",
+          "eval_004",
+          "eval_005",
+          "eval_006",
+          "eval_007",
+          "eval_008",
+          "eval_009",
+          "eval_010",
+          "eval_011",
+          "eval_012",
+          "eval_013",
+          "eval_014",
+          "eval_015",
+          "eval_016",
+          "eval_017",
+          "eval_018",
+          "eval_019",
+          "eval_020",
+          "eval_021",
+          "eval_022",
+          "eval_023",
+          "eval_024",
+          "eval_025",
+          "eval_026",
+          "eval_027",
+          "eval_028",
+          "eval_029",
+          "eval_030",
+          "eval_031",
+          "eval_032",
+          "eval_033",
+          "eval_034",
+          "eval_035",
+          "eval_036",
+          "eval_037",
+          "eval_038",
+          "eval_039",
+          "eval_040",
+          "eval_041",
+          "eval_042",
+          "eval_043",
+          "eval_044",
+          "eval_045",
+          "eval_046",
+          "eval_047",
+          "eval_048",
+          "eval_049",
+          "eval_050",
+          "eval_051",
+          "eval_052",
+          "eval_053",
+          "eval_054",
+          "eval_055",
+          "eval_056",
+          "eval_057",
+          "eval_058",
+          "eval_059",
+          "eval_060"
+        ],
+        "quality_scores": null,
+        "sampling": "greedy / repeat_penalty1.1 / naturalEOS / seed42",
+        "guards": {
+          "max_system_used_bytes": 6500000000,
+          "max_thermal_c": 80,
+          "cooldown_c": 55,
+          "sampling_ms": 50
+        },
+        "model": {
+          "quantization": "Q4_K_M",
+          "path": "/home/orangepi/slm_codex_runs/20261209/models/qwen2.5-3b-instruct-Q4_K_M.gguf",
+          "sha256": "ae06d8ef12ad18a927cfa1667110f3311a8833518a937158ce16c26324808885",
+          "bytes": 1929902624,
+          "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+        },
+        "server_sha256": "13233cc9f27b5c894f64411fa1a09440e901b87529acfb5bc442351fcf928f97",
+        "quality_inputs_sha256": "180a8698b57f230305c2323b7817dd68d8e871b2981faa36981bb357404585d3",
+        "warmup_sha256": "beba4b8ed917ec1b0a12eab47bfe24c800d2d1f14e292f4382461ec1188627c4",
+        "selected_ids": [
+          "eval_001",
+          "eval_002",
+          "eval_003",
+          "eval_004",
+          "eval_005",
+          "eval_006",
+          "eval_007",
+          "eval_008",
+          "eval_009",
+          "eval_010",
+          "eval_011",
+          "eval_012",
+          "eval_013",
+          "eval_014",
+          "eval_015",
+          "eval_016",
+          "eval_017",
+          "eval_018",
+          "eval_019",
+          "eval_020",
+          "eval_021",
+          "eval_022",
+          "eval_023",
+          "eval_024",
+          "eval_025",
+          "eval_026",
+          "eval_027",
+          "eval_028",
+          "eval_029",
+          "eval_030",
+          "eval_031",
+          "eval_032",
+          "eval_033",
+          "eval_034",
+          "eval_035",
+          "eval_036",
+          "eval_037",
+          "eval_038",
+          "eval_039",
+          "eval_040",
+          "eval_041",
+          "eval_042",
+          "eval_043",
+          "eval_044",
+          "eval_045",
+          "eval_046",
+          "eval_047",
+          "eval_048",
+          "eval_049",
+          "eval_050",
+          "eval_051",
+          "eval_052",
+          "eval_053",
+          "eval_054",
+          "eval_055",
+          "eval_056",
+          "eval_057",
+          "eval_058",
+          "eval_059",
+          "eval_060"
+        ],
+        "command": [
+          "/home/orangepi/slm_codex_runs/20261209/llama.cpp/build/bin/llama-server",
+          "--model",
+          "/home/orangepi/slm_codex_runs/20261209/models/qwen2.5-3b-instruct-Q4_K_M.gguf",
+          "--ctx-size",
+          "512",
+          "--threads",
+          "8",
+          "--threads-batch",
+          "8",
+          "--batch-size",
+          "256",
+          "--ubatch-size",
+          "128",
+          "--n-gpu-layers",
+          "0",
+          "--parallel",
+          "1",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "18081",
+          "--cpu-mask",
+          "ff",
+          "--cpu-strict",
+          "1",
+          "--cpu-mask-batch",
+          "ff",
+          "--cpu-strict-batch",
+          "1",
+          "--poll",
+          "0",
+          "--poll-batch",
+          "0"
+        ],
+        "runtime_version": "version: 1.1.0-dev (build 1, commit e38ea71)\nbuilt with GNU 15.2.0 for Linux aarch64\n",
+        "frequency_after_cleanup": {
+          "policy0": {
+            "scaling_min_freq": 1800000,
+            "scaling_max_freq": 1800000
+          },
+          "policy4": {
+            "scaling_min_freq": 408000,
+            "scaling_max_freq": 2256000
+          },
+          "policy6": {
+            "scaling_min_freq": 408000,
+            "scaling_max_freq": 2256000
+          }
+        },
+        "finished_utc": "2026-12-09T18:19:56.610474+00:00"
+      }
+    },
+    {
+      "label": "NPU_W8",
+      "archive": "results/m3_quality_npu_w8_20261214/m3_quality_npu_w8_full_v1.completed.tar.gz",
+      "sha256": "b61604830569b965e8d0985c93ca5ce2d5e7e7450a1070e1e070058643cef542",
+      "raw_receipt": {
+        "status": "RAW_COLLECTION_COMPLETED_UNSCORED",
+        "pid": 2504263,
+        "format": "W8A8",
+        "timestamp_utc": "2026-12-13T14:51:03.256397+00:00",
+        "mode": "full",
+        "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+        "quality_scores": null,
+        "completed_ids": [
+          "eval_001",
+          "eval_002",
+          "eval_003",
+          "eval_004",
+          "eval_005",
+          "eval_006",
+          "eval_007",
+          "eval_008",
+          "eval_009",
+          "eval_010",
+          "eval_011",
+          "eval_012",
+          "eval_013",
+          "eval_014",
+          "eval_015",
+          "eval_016",
+          "eval_017",
+          "eval_018",
+          "eval_019",
+          "eval_020",
+          "eval_021",
+          "eval_022",
+          "eval_023",
+          "eval_024",
+          "eval_025",
+          "eval_026",
+          "eval_027",
+          "eval_028",
+          "eval_029",
+          "eval_030",
+          "eval_031",
+          "eval_032",
+          "eval_033",
+          "eval_034",
+          "eval_035",
+          "eval_036",
+          "eval_037",
+          "eval_038",
+          "eval_039",
+          "eval_040",
+          "eval_041",
+          "eval_042",
+          "eval_043",
+          "eval_044",
+          "eval_045",
+          "eval_046",
+          "eval_047",
+          "eval_048",
+          "eval_049",
+          "eval_050",
+          "eval_051",
+          "eval_052",
+          "eval_053",
+          "eval_054",
+          "eval_055",
+          "eval_056",
+          "eval_057",
+          "eval_058",
+          "eval_059",
+          "eval_060"
+        ],
+        "generation": {
+          "top_k": 1,
+          "top_p": 1,
+          "temperature": 0,
+          "repeat_penalty": 1.1,
+          "ignore_eos_token": false,
+          "skip_special_token": false,
+          "seed": "NOT_EXPOSED_BY_PINNED_SDK",
+          "context": 512
+        },
+        "stop_reason_observability": "SDK_FINISH_has_no_reason; raw states/IDs and labeled inference retained",
+        "model_path": "/home/orangepi/slm_codex_runs/20261209/models/pinned-w8a8-3b.rkllm",
+        "model_sha256": "38fda31f5fa384dfc7abd4ba22b0711473b282693a8ab652e10c7bb4a03cb057",
+        "runtime_sha256": "f25e9b099db08aaacd0a3ac62b4697d3951d6ae61ae41ea09f6702cfa89eb32c",
+        "binary_sha256": "dcf326033c9748fdd42ee6c0de0e216fac58393a53abd89a5d5503a467998410",
+        "input_sha256": "180a8698b57f230305c2323b7817dd68d8e871b2981faa36981bb357404585d3",
+        "warmup_sha256": "beba4b8ed917ec1b0a12eab47bfe24c800d2d1f14e292f4382461ec1188627c4",
+        "selected_ids": [
+          "eval_001",
+          "eval_002",
+          "eval_003",
+          "eval_004",
+          "eval_005",
+          "eval_006",
+          "eval_007",
+          "eval_008",
+          "eval_009",
+          "eval_010",
+          "eval_011",
+          "eval_012",
+          "eval_013",
+          "eval_014",
+          "eval_015",
+          "eval_016",
+          "eval_017",
+          "eval_018",
+          "eval_019",
+          "eval_020",
+          "eval_021",
+          "eval_022",
+          "eval_023",
+          "eval_024",
+          "eval_025",
+          "eval_026",
+          "eval_027",
+          "eval_028",
+          "eval_029",
+          "eval_030",
+          "eval_031",
+          "eval_032",
+          "eval_033",
+          "eval_034",
+          "eval_035",
+          "eval_036",
+          "eval_037",
+          "eval_038",
+          "eval_039",
+          "eval_040",
+          "eval_041",
+          "eval_042",
+          "eval_043",
+          "eval_044",
+          "eval_045",
+          "eval_046",
+          "eval_047",
+          "eval_048",
+          "eval_049",
+          "eval_050",
+          "eval_051",
+          "eval_052",
+          "eval_053",
+          "eval_054",
+          "eval_055",
+          "eval_056",
+          "eval_057",
+          "eval_058",
+          "eval_059",
+          "eval_060"
+        ],
+        "frequency_before": {
+          "policy6": {
+            "scaling_min_freq": 408000,
+            "scaling_max_freq": 2256000
+          },
+          "policy4": {
+            "scaling_min_freq": 408000,
+            "scaling_max_freq": 2256000
+          },
+          "policy0": {
+            "scaling_min_freq": 1800000,
+            "scaling_max_freq": 1800000
+          }
+        },
+        "collector_source_sha256": "21db4524ed4a6a304608862c75cc63184d8a231f520d87fb97c7febbf39d25e7",
+        "contract_source_sha256": "5d45b8380e771a3b0a9a5d8829d6be4c073da8a040cfd58a41ba2497d9c4be0e",
+        "native_pid": 2504349,
+        "exit_code": 0,
+        "observed_drm_devices": [
+          "/dev/dri/card1"
+        ],
+        "observed_drm_drivers": {
+          "/dev/dri/card1": "RKNPU"
+        },
+        "frequency_after": {
+          "policy6": {
+            "scaling_min_freq": 408000,
+            "scaling_max_freq": 2256000
+          },
+          "policy4": {
+            "scaling_min_freq": 408000,
+            "scaling_max_freq": 2256000
+          },
+          "policy0": {
+            "scaling_min_freq": 1800000,
+            "scaling_max_freq": 1800000
+          }
+        },
+        "finished_utc": "2026-12-13T15:30:36.222631+00:00"
+      }
+    }
+  ],
+  "methods": {
+    "cleanup": "rstrip + repeated terminal <|im_end|>/<|endoftext|> removal only; middle markers unchanged; raw immutable",
+    "numeric": "last #### required; optional dollar sign; signed decimal/grouped thousands; Decimal equality; no fallback to reasoning",
+    "choice": "first standalone A-D case-insensitive on first nonempty line; no search for gold or later explanation",
+    "span": "pinned official SQuAD2 normalization/EM/token F1; max over gold_answers; no-answer logic unused for nonempty XQuAD golds",
+    "rouge": "Google rouge-score0.1.2, rougeL (not rougeLsum), Porter stemming on, per-item arithmetic mean; not faithfulness",
+    "ifeval": "Pinned official test_instruction_following_strict on registered15 prompts/20 constraints; drop only HF nullable-union None kwargs; random/langdetect seed42; terminalEOS cleanup common to all metrics",
+    "references": [
+      "https://github.com/rajpurkar/SQuAD-explorer/blob/09eac9971f46889fa057ff2c870bf71092ba9d55/evaluate-v2.0.py",
+      "https://github.com/google-research/google-research/tree/master/rouge"
+    ]
+  },
+  "limits": [
+    "55/60 items have automatic metrics including official IFEval strict; TruthfulQA5 still pending.",
+    "XSum15 overlap scores do not certify passage-grounded faithfulness.",
+    "IFEval subset tests registered constraints only, not every semantic/style requirement in prompts.",
+    "No mixed-metric overall percentage, official MTBench result or independent scientific review.",
+    "All60 outputs retained, including length-limited and ambiguous-stop outcomes."
+  ]
+}

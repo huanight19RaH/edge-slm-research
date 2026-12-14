@@ -1,0 +1,5 @@
+{
+  "rouge_score.rouge_scorer": "9484c5fd05e22cd28b5053bf9de586b3620cf65b0c38052b8690badd51f31d1a",
+  "rouge_score.tokenize": "dc91cea8f09507f744549160c458031d0956e35fa230c80d01f990eba20a7403",
+  "nltk.stem.porter": "5f5290c956aee9a52330ea2535a68317b25b20612920c2bbb9bb42a62ff7fe77"
+}

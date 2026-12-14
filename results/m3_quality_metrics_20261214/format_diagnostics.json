@@ -1,0 +1,32 @@
+{
+  "CPU_Q8": {
+    "numeric_items": 10,
+    "extractable_final_numbers": 1,
+    "strict_numeric_correct": 1,
+    "no_marker": 5,
+    "literal_final_number_placeholder": 4,
+    "numeric_length_or_boundary_stops": 5,
+    "xquad_exact_match_denominator": 5,
+    "interpretation": "Strict numeric score mixes final-format compliance with correctness; span EM penalizes full-sentence/paraphrased answers. No fallback extraction or scorer tuning applied."
+  },
+  "CPU_Q4": {
+    "numeric_items": 10,
+    "extractable_final_numbers": 3,
+    "strict_numeric_correct": 3,
+    "no_marker": 5,
+    "literal_final_number_placeholder": 2,
+    "numeric_length_or_boundary_stops": 5,
+    "xquad_exact_match_denominator": 5,
+    "interpretation": "Strict numeric score mixes final-format compliance with correctness; span EM penalizes full-sentence/paraphrased answers. No fallback extraction or scorer tuning applied."
+  },
+  "NPU_W8": {
+    "numeric_items": 10,
+    "extractable_final_numbers": 2,
+    "strict_numeric_correct": 2,
+    "no_marker": 4,
+    "literal_final_number_placeholder": 4,
+    "numeric_length_or_boundary_stops": 4,
+    "xquad_exact_match_denominator": 5,
+    "interpretation": "Strict numeric score mixes final-format compliance with correctness; span EM penalizes full-sentence/paraphrased answers. No fallback extraction or scorer tuning applied."
+  }
+}

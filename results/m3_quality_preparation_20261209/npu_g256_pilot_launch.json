@@ -1,0 +1,29 @@
+{
+  "pid": 2725306,
+  "command": [
+    "python3",
+    "-m",
+    "benchmarks.collect_npu_quality",
+    "--binary",
+    "/home/orangepi/slm_codex_runs/20261209/m3_npu_quality_code/quality_resident",
+    "--binary-sha",
+    "dcf326033c9748fdd42ee6c0de0e216fac58393a53abd89a5d5503a467998410",
+    "--model",
+    "/home/orangepi/slm_codex_runs/20261209/models/pinned-w8a8-g256-3b.rkllm",
+    "--runtime-lib",
+    "/home/orangepi/TeamB_SLM/runtime/rkllm/lib",
+    "--inputs",
+    "/home/orangepi/slm_codex_runs/20261209/m3_inputs/quality_inputs.jsonl",
+    "--warmup",
+    "/home/orangepi/slm_codex_runs/20261209/performance_prompt.json",
+    "--out",
+    "/home/orangepi/slm_codex_runs/20261209/m3_quality_npu_g256_pilot_v1",
+    "--format",
+    "G256",
+    "--pilot-ids",
+    "eval_001",
+    "eval_016",
+    "eval_031",
+    "eval_046"
+  ]
+}
