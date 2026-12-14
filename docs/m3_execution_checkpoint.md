@@ -1,5 +1,24 @@
 # M3 execution checkpoint — 09/12/2026
 
+## Trạng thái đã kiểm tra14/12/2026 — toàn bộ thu dữ liệu đã xong
+
+G256NPUfull60 đã COMPLETED,61native gồmwarmup,raw replayauditđạt. ArchiveSHA
+`727307b12caa9a2605abe5a82040a5e02137f8af9a85286095c958166385dbc3`;
+48observedEOS/12ambiguousboundary,WAITING0,peak5037162496bytes/66.538C.
+Storedpolicy+live sysfs khớp,no native/collector process. Không rerun thínghiệm.
+
+Đã export/audit và push QUALITYbranch commit `769ad02`: đủ4formats×60=240rawanswers,
+source_manifest_v3/fresh run_v3, automaticmetrics55/60 mỗiformat=220items.
+Ba modelcũ cósummarykhớp run_v2exact;IFEvaldenominators15prompts/20constraints
+mỗiformatđãkiểm. Cùngfrozencode/officialrefs,khôngtuneparser saukhithấykếtquả.
+Xem `results/m3_quality_metrics_20261214/run_v3/README.md` trênQUALITYbranch.
+
+M1/M2technicalđãxongscopeđăngký. M3contextCPU/NPUvàrawquality/automaticmetrics
+đãxong;M3chưađóng vìTruthfulQA/content-faithfulness/localrubricreviewvà
+independent-review/integration gatescònmở. Khôngoverallqualitypercentage/M3PASS.
+Cácjobcủađợtnàyđãkếtthúc,lịchtựtiếptục đãbịxóatheoyêucầungườidùng;
+khôngtạolạilịch. M3changesởnhánhriêng,chưamergevàomain. M4chưachạy.
+
 ## Cập nhật14/12/2026 03:35UTC / 10:35 Việt Nam
 
 W8NPUfull60 đãCOMPLETED/rawreplayauditđạt,51observedEOS/9ambiguousboundary,WAITING0,peak4750573568bytes/66.538C. Policybefore/after+actualsysfsunchanged/nativeprocesshết. ArchiveSHA `b61604830569b965e8d0985c93ca5ce2d5e7e7450a1070e1e070058643cef542`,QUALITYbranch `results/m3_quality_npu_w8_20261214/`,đãpush0dda356. KhôngrerunCPUQ4/Q8/W8fullhoặcCPU/NPUcontext.
