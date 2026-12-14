@@ -1,5 +1,56 @@
 # M3 raw quality collection — implementation checkpoint
 
+## 14/12/2026 — W8full audited, G256full running, official automatic metrics available
+
+W8full60 completed and raw replay passed:51 observedEOS,9 ambiguous boundary
+outcomes, WAITING0, peak4750573568bytes/66.538C. Policies/live sysfs unchanged,
+native processes ended before G256pilot. ArchiveSHA
+`b61604830569b965e8d0985c93ca5ce2d5e7e7450a1070e1e070058643cef542`,
+evidence `results/m3_quality_npu_w8_20261214/`.
+
+G256pilot4IDs also completed and passed raw replay/manual collection review:
+four observedEOS151645,WAITING0,valid VietnameseUTF8, exactcounts/settings,
+peak5046796288bytes/62.846C, policies/live sysfs unchanged and processes ended.
+ArchiveSHA `2412c8fc99bee0f885d8c2c37391cac2d6e094877d9f34eb3001f20755b7a891`,
+evidence `results/m3_quality_npu_g256_pilot_20261214/`. Pilot acceptance covers
+collection mechanics, not correctness of the model's answers.
+
+Fresh G256full60 launched parent2731894, output
+`/home/orangepi/slm_codex_runs/20261209/m3_quality_npu_g256_full_v1`, same source/
+binary/runtime/inputs/caps as its pilot, original graph2048. Read actual receipt,
+native_results.jsonl (61 rows including warmup when full) and process before
+another board job. Do not rerun completed configurations or replace full answers
+with pilot outputs. Guard and SDK observability limits remain unchanged.
+
+Partial automatic metrics now implemented on HOST for55/60 items per completed
+CPUQ8/CPUQ4/NPUW8 collection, in `results/m3_quality_metrics_20261214/run_v2/`.
+Numeric/choice rules frozen at7342cd8 before aggregate scoring; official SQuAD
+EM/F1 parity104cases passed. ROUGE-L uses pinned0.1.2/stemming on. Official IFEval
+strict source revisione6890f85757dd84e27ca6df2dd30651dafad28e0/hash-pinned files,
+nullable-union None kwargs removed only, actual15prompts/20instructions. Code
+frozen at5f9829a before run_v2. Selected52tests passed including official strict
+fixtures. Dependency/source/NLTKdata hashes and per-item outcomes retained.
+`benchmarks/prepare_quality_scoring_refs.py` recreates verified public references;
+`requirements-m3-scoring.txt` records actual scoring dependencies in the isolated
+`outputs/m3_scoring_env`. Original inherited host environment is documented;
+clean independent dependency installation has not been audited.
+
+Do NOT interpret low strict numeric scores as pure reasoning accuracy: current
+1/10(Q8),3/10(Q4),2/10(W8) are dominated by missing####/literal<final_number>
+and caps. All extracted final numbers happened to be correct, but many other
+answers do not supply the required final format. Q8eval001 computes18 then prints
+the placeholder. No parser/prompt/budget was tuned after viewing scores.
+SpanEM0/5 also penalizes sentences/paraphrases; ROUGE is not faithfulness, and
+IFEval checks registered constraints rather than every semantic prompt demand.
+See README and format_diagnostics.json. No combined overallpercentage or official
+MTBench/hallucination/faithfulness score is invented.
+
+Next: when G256full completes, export/hash/raw-audit it, append its immutable
+archive to a NEW sources manifest and run the same scorer with official refs in
+a fresh run_v3 (preserve run_v1/v2). Then complete a documented bounded content
+review/limitations, expose independent-review gate, and prepare M3 handoff. No
+M3PASS, merge of unfinished M3 or slide updates are implied by these partial metrics.
+
 ## 13/12/2026 14:51UTC — W8 pilot raw mechanics accepted; full60 running
 
 W8 NPU pilot passed raw replay and manual inspection of the four response streams,
