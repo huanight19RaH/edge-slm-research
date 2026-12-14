@@ -1,0 +1,17 @@
+[
+  {
+    "label": "CPU_Q8",
+    "archive": "results/m3_quality_cpu_20261209/m3_quality_cpu_full_v1.completed.tar.gz",
+    "sha256": "3f0c022b3eb9412e6e23e4577b460f116e28c50ad66a411b001b04c273299e51"
+  },
+  {
+    "label": "CPU_Q4",
+    "archive": "results/m3_quality_q4_cpu_20261213/m3_quality_q4_full_v1.completed.tar.gz",
+    "sha256": "b1e7d9a1d617908c38099c0f871eb26e17646a97c49624d11129e8586b1f8f5e"
+  },
+  {
+    "label": "NPU_W8",
+    "archive": "results/m3_quality_npu_w8_20261214/m3_quality_npu_w8_full_v1.completed.tar.gz",
+    "sha256": "b61604830569b965e8d0985c93ca5ce2d5e7e7450a1070e1e070058643cef542"
+  }
+]

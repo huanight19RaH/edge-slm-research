@@ -1,0 +1,8 @@
+{
+  "url": "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/09eac9971f46889fa057ff2c870bf71092ba9d55/evaluate-v2.0.py",
+  "revision": "09eac9971f46889fa057ff2c870bf71092ba9d55",
+  "sha256": "710840ce2c2c61716334c056777032f24660b83eb9869a451036e6a24d8103c4",
+  "status": "PARITY_PASSED",
+  "pairs": 104,
+  "method": "exact normalization/EM and token F1 compared to executed official script; seeded42 multilingual/punctuation/empty adversarial cases"
+}
