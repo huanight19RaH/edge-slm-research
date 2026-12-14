@@ -1,5 +1,19 @@
 # M3 execution checkpoint — 09/12/2026
 
+## Cập nhật14/12/2026 03:35UTC / 10:35 Việt Nam
+
+W8NPUfull60 đãCOMPLETED/rawreplayauditđạt,51observedEOS/9ambiguousboundary,WAITING0,peak4750573568bytes/66.538C. Policybefore/after+actualsysfsunchanged/nativeprocesshết. ArchiveSHA `b61604830569b965e8d0985c93ca5ce2d5e7e7450a1070e1e070058643cef542`,QUALITYbranch `results/m3_quality_npu_w8_20261214/`,đãpush0dda356. KhôngrerunCPUQ4/Q8/W8fullhoặcCPU/NPUcontext.
+
+G256pilot4IDs đãPILOT_COMPLETED_RAW_PENDING_REVIEW/rawaudit+manualcollectionreviewđạt:4observedEOS151645,WAITING0,validUTF8VI/exactcounts/settings/RKNPU,peak5046796288bytes/62.846C. Actualsysfs/profileunchanged/processhết. ArchiveSHA `2412c8fc99bee0f885d8c2c37391cac2d6e094877d9f34eb3001f20755b7a891`,QUALITYbranch `results/m3_quality_npu_g256_pilot_20261214/`. Collectionmechanicsacceptedkhôngphảicorrectness.
+
+Đãlaunch G256NPUFULL60,parent2731894, output `/home/orangepi/slm_codex_runs/20261209/m3_quality_npu_g256_full_v1`,launcherfilecùngtên.launcher.txt, code/binary/runtimekhôngđổi,cùngdataset/caps/naturalEOS/guard. Launchreceipt QUALITYbranch `results/m3_quality_preparation_20261209/npu_g256_full_launch.json`. Latest03:35UTC RUNNING/noerror/native_items6(warmup+5answers). Khônglaunchtrùng/compile/transferjobboardkhác. Khi fullxong61native/60answers/processhết,thuarchive/hash/audit_npu_quality.py vàpolicyactualsysfs. Nếuexportdecoderfailnhưngnative61đủ,giữraw/điềutra/replaytrướckhireruninference.
+
+Hostautomaticmetrics đãIMPLEMENT cho55/60items/mỗiCPUQ4/Q8/NPUW8,QUALITYbranch `results/m3_quality_metrics_20261214/run_v2/`,README/methods/diagnostics/pins. Scorercode7342cd8frozenbeforerun_v1,officialIFEvaladapter5f9829afrozenbeforerun_v2;latestqualitycommit5ecbec0đãpush. OfficialSQuADparity104casesđạt,ROUGE-L0.1.2stemmerTrue,officialIFEvalstrictsourcee6890f85757dd84e27ca6df2dd30651dafad28e0/hashrefs/NLTKhash,dropNoneunionkwargsONLY,15prompts/20constraints. Selected52testsđạt. Helperprepare_quality_scoring_refs+requirements-m3-scoring.txt/isolatedoutputsenv đểreproduce,khôngđổi globalenvironment. Fullcleandepinstallchưaindependentreview.
+
+QUANTRỌNG: lowstrictnumeric1/10(Q8),3/10(Q4),2/10(W8) chủyếumissing####/literal<final_number>vàcaps;all1/3/2extractednumbersđúng. Q8eval001tính18nhưngprintplaceholder cuối. KhôngsuyraQ8khônggiảiđược9bài;khôngtuneparser/prompt/budget/rerunđểlàmđẹpđiểm. XQuADEM0penalizessentence/paraphrase,ROUGEnotfaithfulness,IFEvalonlyregisteredconstraintsnotallsemantics. Khôngoverallpercentage/officialMTBench/hallucination/faithfulnessinvented. TruthfulQA5+contentreview/independentreviewgatecònthiếu.
+
+Bướctới: đợiG256full,appendarchive/hashvàosourcesMANIFESTMỚI,runsamescorer+officialrefsfresh `run_v3` đểđủ4formats,giữv1/v2. Tiếpbảnreviewnộidung/limitscómethodrationale+provisionalnếuchưareviewđộclập,bàngiaoM3evidencevàcácgatecònmở. Fetch/review/testtrướctíchhợpM3branches/main,bảotoànuserchanges. KhôngM3PASSchỉvìpartialmetric/raw;khôngslidestrunggian/khôngM4.
+
 ## Cập nhật13/12/2026 14:51UTC / 21:51 Việt Nam
 
 Q4FULL60 đã RAW_COLLECTION_COMPLETED_UNSCORED/60IDs/rawreplayauditđạt,50EOS/10limit,countsdelta0all60/cache0/no truncation/settingsđúng. Actualsysfs/profile restore original/processhết. ArchiveSHA `b1e7d9a1d617908c38099c0f871eb26e17646a97c49624d11129e8586b1f8f5e`,audit/README trênQUALITYbranch `results/m3_quality_q4_cpu_20261213/`, đãpush903ab04. Peakwholelife3907403776bytes/58.23C. KhôngrerunCPUQ4/Q8 hoặccontextCPU/NPU;chưacóqualityscores.
